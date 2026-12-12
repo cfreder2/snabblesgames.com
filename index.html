@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snabbles Games</title>
+<meta name="description" content="Snabbles Games is an independent game studio in South Bend, Indiana. Our first game is Sorry, the Museum is Closed.">
+<meta property="og:title" content="Snabbles Games">
+<meta property="og:description" content="An independent game studio in South Bend, Indiana. Our first game is Sorry, the Museum is Closed.">
+<meta property="og:image" content="https://snabblesgames.com/img/gallery-ruins.jpg">
+<meta property="og:url" content="https://snabblesgames.com/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --ink: #ece6da;
+    --dim: #b3ab9c;
+    --night: #121319;
+    --panel: #1b1c25;
+    --gilt: #d2ab55;
+    --gilt-deep: #9c7a33;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--night); }
+  body { margin: 0; color: var(--ink); font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: var(--gilt); }
+  a:hover { color: #ecc875; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  header { position: absolute; inset: 0 0 auto 0; z-index: 2; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+  .mark { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none;
+          font: 600 22px/1 var(--serif); letter-spacing: .01em; }
+  .mark img { width: 34px; height: 34px; }
+  nav a { color: var(--ink); text-decoration: none; font-size: 15px; margin-left: 26px; opacity: .85; }
+  nav a:hover { color: var(--gilt); opacity: 1; }
+
+  .hero { position: relative; min-height: min(88vh, 760px); display: flex; align-items: flex-end;
+          background: var(--night) url(img/gallery-ruins.jpg) center 40% / cover no-repeat; }
+  .hero::before { content: ""; position: absolute; inset: 0;
+          background: linear-gradient(180deg, rgba(18,19,25,.82) 0, rgba(18,19,25,.08) 20%, rgba(18,19,25,.2) 42%, rgba(18,19,25,.78) 62%, rgba(18,19,25,.96) 86%, var(--night) 100%); }
+  .hero .wrap { position: relative; padding-bottom: 64px; width: 100%; }
+  .eyebrow { font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--gilt); margin: 0 0 10px; }
+  h1 { font: 600 clamp(36px, 6vw, 64px)/1.05 var(--serif); margin: 0 0 16px; max-width: 14em; }
+  .lede { font-size: 19px; color: var(--ink); max-width: 34em; margin: 0 0 28px; }
+  .btn { display: inline-block; padding: 13px 24px; border-radius: 3px; text-decoration: none; font-weight: 600; font-size: 16px;
+         color: #1a150a; background: linear-gradient(180deg, #e6c26f, var(--gilt) 55%, var(--gilt-deep)); box-shadow: 0 1px 0 rgba(255,255,255,.35) inset, 0 6px 18px rgba(0,0,0,.35); }
+  .btn:hover { color: #1a150a; filter: brightness(1.07); }
+
+  section { padding: 72px 0; }
+  h2 { font: 600 30px/1.2 var(--serif); margin: 0 0 18px; }
+  .game { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  .facts { list-style: none; padding: 0; margin: 0; }
+  .facts li { padding: 14px 0; border-top: 1px solid rgba(210,171,85,.22); color: var(--dim); }
+  .facts li:last-child { border-bottom: 1px solid rgba(210,171,85,.22); }
+  .facts b { color: var(--ink); font-weight: 600; }
+  .shots { display: grid; gap: 14px; }
+  .shots img { width: 100%; height: auto; display: block; border-radius: 2px; outline: 1px solid rgba(210,171,85,.35); outline-offset: 5px; }
+  .about { background: var(--panel); }
+  .about p { max-width: 40em; color: var(--dim); margin: 0 0 12px; }
+  .about p:first-of-type { color: var(--ink); }
+  .contact p { margin: 0; color: var(--dim); }
+  .contact a { font-size: 20px; }
+  footer { border-top: 1px solid rgba(255,255,255,.07); padding: 28px 0 40px; color: #7f796e; font-size: 14px; }
+
+  @media (max-width: 520px) {
+    nav { display: none; }
+  }
+  @media (max-width: 760px) {
+    .game { grid-template-columns: 1fr; gap: 32px; }
+    nav a { margin-left: 18px; }
+    .hero { min-height: 680px; background-position: 30% 0; background-size: auto 62%; }
+    .hero::before { background: linear-gradient(180deg, rgba(18,19,25,.8) 0, rgba(18,19,25,.05) 16%, rgba(18,19,25,.35) 42%, rgba(18,19,25,.97) 61%, var(--night) 100%); }
+    section { padding: 56px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="mark" href="/"><img src="favicon.svg" alt="">Snabbles Games</a>
+    <nav><a href="#game">Games</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  </div>
+</header>
+
+<div class="hero" role="img" aria-label="A gallery in Sorry, the Museum is Closed: paintings of classical ruins in gilt frames on violet walls, with two sculptures in glass cases.">
+  <div class="wrap">
+    <p class="eyebrow">Our first game</p>
+    <h1>Sorry, the Museum is Closed</h1>
+    <p class="lede">The visitors have gone home. Drive a toy car or fly a toy drone through a great art museum after hours, and see as much of the art as you can.</p>
+    <a class="btn" href="https://cfreder2.github.io/sorry-the-museum-is-closed/">Play free in your browser</a>
+  </div>
+</div>
+
+<section id="game">
+  <div class="wrap game">
+    <div>
+      <h2>Every work is real</h2>
+      <ul class="facts">
+        <li><b>Over a thousand works of art,</b> all in the public domain, each shown at its true size.</li>
+        <li><b>Four floors and nearly 300 rooms</b> to explore, from the galleries to the stores behind them.</li>
+        <li><b>A remote-control car or a drone,</b> whichever you'd rather explore with.</li>
+        <li><b>Free to play</b> in your web browser.</li>
+      </ul>
+    </div>
+    <div class="shots">
+      <img src="img/gallery-red.jpg" width="1000" height="563" loading="lazy" alt="A red gallery hung with portraits, with a wooden ramp and a golden ring on the floor.">
+      <img src="img/gallery-green.jpg" width="1000" height="563" loading="lazy" alt="A green gallery seen from floor level, with paintings in gilt frames and a doorway to the next room.">
+    </div>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <div class="wrap">
+    <h2>About</h2>
+    <p>Snabbles Games is an independent game studio in South Bend, Indiana.</p>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p><a href="mailto:dev@snabblesgames.com">dev@snabblesgames.com</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Snabbles Games, LLC. The works of art shown in the game are in the public domain.</div>
+</footer>
+
+</body>
+</html>
