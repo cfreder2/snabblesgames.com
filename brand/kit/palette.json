@@ -1,0 +1,28 @@
+{
+  "logo": {
+    "ink": "#0c0b12",
+    "shell-shadow": "#1b1c26",
+    "shell": "#343542",
+    "shell-rim": "#5a5b6e",
+    "shell-light": "#828396",
+    "shell-highlight": "#cdcddc",
+    "glint": "#f8f9fa",
+    "label-deep": "#081e2c",
+    "label-teal": "#004968",
+    "label-mid": "#077096",
+    "cyan": "#02c8f0",
+    "bolt": "#96f5fc",
+    "gold": "#fedc03",
+    "gold-light": "#fef682",
+    "orange": "#d56001",
+    "rust": "#ac3b01"
+  },
+  "ui": {
+    "night": "#100f18",
+    "panel": "#1a1926",
+    "panel-raised": "#242334",
+    "line": "#343542",
+    "text": "#eceaf2",
+    "text-dim": "#a09eb4"
+  }
+}

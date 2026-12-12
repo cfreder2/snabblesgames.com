@@ -1,0 +1,18 @@
+:root {
+  --sg-night: #100f18;
+  --sg-panel: #1a1926;
+  --sg-panel-raised: #242334;
+  --sg-line: #343542;
+  --sg-text: #eceaf2;
+  --sg-text-dim: #a09eb4;
+  --sg-gold: #fedc03;
+  --sg-gold-light: #fef682;
+  --sg-orange: #d56001;
+  --sg-rust: #ac3b01;
+  --sg-cyan: #02c8f0;
+  --sg-bolt: #96f5fc;
+  --sg-label-mid: #077096;
+  --sg-label-teal: #004968;
+  --sg-label-deep: #081e2c;
+  --sg-ink: #0c0b12;
+}

@@ -7,157 +7,125 @@
 <meta name="description" content="Snabbles Games is an independent game studio in South Bend, Indiana. All our games play free in your web browser.">
 <meta property="og:title" content="Snabbles Games">
 <meta property="og:description" content="An independent game studio in South Bend, Indiana. All our games play free in your web browser.">
-<meta property="og:image" content="https://snabblesgames.com/img/gallery-ruins.jpg">
+<meta property="og:image" content="https://snabblesgames.com/img/brand/og-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:url" content="https://snabblesgames.com/">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<style>
-  :root {
-    --ink: #ece6da;
-    --dim: #b3ab9c;
-    --night: #121319;
-    --panel: #1b1c25;
-    --gilt: #d2ab55;
-    --gilt-deep: #9c7a33;
-    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
-    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  }
-  * { box-sizing: border-box; }
-  html { background: var(--night); }
-  body { margin: 0; color: var(--ink); font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
-  a { color: var(--gilt); }
-  a:hover { color: #ecc875; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-
-  header { position: absolute; inset: 0 0 auto 0; z-index: 2; }
-  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 76px; }
-  .mark { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none;
-          font: 600 22px/1 var(--serif); letter-spacing: .01em; }
-  .mark img { width: 34px; height: 34px; }
-  nav a { color: var(--ink); text-decoration: none; font-size: 15px; margin-left: 26px; opacity: .85; }
-  nav a:hover { color: var(--gilt); opacity: 1; }
-
-  .hero { position: relative; min-height: min(88vh, 760px); display: flex; align-items: flex-end;
-          background: var(--night) url(img/gallery-ruins.jpg) center 40% / cover no-repeat; }
-  .hero::before { content: ""; position: absolute; inset: 0;
-          background: linear-gradient(180deg, rgba(18,19,25,.82) 0, rgba(18,19,25,.08) 20%, rgba(18,19,25,.2) 42%, rgba(18,19,25,.78) 62%, rgba(18,19,25,.96) 86%, var(--night) 100%); }
-  .hero .wrap { position: relative; padding-bottom: 64px; width: 100%; }
-  .eyebrow { font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--gilt); margin: 0 0 10px; }
-  h1 { font: 600 clamp(36px, 6vw, 64px)/1.05 var(--serif); margin: 0 0 16px; max-width: 14em; }
-  .lede { font-size: 19px; color: var(--ink); max-width: 34em; margin: 0 0 28px; }
-  .btn { display: inline-block; padding: 13px 24px; border-radius: 3px; text-decoration: none; font-weight: 600; font-size: 16px;
-         color: #1a150a; background: linear-gradient(180deg, #e6c26f, var(--gilt) 55%, var(--gilt-deep)); box-shadow: 0 1px 0 rgba(255,255,255,.35) inset, 0 6px 18px rgba(0,0,0,.35); }
-  .btn:hover { color: #1a150a; filter: brightness(1.07); }
-
-  section { padding: 72px 0; }
-  h2 { font: 600 30px/1.2 var(--serif); margin: 0 0 18px; }
-  .games { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); gap: 40px 32px; margin-top: 28px; }
-  .card { display: flex; flex-direction: column; }
-  .card .cover { display: block; aspect-ratio: 63 / 50; overflow: hidden; border-radius: 2px;
-                 outline: 1px solid rgba(210,171,85,.35); outline-offset: 5px; background: var(--panel); margin-bottom: 20px; }
-  .card .cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .25s ease; }
-  .card .cover:hover img { transform: scale(1.03); }
-  .card h3 { font: 600 22px/1.2 var(--serif); margin: 0 0 4px; }
-  .card h3 a { color: var(--ink); text-decoration: none; }
-  .card h3 a:hover { color: var(--gilt); }
-  .genre { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--gilt); margin: 0 0 10px; }
-  .card p.blurb { color: var(--dim); margin: 0 0 14px; font-size: 16px; }
-  .card .play { margin-top: auto; font-weight: 600; font-size: 15px; text-decoration: none; }
-  .card .play:hover { text-decoration: underline; }
-  .about { background: var(--panel); }
-  .about p { max-width: 40em; color: var(--dim); margin: 0 0 12px; }
-  .about p:first-of-type { color: var(--ink); }
-  .contact p { margin: 0; color: var(--dim); }
-  .contact a { font-size: 20px; }
-  footer { border-top: 1px solid rgba(255,255,255,.07); padding: 28px 0 40px; color: #7f796e; font-size: 14px; }
-
-  @media (max-width: 520px) {
-    nav { display: none; }
-  }
-  @media (max-width: 760px) {
-    nav a { margin-left: 18px; }
-    .hero { min-height: 680px; background-position: 30% 0; background-size: auto 62%; }
-    .hero::before { background: linear-gradient(180deg, rgba(18,19,25,.8) 0, rgba(18,19,25,.05) 16%, rgba(18,19,25,.35) 42%, rgba(18,19,25,.97) 61%, var(--night) 100%); }
-    section { padding: 56px 0; }
-  }
-</style>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#100f18">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/fonts/silkscreen-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<script>document.documentElement.classList.add("hero-on"); if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("boot");</script>
+<script src="/js/boot.js" defer></script>
 </head>
-<body>
+<body class="home">
 
-<header>
+<header class="top">
   <div class="wrap">
-    <a class="mark" href="/"><img src="favicon.svg" alt="">Snabbles Games</a>
-    <nav><a href="#games">Games</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+    <a class="logo" href="/" aria-label="Snabbles Games, home"><img class="px" src="/img/brand/snabbles-compact-2x.png" width="466" height="64" alt="Snabbles Games"></a>
+    <nav><a href="#games">Games</a><a class="wide" href="#about">About</a><a class="wide" href="#contact">Contact</a></nav>
   </div>
 </header>
 
-<div class="hero" role="img" aria-label="A gallery in Sorry, the Museum is Closed: paintings of classical ruins in gilt frames on violet walls, with two sculptures in glass cases.">
+<div class="hero">
   <div class="wrap">
-    <p class="eyebrow">Newest game</p>
-    <h1>Sorry, the Museum is Closed</h1>
-    <p class="lede">The visitors have gone home. Drive a toy car or fly a toy drone through a great art museum after hours, and see as much of the art as you can.</p>
-    <a class="btn" href="https://cfreder2.github.io/sorry-the-museum-is-closed/">Play free in your browser</a>
+    <button class="rig" type="button" aria-label="Plug the cartridge in again">
+      <img class="c-back" src="/img/brand/hero/console-back.png" width="112" height="40" alt="">
+      <img class="c-cart" src="/img/brand/hero/cart.png" width="62" height="64" alt="">
+      <img class="c-front" src="/img/brand/hero/console-front.png" width="112" height="40" alt="">
+      <img class="c-led" src="/img/brand/hero/console-led-on.png" width="112" height="40" alt="">
+    </button>
+    <div class="hero-copy">
+      <h1><img class="c-word" src="/img/brand/hero/wordmark.png" width="117" height="36" alt="Snabbles Games"></h1>
+      <p class="tagline">I'm a solo independent game developer based out of South Bend, Indiana.</p>
+      <div class="actions">
+        <a class="btn" href="#games">See the games</a>
+        <a class="btn ghost" href="https://snabbles.itch.io">On itch.io</a>
+      </div>
+    </div>
   </div>
 </div>
+<canvas class="zap" aria-hidden="true"></canvas>
+
+<section id="newest">
+  <div class="wrap">
+    <p class="kicker">Coming soon</p>
+    <div class="featured">
+      <a class="frame" href="https://cfreder2.github.io/sorry-the-museum-is-closed/"><img src="/img/gallery-ruins.jpg" width="1600" height="900" alt="A gallery in Sorry, the Museum is Closed: paintings of classical ruins in gilt frames on violet walls, with two sculptures in glass cases."></a>
+      <div>
+        <h3>Sorry, the Museum is Closed</h3>
+        <ul class="tags"><li>Exploration</li><li>3D</li></ul>
+        <p>Drive a toy RC car through a great art museum after hours, and find out why it's really closed.</p>
+        <p class="platforms">Free beta in your browser</p>
+        <a class="btn" href="https://cfreder2.github.io/sorry-the-museum-is-closed/">Play the free beta</a>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section id="games">
   <div class="wrap">
-    <h2>Games</h2>
+    <h2 class="kicker">Games</h2>
     <div class="games">
     <article class="card">
-      <a class="cover" href="https://cfreder2.github.io/sorry-the-museum-is-closed/"><img src="img/gallery-ruins.jpg" width="630" height="500" loading="lazy" alt="A gallery of paintings of classical ruins in gilt frames on violet walls."></a>
-      <h3><a href="https://cfreder2.github.io/sorry-the-museum-is-closed/">Sorry, the Museum is Closed</a></h3>
-      <p class="genre">Exploration</p>
-      <p class="blurb">Drive a toy car or fly a toy drone through an art museum after hours. Over a thousand public-domain works, each at its true size.</p>
-      <a class="play" href="https://cfreder2.github.io/sorry-the-museum-is-closed/">Play free in your browser →</a>
-    </article>
-    <article class="card">
-      <a class="cover" href="https://snabbles.itch.io/far-gate-rising"><img src="img/games/fargate.jpg" width="630" height="500" loading="lazy" alt="A space station and a glowing blue jellyfish-like ship in a red nebula, over the words Far Gate Rising."></a>
+      <a class="frame" href="https://snabbles.itch.io/far-gate-rising"><img src="/img/games/fargate.jpg" width="630" height="500" loading="lazy" alt="A space station and a glowing blue jellyfish-like ship in a red nebula, over the words Far Gate Rising."></a>
       <h3><a href="https://snabbles.itch.io/far-gate-rising">Far Gate Rising</a></h3>
-      <p class="genre">Idle · Space trading</p>
+      <ul class="tags"><li>Idle</li><li>Space trading</li></ul>
       <p class="blurb">An idle space-trading game inspired by Escape Velocity.</p>
-      <a class="play" href="https://snabbles.itch.io/far-gate-rising">Play free in your browser →</a>
+      <p class="platforms">Plays on: Web browser</p>
+      <a class="play" href="https://snabbles.itch.io/far-gate-rising">Play free ▸</a>
     </article>
     <article class="card">
-      <a class="cover" href="https://snabbles.itch.io/mantis"><img src="img/games/mantis.gif" width="630" height="500" loading="lazy" alt="A neon green praying mantis standing on a leaf among tall grass at night."></a>
+      <a class="frame" href="https://snabbles.itch.io/mantis"><img src="/img/games/mantis.gif" width="630" height="500" loading="lazy" alt="A neon green praying mantis standing on a leaf among tall grass at night."></a>
       <h3><a href="https://snabbles.itch.io/mantis">MANTIS</a></h3>
-      <p class="genre">Physics platformer</p>
-      <p class="blurb">A platformer about being a praying mantis. Every plant bends under you: rebound off leaves, swing on vines and strike prey out of the air.</p>
-      <a class="play" href="https://snabbles.itch.io/mantis">Play free in your browser →</a>
+      <ul class="tags"><li>Physics platformer</li></ul>
+      <p class="blurb">A physics platformer about being a praying mantis who dreams of being Spider-Man.</p>
+      <p class="platforms">Plays on: Web browser</p>
+      <a class="play" href="https://snabbles.itch.io/mantis">Play free ▸</a>
     </article>
     <article class="card">
-      <a class="cover" href="https://snabbles.itch.io/axi"><img src="img/games/axi.jpg" width="630" height="500" loading="lazy" alt="A pink axolotl beside a beetle and a lotus on a mossy stone, under the title Axi."></a>
+      <a class="frame" href="https://snabbles.itch.io/axi"><img src="/img/games/axi.jpg" width="630" height="500" loading="lazy" alt="A pink axolotl beside a beetle and a lotus on a mossy stone, under the title Axi."></a>
       <h3><a href="https://snabbles.itch.io/axi">axi</a></h3>
-      <p class="genre">Platformer</p>
-      <p class="blurb">A magical axolotl adventure. Help Maisie find her sister, Junie.</p>
-      <a class="play" href="https://snabbles.itch.io/axi">Play free in your browser →</a>
+      <ul class="tags"><li>Platformer</li></ul>
+      <p class="blurb">A magical axolotl adventure. Help Maisie find her sister.</p>
+      <p class="platforms">Plays on: Web browser</p>
+      <a class="play" href="https://snabbles.itch.io/axi">Play free ▸</a>
     </article>
     <article class="card">
-      <a class="cover" href="https://snabbles.itch.io/vector-canyon-simulator"><img src="img/games/vectrench.jpg" width="630" height="500" loading="lazy" alt="A neon vector ship flying down a purple canyon toward an orange gate, under the title Vectrench."></a>
+      <a class="frame" href="https://snabbles.itch.io/vector-canyon-simulator"><img src="/img/games/vectrench.jpg" width="630" height="500" loading="lazy" alt="A neon vector ship flying down a purple canyon toward an orange gate, under the title Vectrench."></a>
       <h3><a href="https://snabbles.itch.io/vector-canyon-simulator">VECTRENCH</a></h3>
-      <p class="genre">Rail shooter</p>
-      <p class="blurb">A vector-graphics rail shooter through a canyon: eight levels, special weapons and a leaderboard. Plays best on a phone.</p>
-      <a class="play" href="https://snabbles.itch.io/vector-canyon-simulator">Play free in your browser →</a>
+      <ul class="tags"><li>Rail shooter</li></ul>
+      <p class="blurb">Think you can bullseye a womp rat from 150 yards out? Then prove it. Dodge and weave your ship through treacherous canyons, reach the ventilation shaft, and launch a missile straight down it for victory… Wait, what?!</p>
+      <p class="platforms">Plays on: Web browser</p>
+      <a class="play" href="https://snabbles.itch.io/vector-canyon-simulator">Play free ▸</a>
     </article>
     </div>
   </div>
 </section>
 
-<section id="about" class="about">
-  <div class="wrap">
-    <h2>About</h2>
-    <p>Snabbles Games is an independent game studio in South Bend, Indiana.</p>
-  </div>
-</section>
-
-<section id="contact" class="contact">
-  <div class="wrap">
-    <h2>Contact</h2>
-    <p><a href="mailto:dev@snabblesgames.com">dev@snabblesgames.com</a></p>
+<section class="band">
+  <div class="wrap split">
+    <div id="about">
+      <h2 class="kicker">About</h2>
+      <p class="lead">Snabbles Games is an independent game studio in South Bend, Indiana.</p>
+    </div>
+    <div id="contact">
+      <h2 class="kicker">Contact</h2>
+      <p><a class="mail" href="mailto:dev@snabblesgames.com">dev@snabblesgames.com</a></p>
+      <p>Press and creators: logos and colours are on the <a href="/brand/">brand page</a>.</p>
+    </div>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">© 2026 Snabbles Games, LLC · <a href="https://snabbles.itch.io">Snabbles Games on itch.io</a> · <a href="/privacy/">Privacy</a></div>
+  <div class="wrap">
+    <img class="px" src="/img/brand/snabbles-mark-small-32.png" width="32" height="32" alt="">
+    <span>© 2026 Snabbles Games, LLC</span> · <a href="https://snabbles.itch.io">itch.io</a> · <a href="/brand/">Brand</a> · <a href="/privacy/">Privacy</a>
+  </div>
 </footer>
 
 </body>

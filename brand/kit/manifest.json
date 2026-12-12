@@ -1,0 +1,302 @@
+[
+ {
+  "file": "mark/snabbles-mark.svg",
+  "use": "Master cartridge mark, vector, any size"
+ },
+ {
+  "file": "mark/snabbles-mark-64.png",
+  "use": "Cartridge mark, transparent, 64 px"
+ },
+ {
+  "file": "mark/snabbles-mark-128.png",
+  "use": "Cartridge mark, transparent, 128 px"
+ },
+ {
+  "file": "mark/snabbles-mark-256.png",
+  "use": "Cartridge mark, transparent, 256 px"
+ },
+ {
+  "file": "mark/snabbles-mark-512.png",
+  "use": "Cartridge mark, transparent, 512 px"
+ },
+ {
+  "file": "mark/snabbles-mark-1024.png",
+  "use": "Cartridge mark, transparent, 1024 px"
+ },
+ {
+  "file": "mark/snabbles-mark-on-night-512.png",
+  "use": "Cartridge mark on Night, 512 px"
+ },
+ {
+  "file": "mark/snabbles-mark-on-night-1024.png",
+  "use": "Cartridge mark on Night, 1024 px"
+ },
+ {
+  "file": "s-mark/snabbles-s.svg",
+  "use": "S mark, vector (32 grid)"
+ },
+ {
+  "file": "s-mark/snabbles-s-16.png",
+  "use": "S mark drawn for 16 px"
+ },
+ {
+  "file": "s-mark/snabbles-s-24.png",
+  "use": "S mark drawn for 24 px"
+ },
+ {
+  "file": "s-mark/snabbles-s-32.png",
+  "use": "S mark drawn for 32 px"
+ },
+ {
+  "file": "s-mark/snabbles-s-48.png",
+  "use": "S mark drawn for 48 px"
+ },
+ {
+  "file": "s-mark/snabbles-s-128.png",
+  "use": "S mark, transparent, 128 px"
+ },
+ {
+  "file": "s-mark/snabbles-s-256.png",
+  "use": "S mark, transparent, 256 px"
+ },
+ {
+  "file": "s-mark/snabbles-s-512.png",
+  "use": "S mark, transparent, 512 px"
+ },
+ {
+  "file": "wordmark/snabbles-wordmark-two-line.svg",
+  "use": "Wordmark, two-line, vector"
+ },
+ {
+  "file": "wordmark/snabbles-wordmark-two-line-4x.png",
+  "use": "Wordmark, two-line, 468 px wide"
+ },
+ {
+  "file": "wordmark/snabbles-wordmark-two-line-8x.png",
+  "use": "Wordmark, two-line, 936 px wide"
+ },
+ {
+  "file": "wordmark/snabbles-wordmark-one-line.svg",
+  "use": "Wordmark, one-line, vector"
+ },
+ {
+  "file": "wordmark/snabbles-wordmark-one-line-4x.png",
+  "use": "Wordmark, one-line, 792 px wide"
+ },
+ {
+  "file": "wordmark/snabbles-wordmark-one-line-8x.png",
+  "use": "Wordmark, one-line, 1584 px wide"
+ },
+ {
+  "file": "lockup/snabbles-horizontal.svg",
+  "use": "Horizontal lockup, vector"
+ },
+ {
+  "file": "lockup/snabbles-horizontal-2x.png",
+  "use": "Horizontal lockup, transparent, 374 px wide"
+ },
+ {
+  "file": "lockup/snabbles-horizontal-4x.png",
+  "use": "Horizontal lockup, transparent, 748 px wide"
+ },
+ {
+  "file": "lockup/snabbles-horizontal-8x.png",
+  "use": "Horizontal lockup, transparent, 1496 px wide"
+ },
+ {
+  "file": "lockup/snabbles-horizontal-on-night-4x.png",
+  "use": "Horizontal lockup on Night, 812 px wide"
+ },
+ {
+  "file": "lockup/snabbles-stacked.svg",
+  "use": "Stacked lockup, vector"
+ },
+ {
+  "file": "lockup/snabbles-stacked-2x.png",
+  "use": "Stacked lockup, transparent, 234 px wide"
+ },
+ {
+  "file": "lockup/snabbles-stacked-4x.png",
+  "use": "Stacked lockup, transparent, 468 px wide"
+ },
+ {
+  "file": "lockup/snabbles-stacked-8x.png",
+  "use": "Stacked lockup, transparent, 936 px wide"
+ },
+ {
+  "file": "lockup/snabbles-stacked-on-night-4x.png",
+  "use": "Stacked lockup on Night, 532 px wide"
+ },
+ {
+  "file": "lockup/snabbles-compact.svg",
+  "use": "Compact lockup, vector"
+ },
+ {
+  "file": "lockup/snabbles-compact-2x.png",
+  "use": "Compact lockup, transparent, 466 px wide"
+ },
+ {
+  "file": "lockup/snabbles-compact-4x.png",
+  "use": "Compact lockup, transparent, 932 px wide"
+ },
+ {
+  "file": "lockup/snabbles-compact-8x.png",
+  "use": "Compact lockup, transparent, 1864 px wide"
+ },
+ {
+  "file": "lockup/snabbles-compact-on-night-4x.png",
+  "use": "Compact lockup on Night, 996 px wide"
+ },
+ {
+  "file": "lockup/snabbles-email-signature.png",
+  "use": "Email signature (horizontal lockup, 2x)"
+ },
+ {
+  "file": "mark/snabbles-mark-small-32.png",
+  "use": "Cartridge drawn for 32 px"
+ },
+ {
+  "file": "mark/snabbles-mark-small-32.svg",
+  "use": "Cartridge drawn for 32 px, vector"
+ },
+ {
+  "file": "mark/snabbles-mark-small-48.png",
+  "use": "Cartridge drawn for 48 px"
+ },
+ {
+  "file": "mark/snabbles-mark-small-48.svg",
+  "use": "Cartridge drawn for 48 px, vector"
+ },
+ {
+  "file": "favicon/favicon.svg",
+  "use": "Browser tab icon (SVG, 32-cell cartridge)"
+ },
+ {
+  "file": "favicon/favicon.ico",
+  "use": "Browser tab icon: S at 16, cartridge at 32 and 48"
+ },
+ {
+  "file": "favicon/favicon-16.png",
+  "use": "Favicon PNG 16 px"
+ },
+ {
+  "file": "favicon/favicon-32.png",
+  "use": "Favicon PNG 32 px"
+ },
+ {
+  "file": "favicon/favicon-48.png",
+  "use": "Favicon PNG 48 px"
+ },
+ {
+  "file": "favicon/apple-touch-icon.png",
+  "use": "iOS home screen, 180 px"
+ },
+ {
+  "file": "favicon/icon-192.png",
+  "use": "Android/PWA icon 192 px"
+ },
+ {
+  "file": "favicon/icon-512.png",
+  "use": "Android/PWA icon 512 px"
+ },
+ {
+  "file": "favicon/icon-maskable-512.png",
+  "use": "PWA maskable icon 512 px (safe zone)"
+ },
+ {
+  "file": "favicon/site.webmanifest",
+  "use": "Web app manifest"
+ },
+ {
+  "file": "avatar/square-transparent-512.png",
+  "use": "itch.io profile image (512)"
+ },
+ {
+  "file": "avatar/square-night-576.png",
+  "use": "Square avatar on Night, 576"
+ },
+ {
+  "file": "avatar/square-night-1024.png",
+  "use": "Square avatar on Night, 1024 (master upload)"
+ },
+ {
+  "file": "avatar/circle-safe-400.png",
+  "use": "X/Twitter, Bluesky, Discord, GitHub (400, survives a circle crop)"
+ },
+ {
+  "file": "avatar/circle-safe-800.png",
+  "use": "YouTube, Mastodon, Reddit (800, circle-safe)"
+ },
+ {
+  "file": "avatar/steam-avatar-184.png",
+  "use": "Steam community / developer avatar 184"
+ },
+ {
+  "file": "banner/og-1200x630.png",
+  "use": "Link previews (Open Graph / Twitter card), 1200x630"
+ },
+ {
+  "file": "banner/x-header-1500x500.png",
+  "use": "X/Twitter and Bluesky header 1500x500"
+ },
+ {
+  "file": "banner/banner-1920x480.png",
+  "use": "Wide banner: itch profile, Steam curator/creator, Discord"
+ },
+ {
+  "file": "banner/youtube-2560x1440.png",
+  "use": "YouTube channel art 2560x1440 (logo inside the 1546x423 safe area)"
+ },
+ {
+  "file": "banner/github-social-1280x640.png",
+  "use": "GitHub repo social preview 1280x640"
+ },
+ {
+  "file": "banner/web-backdrop-480x160.png",
+  "use": "Website hero backdrop, 1 px per cell: scale with image-rendering: pixelated"
+ },
+ {
+  "file": "mono/snabbles-mark-ink.png",
+  "use": "One-colour mark in ink (print, embossing, stamps, watermarks)"
+ },
+ {
+  "file": "mono/snabbles-s-ink.png",
+  "use": "One-colour s in ink (print, embossing, stamps, watermarks)"
+ },
+ {
+  "file": "mono/snabbles-wordmark-two-line-ink.png",
+  "use": "One-colour wordmark-two-line in ink (print, embossing, stamps, watermarks)"
+ },
+ {
+  "file": "mono/snabbles-mark-white.png",
+  "use": "One-colour mark in white (print, embossing, stamps, watermarks)"
+ },
+ {
+  "file": "mono/snabbles-s-white.png",
+  "use": "One-colour s in white (print, embossing, stamps, watermarks)"
+ },
+ {
+  "file": "mono/snabbles-wordmark-two-line-white.png",
+  "use": "One-colour wordmark-two-line in white (print, embossing, stamps, watermarks)"
+ },
+ {
+  "file": "mono/snabbles-mark-gold.png",
+  "use": "One-colour mark in gold (print, embossing, stamps, watermarks)"
+ },
+ {
+  "file": "mono/snabbles-s-gold.png",
+  "use": "One-colour s in gold (print, embossing, stamps, watermarks)"
+ },
+ {
+  "file": "mono/snabbles-wordmark-two-line-gold.png",
+  "use": "One-colour wordmark-two-line in gold (print, embossing, stamps, watermarks)"
+ },
+ {
+  "file": "palette.json",
+  "use": "Every colour, hex"
+ },
+ {
+  "file": "palette.css",
+  "use": "CSS custom properties for the site"
+ }
+]

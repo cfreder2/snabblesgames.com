@@ -1,0 +1,170 @@
+/* Snabbles Games: site styles. Colours and rules come from the brand guide at /brand/.
+   The studio chrome is dark and quiet so each game's own art can carry its own theme. */
+
+@font-face { font-family: "Silkscreen"; src: url(../fonts/silkscreen-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Silkscreen"; src: url(../fonts/silkscreen-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  /* UI */
+  --night: #100f18;
+  --panel: #1a1926;
+  --panel-raised: #242334;
+  --line: #343542;
+  --text: #eceaf2;
+  --text-dim: #a09eb4;
+  /* logo colours, used as accents */
+  --ink: #0c0b12;
+  --gold: #fedc03;
+  --gold-light: #fef682;
+  --orange: #d56001;
+  --rust: #ac3b01;
+  --cyan: #02c8f0;
+  --bolt: #96f5fc;
+  --label-mid: #077096;
+  --shell-light: #828396;
+  --shell-shadow: #1b1c26;
+
+  --pixel: "Silkscreen", ui-monospace, Menlo, monospace;
+  --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--night); scroll-padding-top: 88px; }
+body { margin: 0; color: var(--text); font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+img.px, .px img { image-rendering: pixelated; image-rendering: crisp-edges; }
+a { color: var(--cyan); text-underline-offset: 3px; }
+a:hover { color: var(--bolt); }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+/* ---- header ---- */
+.top { position: sticky; top: 0; z-index: 10; background: rgba(16, 15, 24, .92); backdrop-filter: blur(8px);
+       border-bottom: 2px solid var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 16px; }
+.top .logo { display: block; line-height: 0; }
+.top .logo img { height: 64px; width: auto; }
+/* home page: the hero already shows the logo, so the bar slides in only once the hero has scrolled away */
+.home .top { position: fixed; left: 0; right: 0; transition: transform .2s steps(4); }
+.hero-on .home .top { transform: translateY(-110%); }
+.hero-copy { max-width: 26em; }
+.top nav { display: flex; gap: 28px; }
+.top nav a { font: 400 16px/1 var(--pixel); color: var(--text); text-decoration: none; text-transform: uppercase; }
+.top nav a:hover { color: var(--gold); }
+
+/* ---- pixel button ---- */
+.btn { display: inline-block; font: 700 16px/1 var(--pixel); text-transform: uppercase; text-decoration: none;
+       color: var(--ink); background: var(--gold); padding: 15px 22px 14px; border: 3px solid var(--ink);
+       box-shadow: inset 3px 3px 0 var(--gold-light), inset -3px -3px 0 var(--orange), 4px 4px 0 var(--ink); }
+.btn:hover { color: var(--ink); background: #ffe540; }
+.btn:active { transform: translate(2px, 2px); box-shadow: inset 3px 3px 0 var(--gold-light), inset -3px -3px 0 var(--orange), 2px 2px 0 var(--ink); }
+.btn.ghost { color: var(--text); background: var(--panel-raised);
+             box-shadow: inset 3px 3px 0 #3c3b52, inset -3px -3px 0 var(--shell-shadow), 4px 4px 0 var(--ink); }
+.btn.ghost:hover { color: var(--gold); }
+
+/* ---- studio hero: a cartridge drops into a console, then lightning ---- */
+.hero { position: relative; overflow: hidden; border-bottom: 2px solid var(--line); --px: 3px;
+        background: var(--night) url(../img/brand/web-backdrop-480x160.png) center top / auto 170% repeat-x;
+        image-rendering: pixelated; }
+.hero .wrap { position: relative; display: flex; align-items: center; justify-content: center; gap: calc(14 * var(--px));
+              padding: 44px 24px 40px; }
+.hero img { image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
+.rig { position: relative; flex: none; width: calc(112 * var(--px)); height: calc(82 * var(--px));
+       padding: 0; border: 0; background: none; cursor: pointer; }
+.rig:focus-visible { outline-offset: 8px; }
+.rig img { position: absolute; }
+.rig .c-back, .rig .c-front, .rig .c-led { left: 0; top: calc(42 * var(--px)); width: calc(112 * var(--px)); height: calc(40 * var(--px)); }
+.rig .c-cart { left: calc(25 * var(--px)); top: 0; width: calc(62 * var(--px)); height: calc(64 * var(--px)); will-change: transform; }
+.rig .c-led { opacity: 1; }
+.hero-copy { max-width: 30em; }
+.hero h1 { margin: 0; line-height: 0; }
+.c-word { width: calc(117 * var(--px)); height: calc(36 * var(--px)); }
+.hero .tagline { margin: 22px 0 24px; font-size: 20px; color: var(--text); text-shadow: 0 2px 0 var(--ink); }
+.hero .actions { display: flex; gap: 16px; flex-wrap: wrap; }
+/* before the cartridge goes in: light off, name dark */
+.boot .rig .c-led { opacity: 0; }
+.boot .c-word { opacity: 0; }
+.boot .rig .c-cart { transform: translateY(-200vh); }
+.zap { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 50;
+       image-rendering: pixelated; image-rendering: crisp-edges; display: none; }
+
+/* ---- sections ---- */
+section { padding: 72px 0; }
+.kicker { font: 400 16px/1 var(--pixel); text-transform: uppercase; color: var(--gold); margin: 0 0 18px;
+          text-shadow: 2px 2px 0 var(--rust); letter-spacing: .02em; }
+h2.kicker { font-size: 32px; margin-bottom: 28px; text-shadow: 3px 3px 0 var(--rust), 5px 5px 0 var(--ink); }
+
+/* a frame with a hard pixel bevel, like moulded plastic */
+.frame { display: block; position: relative; background: var(--panel); border: 3px solid var(--ink);
+         box-shadow: inset 3px 3px 0 var(--shell-light), inset -3px -3px 0 var(--shell-shadow); padding: 9px; }
+.frame img { display: block; width: 100%; height: 100%; object-fit: cover; border: 2px solid var(--ink); }
+a.frame { transition: transform .12s steps(2), box-shadow .12s steps(2); }
+a.frame:hover { transform: translate(-3px, -3px);
+                box-shadow: inset 3px 3px 0 var(--shell-light), inset -3px -3px 0 var(--shell-shadow), 6px 6px 0 var(--gold); }
+
+/* featured game */
+.featured { display: grid; grid-template-columns: 1.45fr 1fr; gap: 40px; align-items: center; }
+.featured .frame { aspect-ratio: 16 / 9; }
+.featured h3 { font: 800 clamp(30px, 4vw, 44px)/1.08 var(--sans); margin: 0 0 14px; letter-spacing: -.01em; }
+.featured p { color: var(--text-dim); margin: 0 0 24px; font-size: 18px; }
+
+/* game grid */
+.games { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(420px, 100%), 1fr)); gap: 56px 40px; }
+.card { display: flex; flex-direction: column; }
+.card .frame { aspect-ratio: 63 / 50; margin-bottom: 18px; }
+.card h3 { font: 800 22px/1.2 var(--sans); margin: 0 0 6px; }
+.card h3 a { color: var(--text); text-decoration: none; }
+.card h3 a:hover { color: var(--gold); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; padding: 0; list-style: none; }
+.tags li { font: 700 11px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--bolt);
+           background: #0b2433; border: 2px solid var(--label-mid); padding: 5px 7px 4px; }
+.card p.blurb { color: var(--text-dim); margin: 0 0 16px; font-size: 16px; }
+.platforms { font-size: 13px; letter-spacing: .04em; color: var(--text-dim); margin: -6px 0 16px; }
+.card .play { margin-top: auto; font: 400 16px/1 var(--pixel); text-transform: uppercase; text-decoration: none; color: var(--gold); }
+.card .play:hover { color: var(--gold-light); }
+
+/* about / contact */
+.band { background: var(--panel); border-top: 2px solid var(--line); border-bottom: 2px solid var(--line); }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.split p { color: var(--text-dim); margin: 0 0 12px; max-width: 34em; }
+.split p.lead { color: var(--text); font-size: 19px; }
+.mail { font-size: 22px; font-weight: 700; }
+
+/* footer */
+footer { padding: 28px 0 44px; color: var(--text-dim); font-size: 14px; }
+footer .wrap { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+footer img { width: 32px; height: 32px; }
+footer a { color: var(--text-dim); }
+footer a:hover { color: var(--gold); }
+
+/* plain document pages (privacy, brand) */
+.doc { max-width: 780px; }
+.doc h1 { font: 800 clamp(32px, 5vw, 48px)/1.1 var(--sans); margin: 0 0 8px; }
+.doc h2 { font: 800 24px/1.25 var(--sans); margin: 44px 0 12px; }
+.doc p, .doc li { color: var(--text-dim); }
+.doc p.lead { color: var(--text); font-size: 19px; }
+.doc strong { color: var(--text); }
+.doc ul { padding-left: 1.2em; }
+.doc li { margin: 0 0 6px; }
+.date { color: var(--text-dim); margin: 0 0 36px; font-size: 15px; }
+
+@media (max-width: 860px) {
+  .featured, .split { grid-template-columns: 1fr; gap: 28px; }
+  .hero .wrap { flex-direction: column; text-align: center; gap: 28px; }
+  .hero .actions { justify-content: center; }
+  .c-word { margin: 0 auto; }
+}
+@media (max-width: 620px) {
+  .top .logo img { height: 32px; }
+  .top nav { gap: 18px; }
+  .top nav a { font-size: 12px; }
+  .top nav a.wide { display: none; }
+  .hero { --px: 2px; }
+  .hero .wrap { padding: 32px 20px 40px; }
+  .hero .tagline { font-size: 18px; }
+  h2.kicker { font-size: 24px; }
+  section { padding: 56px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  a.frame, .btn, .home .top { transition: none; }
+  a.frame:hover { transform: none; }
+}
