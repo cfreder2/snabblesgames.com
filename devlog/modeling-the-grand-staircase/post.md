@@ -2,17 +2,18 @@
 title: Modeling the grand staircase
 date: 2026-12-12
 game: museum
+cover: built-from-the-lobby.webp
 ---
 
-I rebuilt the grand staircase this morning, then compared it with photos and found the stairs were wrong. This is how I'm remodeling them.
+I rebuilt the grand staircase this morning, then compared it with photos and found the stairs were wrong. This is how I remodeled them.
 
-## 1. What's there now
+## 1. What was there
 
-![The staircase in the game now, from the lobby](now-from-the-lobby.webp)
+![The old staircase, from the lobby](before-from-the-lobby.webp)
 
-One wide flight goes up to a landing, and two flights double back to the balcony. The arcade, skylight and garland are staying.
+One wide flight went up to a landing, and two flights doubled back to the balcony. The arcade, skylight and garland stayed.
 
-![The arcade, skylight and garland from the balcony](now-from-the-balcony.webp)
+![The arcade, skylight and garland from the balcony](before-from-the-balcony.webp)
 
 ## 2. Read the photos
 
@@ -33,9 +34,9 @@ I drew the room as a wireframe, colored by level: blue for floors and balconies,
 
 ## 4. Overlay the old stairs
 
-In red, the current stairs run up the middle to a landing at 2.6 m, where the plan has a low landing and the statue.
+In red, the old stairs run up the middle to a landing at 2.6 m, where the plan has a low landing and the statue.
 
-![The wireframe with the current stairs in red](outline-over-the-old-stairs.webp)
+![The wireframe with the old stairs in red](outline-over-the-old-stairs.webp)
 
 ## 5. Check it from the photo positions
 
@@ -43,6 +44,18 @@ I put the camera where the photos were taken and compared the proportions.
 
 ![The wireframe from the east balcony, looking toward the lobby](outline-photo-view.webp)
 
+## 6. Build it
+
+The new stairs follow the wireframe: five steps up to the central landing, five more each side, and long flights from the side landings up to the balcony. Balustrades, handrails and garland run along every flight.
+
+![The new staircase from the lobby](built-from-the-lobby.webp)
+
+![Across the hall, with a long flight up each side](built-from-the-landing.webp)
+
+![The long flights from the balcony](built-from-the-balcony.webp)
+
+![Under the long flights](built-underneath.webp)
+
 ## Next
 
-Stone treads, balustrades and handrails, the garland on the new flights, and checking that the toy car can drive up each flight.
+The columns: deeper capitals, the moldings above them, and smaller, more varied marble on the lower floor.

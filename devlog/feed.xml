@@ -12,11 +12,11 @@
     <guid>https://snabblesgames.com/devlog/modeling-the-grand-staircase/</guid>
     <pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
     <category>Sorry, the Museum is Closed</category>
-    <description>&lt;p&gt;I rebuilt the grand staircase this morning, then compared it with photos and found the stairs were wrong. This is how I&#x27;m remodeling them.&lt;/p&gt;
-&lt;h2&gt;1. What&#x27;s there now&lt;/h2&gt;
-&lt;p&gt;&lt;img alt=&quot;The staircase in the game now, from the lobby&quot; src=&quot;https://snabblesgames.com/devlog/modeling-the-grand-staircase/now-from-the-lobby.webp&quot; /&gt;&lt;/p&gt;
-&lt;p&gt;One wide flight goes up to a landing, and two flights double back to the balcony. The arcade, skylight and garland are staying.&lt;/p&gt;
-&lt;p&gt;&lt;img alt=&quot;The arcade, skylight and garland from the balcony&quot; src=&quot;https://snabblesgames.com/devlog/modeling-the-grand-staircase/now-from-the-balcony.webp&quot; /&gt;&lt;/p&gt;
+    <description>&lt;p&gt;I rebuilt the grand staircase this morning, then compared it with photos and found the stairs were wrong. This is how I remodeled them.&lt;/p&gt;
+&lt;h2&gt;1. What was there&lt;/h2&gt;
+&lt;p&gt;&lt;img alt=&quot;The old staircase, from the lobby&quot; src=&quot;https://snabblesgames.com/devlog/modeling-the-grand-staircase/before-from-the-lobby.webp&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;One wide flight went up to a landing, and two flights doubled back to the balcony. The arcade, skylight and garland stayed.&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&quot;The arcade, skylight and garland from the balcony&quot; src=&quot;https://snabblesgames.com/devlog/modeling-the-grand-staircase/before-from-the-balcony.webp&quot; /&gt;&lt;/p&gt;
 &lt;h2&gt;2. Read the photos&lt;/h2&gt;
 &lt;p&gt;From photos on Wikimedia Commons:&lt;/p&gt;
 &lt;ul&gt;
@@ -30,13 +30,19 @@
 &lt;p&gt;&lt;img alt=&quot;The proposed staircase as a wireframe, each level labeled with its height&quot; src=&quot;https://snabblesgames.com/devlog/modeling-the-grand-staircase/outline-orbit.webp&quot; /&gt;&lt;/p&gt;
 &lt;p&gt;&lt;img alt=&quot;The same wireframe from directly above&quot; src=&quot;https://snabblesgames.com/devlog/modeling-the-grand-staircase/outline-from-above.webp&quot; /&gt;&lt;/p&gt;
 &lt;h2&gt;4. Overlay the old stairs&lt;/h2&gt;
-&lt;p&gt;In red, the current stairs run up the middle to a landing at 2.6 m, where the plan has a low landing and the statue.&lt;/p&gt;
-&lt;p&gt;&lt;img alt=&quot;The wireframe with the current stairs in red&quot; src=&quot;https://snabblesgames.com/devlog/modeling-the-grand-staircase/outline-over-the-old-stairs.webp&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;In red, the old stairs run up the middle to a landing at 2.6 m, where the plan has a low landing and the statue.&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&quot;The wireframe with the old stairs in red&quot; src=&quot;https://snabblesgames.com/devlog/modeling-the-grand-staircase/outline-over-the-old-stairs.webp&quot; /&gt;&lt;/p&gt;
 &lt;h2&gt;5. Check it from the photo positions&lt;/h2&gt;
 &lt;p&gt;I put the camera where the photos were taken and compared the proportions.&lt;/p&gt;
 &lt;p&gt;&lt;img alt=&quot;The wireframe from the east balcony, looking toward the lobby&quot; src=&quot;https://snabblesgames.com/devlog/modeling-the-grand-staircase/outline-photo-view.webp&quot; /&gt;&lt;/p&gt;
+&lt;h2&gt;6. Build it&lt;/h2&gt;
+&lt;p&gt;The new stairs follow the wireframe: five steps up to the central landing, five more each side, and long flights from the side landings up to the balcony. Balustrades, handrails and garland run along every flight.&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&quot;The new staircase from the lobby&quot; src=&quot;https://snabblesgames.com/devlog/modeling-the-grand-staircase/built-from-the-lobby.webp&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&quot;Across the hall, with a long flight up each side&quot; src=&quot;https://snabblesgames.com/devlog/modeling-the-grand-staircase/built-from-the-landing.webp&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&quot;The long flights from the balcony&quot; src=&quot;https://snabblesgames.com/devlog/modeling-the-grand-staircase/built-from-the-balcony.webp&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&quot;Under the long flights&quot; src=&quot;https://snabblesgames.com/devlog/modeling-the-grand-staircase/built-underneath.webp&quot; /&gt;&lt;/p&gt;
 &lt;h2&gt;Next&lt;/h2&gt;
-&lt;p&gt;Stone treads, balustrades and handrails, the garland on the new flights, and checking that the toy car can drive up each flight.&lt;/p&gt;</description>
+&lt;p&gt;The columns: deeper capitals, the moldings above them, and smaller, more varied marble on the lower floor.&lt;/p&gt;</description>
   </item>
   <item>
     <title>Ship estimates now in real minutes</title>

@@ -13,6 +13,7 @@ A post lives in devlog/<slug>/post.md, images beside it:
   itch: https://...         (optional: where it is cross-posted)
   steam: https://...        (optional)
   gallery: a.webp, b.webp   (optional: images shown above the text)
+  cover: a.webp             (optional: the picture on the lists; else the first gallery image, else the first in the text)
   ---
 
   Markdown (or HTML) body. Images: ![alt](a.webp)
@@ -76,7 +77,7 @@ def read_post(slug):
     first_p = next((p.get_text(" ", strip=True) for p in soup.find_all("p") if p.get_text(strip=True)), "")
     meta["summary"] = first_p if len(first_p) <= 220 else first_p[:217].rsplit(" ", 1)[0] + "…"
     first_img = soup.find("img")
-    meta["cover"] = meta["gallery"][0] if meta["gallery"] else (first_img["src"] if first_img else "")
+    meta["cover"] = meta.get("cover") or (meta["gallery"][0] if meta["gallery"] else (first_img["src"] if first_img else ""))
     stamp = meta.get("published", meta["date"]).replace(" UTC", "")
     try:
         meta["when"] = dt.datetime.fromisoformat(stamp).replace(tzinfo=dt.timezone.utc)
