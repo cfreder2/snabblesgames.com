@@ -1,0 +1,53 @@
+TITLE: The Far Gate, and the first two days of fixes
+
+[img]UPLOAD THIS IMAGE: img-9eed754bbe.webp[/img]
+[img]UPLOAD THIS IMAGE: img-c53dff37a3.webp[/img]
+[img]UPLOAD THIS IMAGE: img-654f8ac971.webp[/img]
+[img]UPLOAD THIS IMAGE: img-bbe6607fc9.webp[/img]
+[img]UPLOAD THIS IMAGE: img-451c12c2c7.webp[/img]
+
+Thank you to everyone who played in the first two days. Here is what changed since launch.
+ 
+[h2]Crossing the Far Gate[/h2]
+ 
+Crossing the Gate used to be a short flash and a new map. It is now the end of a chapter.
+ 
+[img]UPLOAD THIS IMAGE: img-87e07b4fdb.jpg[/img]
+ 
+[list] 
+[*][b]The Gate shows your run:[/b] credits earned, ships that did not get past you, systems charted, every ship you flew and the people you met. 
+[*][b]Spend your Legacy Stars before you cross.[/b] The upgrades you choose come through with you. 
+[*][b]The crossing is a short scene.[/b] Your flagship holds the Gate open while a small launch goes through. Then the run plays backwards to Day 1. 
+[/list]
+ 
+[img]UPLOAD THIS IMAGE: img-928691917c.jpg[/img]
+ 
+[img]UPLOAD THIS IMAGE: img-88c62053a5.jpg[/img]
+ 
+[img]UPLOAD THIS IMAGE: img-1756ce59ce.jpg[/img]
+ 
+On the far side, Teller writes up the galaxy you left, then tells you what came through with you.
+ 
+[h2]For new captains[/h2]
+ 
+[list] 
+[*]New games start at 4x speed, with the goal [b]Keep buying bigger ships[/b] already set. Teller buys upgrades as it goes, so the first bigger ship comes in a couple of minutes. 
+[*]Teller’s standing orders are smarter from the start. It takes escort, bounty, convoy and rescue jobs, answers distress calls when it is safe, and judges tolls. 
+[*]The first port stop is shorter, and every sale shows the profit under your credits. 
+[/list]
+ 
+Saved games keep the orders you set.
+ 
+[h2]For everyone[/h2]
+ 
+[list] 
+[*]Every purchase shows on the ship: a flash, a ring, and the name rising over the hull. Shields are visible, and brighter as they grow. 
+[*][b]Space always fires[/b] when you take the helm. It used to do nothing unless a ship was lined up. 
+[*]A [b]Stop new jobs[/b] button on the Jobs panel: Teller finishes the jobs it has and takes no new ones. This was the first player request. 
+[*]The rail, shock and pack-seeker turrets, and the cold running, lattice, hive and salvage modules, have their own art. They used to show as grey discs. 
+[*]Fixed: Teller could land at a port to escape a crew waiting outside it, then launch straight into it again, over and over. It now waits in port, then leaves by the jump point. 
+[*]If the game is updated while you have it open, it offers a Reload, and your save is kept. 
+[*]Upgrade cards no longer overlap on narrow screens. 
+[/list]
+
+[i]Also on the Snabbles Games dev log: [url=https://snabblesgames.com/devlog/the-far-gate-and-the-first-two-days-of-fixes/]https://snabblesgames.com/devlog/the-far-gate-and-the-first-two-days-of-fixes/[/url][/i]

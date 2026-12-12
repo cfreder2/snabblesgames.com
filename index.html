@@ -17,6 +17,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Snabbles Games dev log" href="/devlog/feed.xml">
 <link rel="preload" href="/fonts/silkscreen-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
 <script>document.documentElement.classList.add("hero-on"); if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("boot");</script>
@@ -27,7 +28,7 @@
 <header class="top">
   <div class="wrap">
     <a class="logo" href="/" aria-label="Snabbles Games, home"><img class="px" src="/img/brand/snabbles-compact-2x.png" width="466" height="64" alt="Snabbles Games"></a>
-    <nav><a href="#games">Games</a><a class="wide" href="#about">About</a><a class="wide" href="#contact">Contact</a></nav>
+    <nav><a href="#games">Games</a><a class="wide" href="/devlog/">Dev log</a><a class="wide" href="#about">About</a><a class="wide" href="#contact">Contact</a></nav>
   </div>
 </header>
 
@@ -107,6 +108,41 @@
   </div>
 </section>
 
+<!-- devlog:latest (written by tools/devlog.py build) -->
+<section id="devlog">
+  <div class="wrap">
+    <h2 class="kicker">Dev log</h2>
+    <div class="post-list compact">
+    <article class="post-card" data-game="museum">
+      <a class="frame" href="/devlog/modeling-the-grand-staircase/"><img src="/devlog/modeling-the-grand-staircase/now-from-the-lobby.webp" loading="lazy" alt=""></a>
+      <div>
+        <p class="post-meta"><a class="chip" href="/devlog/?game=museum">Sorry, the Museum is Closed</a> <time datetime="2026-12-12">12 December 2026</time></p>
+        <h3><a href="/devlog/modeling-the-grand-staircase/">Modeling the grand staircase</a></h3>
+        <p class="blurb">I rebuilt the grand staircase this morning, then compared it with photos and found the stairs were wrong. This is how I&#x27;m remodeling them.</p>
+      </div>
+    </article>
+    <article class="post-card" data-game="far-gate-rising">
+      <a class="frame" href="/devlog/ship-estimates-now-in-real-minutes/"><img src="/img/games/fargate.jpg" loading="lazy" alt=""></a>
+      <div>
+        <p class="post-meta"><a class="chip" href="/devlog/?game=far-gate-rising">Far Gate Rising</a> <time datetime="2026-12-10">10 December 2026</time></p>
+        <h3><a href="/devlog/ship-estimates-now-in-real-minutes/">Ship estimates now in real minutes</a></h3>
+        <p class="blurb">Small fix today. The goal panel tells you roughly when you can afford your next ship, but it was counting game time. At 4x speed that made every wait look four times longer than it was: a new captain’s first bigger…</p>
+      </div>
+    </article>
+    <article class="post-card" data-game="far-gate-rising">
+      <a class="frame" href="/devlog/136-captains-in-four-days/"><img src="/devlog/136-captains-in-four-days/img-18d1e1e43e.webp" loading="lazy" alt=""></a>
+      <div>
+        <p class="post-meta"><a class="chip" href="/devlog/?game=far-gate-rising">Far Gate Rising</a> <time datetime="2026-12-10">10 December 2026</time></p>
+        <h3><a href="/devlog/136-captains-in-four-days/">136 captains in four days</a></h3>
+        <p class="blurb">136 people have played Far Gate Rising since December 5. Thank you.</p>
+      </div>
+    </article>
+    </div>
+    <p class="more"><a class="play" href="/devlog/">All posts ▸</a></p>
+  </div>
+</section>
+<!-- /devlog:latest -->
+
 <section class="band">
   <div class="wrap split">
     <div id="about">
@@ -116,7 +152,7 @@
     <div id="contact">
       <h2 class="kicker">Contact</h2>
       <p><a class="mail" href="mailto:dev@snabblesgames.com">dev@snabblesgames.com</a></p>
-      <p>Press and creators: logos and colours are on the <a href="/brand/">brand page</a>.</p>
+      <p>Press and creators: logos and game art are in the <a href="/press/">press kit</a>.</p>
     </div>
   </div>
 </section>
@@ -124,7 +160,7 @@
 <footer>
   <div class="wrap">
     <img class="px" src="/img/brand/snabbles-mark-small-32.png" width="32" height="32" alt="">
-    <span>© 2026 Snabbles Games, LLC</span> · <a href="https://snabbles.itch.io">itch.io</a> · <a href="/brand/">Brand</a> · <a href="/privacy/">Privacy</a>
+    <span>© 2026 Snabbles Games, LLC</span> · <a href="https://snabbles.itch.io">itch.io</a> · <a href="/devlog/">Dev log</a> · <a href="/press/">Press kit</a> · <a href="/privacy/">Privacy</a>
   </div>
 </footer>
 
