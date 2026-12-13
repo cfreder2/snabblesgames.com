@@ -189,7 +189,7 @@ HEAD = """<!DOCTYPE html>
 <header class="top">
   <div class="wrap">
     <a class="logo" href="/" aria-label="Snabbles Games, home"><img class="px" src="/img/brand/snabbles-compact-2x.png" width="466" height="64" alt="Snabbles Games"></a>
-    <nav><a href="/#games">Games</a><a class="wide" href="/devlog/">Dev log</a><a class="wide" href="/#contact">Contact</a></nav>
+    <nav><a href="/games/">Games</a><a class="wide" href="/devlog/">Dev log</a><a class="wide" href="/#contact">Contact</a></nav>
   </div>
 </header>
 """

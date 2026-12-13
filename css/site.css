@@ -201,6 +201,36 @@ main.post > .post-meta { margin-bottom: 28px; }
   .prose { font-size: 17px; }
 }
 
+/* ---- game pages (tools/games.py) ---- */
+main.game { padding: 48px 24px 64px; }
+main.game > .kicker a { color: inherit; text-decoration: none; }
+.game-top { display: grid; grid-template-columns: 1.45fr 1fr; gap: 40px; align-items: center; margin: 0 0 28px; }
+.game-top .frame { aspect-ratio: 16 / 9; }
+.game-top iframe { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 3px solid var(--ink); background: #000; }
+.trailer { width: 100%; cursor: pointer; font: inherit; color: inherit; }
+.trailer .play-icon { position: absolute; inset: 0; margin: auto; width: 88px; height: 64px; display: grid; place-items: center;
+                      font: 700 26px/1 var(--pixel); color: var(--ink); background: var(--gold); border: 3px solid var(--ink);
+                      box-shadow: inset 3px 3px 0 var(--gold-light), inset -3px -3px 0 var(--orange), 4px 4px 0 var(--ink); }
+.trailer:hover .play-icon { background: #ffe540; }
+.game-intro h1 { font: 800 clamp(30px, 4vw, 44px)/1.08 var(--sans); margin: 0 0 12px; letter-spacing: -.01em; }
+.game-intro .lead { color: var(--text-dim); font-size: 18px; margin: 0 0 18px; }
+.game-actions { display: flex; flex-wrap: wrap; gap: 14px; margin: 0; }
+.shots { margin: 0 0 44px; }
+.game-body { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; align-items: start; }
+.game-info { background: var(--panel); border: 2px solid var(--line); padding: 20px 20px 6px; position: sticky; top: 92px; }
+.game-info h2.kicker { font-size: 18px; margin: 0 0 6px; text-shadow: 2px 2px 0 var(--rust); }
+.game-info dl { margin: 0; }
+.game-info dt { font: 700 11px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--text-dim); margin: 14px 0 0; }
+.game-info dd { margin: 5px 0 0; font-size: 15px; overflow-wrap: anywhere; }
+.game-info .statement { display: block; margin-top: 6px; color: var(--text-dim); font-size: 14px; line-height: 1.5; }
+.game-info .source { font-size: 13px; color: var(--text-dim); margin: 18px 0 12px; }
+.game-log { padding: 64px 0 0; }
+@media (max-width: 860px) {
+  .game-top, .game-body { grid-template-columns: 1fr; gap: 24px; }
+  .game-info { position: static; }
+  .shots { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+}
+
 @media (max-width: 860px) {
   .featured, .split { grid-template-columns: 1fr; gap: 28px; }
   .hero .wrap { flex-direction: column; text-align: center; gap: 28px; }

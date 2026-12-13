@@ -1,0 +1,53 @@
+{
+ "title": "MANTIS",
+ "tagline": "A physics platformer about being a praying mantis who dreams of being Spider-Man",
+ "description": "<p><strong>You are a praying mantis.</strong></p>\n\n\n\n<p>MANTIS is a short and free side-view physics platformer in which you play as a praying mantis. I was watching a praying mantis on my porch, and it was just fascinating watching it move and climb about. What would it feel like to be a mantis?? So I built this game for fun. I hope you enjoy being a praying mantis too!</p>\n<p>I leaned heavy into the physics, so he will climb and grip onto things like a real praying mantis. Also, plants, wind, and the environments are all simulated in the engine, so nothing is pre-scripted. When you land on a plant, you can use its momentum (spring) to launch yourself further.</p>\n<p>Attacking a bug mid-air propels you onward, allowing you to chain strikes together to \"swing\" across a level. While falling, hold jump to briefly deploy your wings and glide. Fun fact: not all praying mantises can fly!! Something I learned.</p>\n<p>There are 5 levels: a moonlit meadow, a marsh at sunset, a spore moon with half gravity, a prehistoric volcano, and a pirate cove. Did you know praying mantises are prehistoric creatures? I learned that too!!</p>\n<h2>Four worlds to play</h2>\n<ul>\n<li><strong>The Meadow.</strong> Race through a moonlit meadow, jumping the puddles, rebounding off broad leaves and vaulting off tall blades of grass.</li>\n<li><strong>The Marsh.</strong> Enjoy a beautiful sunset while you leap from lily pad to lily pad and swing through the reeds. Watch out for the fish.</li>\n<li><strong>The Spore Moon.</strong> Mantis visits a moon with half gravity, spore geysers and floating jellies. Watch out for the acid.</li>\n<li><strong>The Volcano.</strong> Is Mantis prehistoric? Actually, yes: mantises were around in the age of the dinosaurs. So leap over lava, dodge the eruptions, battle pterosaurs, climb a sauropod, and escape a T. rex.</li>\n</ul>\n<h2>Controls</h2>\n<h3>Keyboard</h3>\n<ul>\n<li><strong>Move, climb, aim</strong>: arrow keys or WASD</li>\n<li><strong>Jump</strong> (hold to go higher, hold while falling to glide): Space, Z or J</li>\n<li><strong>Strike, lunge, grab</strong> (hold to swing): X or K</li>\n<li><strong>Pause</strong>: P or Esc. <strong>Retry from the checkpoint</strong>: hold R. <strong>Sound</strong>: M</li>\n</ul>\n<h3>Gamepad</h3>\n<ul>\n<li>Left stick to move, <strong>A</strong> to jump, <strong>X</strong>, <strong>B</strong> or a right shoulder to strike, <strong>Start</strong> to pause, hold <strong>Back</strong> to retry</li>\n</ul>\n<h3>Phone or tablet</h3>\n<ul>\n<li>Your left thumb anywhere on the left half is the stick (how far you push sets the pace), with <strong>JUMP</strong> and a strike button on the right. The pause button is top right.</li>\n</ul>",
+ "video": "G17EVek4fkE",
+ "info": [
+  [
+   "Updated",
+   "2026-12-12"
+  ],
+  [
+   "Status",
+   "Released"
+  ],
+  [
+   "Platforms",
+   "Web browser"
+  ],
+  [
+   "Genre",
+   "Platformer"
+  ],
+  [
+   "Tags",
+   "bugs, Dinosaurs, gliding, insects, mobile, Neon, physics-based, prehistoric, procedural-animation, swinging"
+  ],
+  [
+   "Average session",
+   "A few minutes"
+  ],
+  [
+   "Languages",
+   "English"
+  ],
+  [
+   "Inputs",
+   "Keyboard, Touchscreen"
+  ],
+  [
+   "AI Disclosure",
+   "AI Assisted, Code, Graphics, Sounds"
+  ]
+ ],
+ "shots": [
+  "shot-01.webp",
+  "shot-02.webp",
+  "shot-03.webp",
+  "shot-04.webp",
+  "shot-05.webp",
+  "shot-06.webp"
+ ],
+ "fetched": "2026-12-13T12:44+00:00"
+}

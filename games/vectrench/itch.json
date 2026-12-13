@@ -1,0 +1,40 @@
+{
+ "title": "VECTRENCH - Vector Canyon Simulator",
+ "tagline": "VECTRENCH",
+ "description": "<p>Think you can bullseye a womp rat from 150 yards out? Then prove it.\r\n</p>\n<p>Dodge and weave your ship through treacherous canyons, reach the ventilation shaft, and launch a missile straight down it for victory… Wait, what?!\r\n</p>\n<ul><li>Battle through an eight-level campaign.\r\n</li><li>Unlock an arsenal of special weapons.\r\n</li><li>Race against yourself—or the leaderboard—in three modes: Fastest Time, High Score, and Pacifism.\r\n</li><li>Fly in third-person or switch to cockpit view when you feel the need for speed.\r\n</li><li>Enjoy a variety of glorious 8-bit chiptunes or compose your own with the custom soundtrack editor.\r\n</li></ul>\n<p>Relive the raw, unstoppable power of a 1990s Pentium with our state-of-the-art vector graphics!</p>\n\n<p><strong>What inspired Vectrench?</strong></p>\n<p>Vectrench grew out of my love for retro games, especially the neon vector chaos of <em>Geometry Wars</em>, the iconic stage-selection screen of <em>Mega Man 2</em>, the high-speed action of <em>Star Fox</em>, the sweeping on-rails adventure of <em>Panzer Dragoon</em>, and the immersive cockpit view of <em>X-Wing</em>.   I just built a game I wanted to play, and I hope you enjoy it too!<br/></p>\n<p><strong>Feedback</strong></p>\n<p>I'm still building it out, so any comments/improvements are likely going to be heard and improved.  If you like the game, be sure to donate to helping me improve it!<br/></p>\n<p><strong>Controls</strong></p>\n<p><em>Vectrench</em> plays best on a mobile phone in landscape mode using the virtual thumbstick.<br/></p>\n\n<p>You can also enable tilt controls. They’re more challenging but a lot of fun!\r\n</p>\n<p>PC and game controllers are supported, but I haven’t tested them as extensively yet, so they may still need a little tuning.\r\n</p>",
+ "video": null,
+ "info": [
+  [
+   "Updated",
+   "2026-12-12"
+  ],
+  [
+   "Status",
+   "In development"
+  ],
+  [
+   "Platforms",
+   "Web browser"
+  ],
+  [
+   "Genre",
+   "Action"
+  ],
+  [
+   "Tags",
+   "Retro, Short, starfox"
+  ],
+  [
+   "AI Disclosure",
+   "AI Assisted, Code, Graphics, Sounds"
+  ]
+ ],
+ "shots": [
+  "shot-01.webp",
+  "shot-02.webp",
+  "shot-03.webp",
+  "shot-04.webp",
+  "shot-05.webp"
+ ],
+ "fetched": "2026-12-13T12:44+00:00"
+}

@@ -1,0 +1,51 @@
+{
+ "title": "axi",
+ "tagline": "A magical axolotl adventure. Help Maisie find her sister.",
+ "description": "<p><strong>Maisie's little sister Junie is gone.</strong> She left a trail of bubbles that go past the lily pads, lets follow the bubbles to see where she went!</p>\n<p>AXI is a 2D platformer about an axolotl named Maisie who runs and\r\nclimbs on land and swims freely underwater.  Join her on a quest to find her missing sister, and discover what awaits in this platform / adventure game.  <br/></p>\n<p>The characters and world design was inspired by my 3rd grader.  I hope you enjoy it!</p>\n<h2>This is a sneak preview</h2>\n<p>This preview includes the first three stages of the game.  There are 24 levels planned across 9 different stages.  If you enjoyed the demo leave a comment!</p>\n<h3>Play on your Phone</h3>\n<p>AXI can be played in landscape on your phone.  Use the virtual joystick under your left\r\nthumb and the button under your right thumn. It also plays with a gamepad connected to your phone via bluetooth.</p>\n<h3>Play on your Computer</h3>\n<ul>\n<li><strong>Move</strong> — arrow keys, or <em>A</em> and <em>D</em></li>\n<li><strong>Climb, swim, duck</strong> — up and down, or <em>W</em> and <em>S</em></li>\n<li><strong>Jump</strong> — <em>Space</em>, <em>Z</em> or <em>K</em></li>\n<li><strong>Restart the stage</strong> — <em>R</em></li>\n<li><strong>Change language</strong> — <em>L</em></li>\n</ul>\n<h3>Gamepad</h3>\n<ul>\n<li><strong>Move</strong> — left stick or d-pad</li>\n<li><strong>Jump</strong> — any face button</li>\n<li><strong>Start</strong> — begin</li>\n<li><strong>Select</strong> — restart the stage</li>\n<li><strong>Change language</strong> — <em>LB</em> and <em>RB</em></li>\n</ul>\n<h2>Supported languages</h2>\n<p>English, Spanish, Brazilian Portuguese, French, German, Italian, Polish,\r\nTurkish, Russian, Indonesian, Korean, Japanese and Simplified Chinese. </p>",
+ "video": null,
+ "info": [
+  [
+   "Updated",
+   "2026-12-12"
+  ],
+  [
+   "Status",
+   "In development"
+  ],
+  [
+   "Platforms",
+   "Web browser"
+  ],
+  [
+   "Genre",
+   "Platformer, Adventure"
+  ],
+  [
+   "Tags",
+   "2D, axolotl, Controller, Cute, Family Friendly, Feel Good, kid, Singleplayer"
+  ],
+  [
+   "Average session",
+   "A few minutes"
+  ],
+  [
+   "Languages",
+   "German, Spanish; Latin America, French, Indonesian, Italian, Japanese, Korean, Polish, Portuguese (Brazil), Russian, Chinese (Simplified)"
+  ],
+  [
+   "Inputs",
+   "Keyboard, Mouse, Xbox controller, Joystick, Touchscreen"
+  ],
+  [
+   "AI Disclosure",
+   "AI Assisted, Code, Graphics, Sounds"
+  ]
+ ],
+ "shots": [
+  "shot-01.webp",
+  "shot-02.webp",
+  "shot-03.webp",
+  "shot-04.webp"
+ ],
+ "fetched": "2026-12-13T12:44+00:00"
+}
