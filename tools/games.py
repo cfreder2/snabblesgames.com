@@ -35,7 +35,7 @@ KIT = os.path.expanduser("~/Desktop/Sorry-the-Museum-is-Closed-itch/v11/shots")
 GAMES = [
     dict(slug="sorry-the-museum-is-closed", itch="sorry-the-museum-is-closed", devlog="museum", draft=True,
          play="https://cfreder2.github.io/sorry-the-museum-is-closed/", play_label="Play the free beta",
-         kicker="Coming soon", card_tags=["Exploration", "3D"], video="iTjIsaUoxJY",
+         kicker="Coming soon", card_tags=["Exploration", "3D"], video="zq2tipC0yZo",
          shots=[os.path.join(KIT, f) for f in ("01-look-closer.jpg", "02-staircase.jpg", "03-drone.jpg", "04-stunt.jpg",
                 "05-robot.jpg", "06-lions-snow.jpg", "07-grounds-pond.jpg", "08-rooftop-cards.jpg", "09-garage.jpg",
                 "10-map.jpg", "11-japanese-prints.jpg", "12-thorne-rooms.jpg")],
