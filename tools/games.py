@@ -30,15 +30,15 @@ OUT = os.path.join(ROOT, "games")
 SITE = devlog.SITE
 ITCH = "https://snabbles.itch.io/"
 UA = "Mozilla/5.0 (snabblesgames.com page builder)"
-KIT = os.path.expanduser("~/Desktop/Sorry-the-Museum-is-Closed-itch/v11/shots")
+KIT = os.path.expanduser("~/Desktop/Sorry-the-Museum-is-Closed-itch/v12/shots")
 
 GAMES = [
     dict(slug="sorry-the-museum-is-closed", itch="sorry-the-museum-is-closed", devlog="museum", draft=True,
          play="https://cfreder2.github.io/sorry-the-museum-is-closed/", play_label="Play the free beta",
          kicker="Coming soon", card_tags=["Exploration", "3D"], video="zq2tipC0yZo",
-         shots=[os.path.join(KIT, f) for f in ("01-look-closer.jpg", "02-staircase.jpg", "03-drone.jpg", "04-stunt.jpg",
-                "05-robot.jpg", "06-lions-snow.jpg", "07-grounds-pond.jpg", "08-rooftop-cards.jpg", "09-garage.jpg",
-                "10-map.jpg", "11-japanese-prints.jpg", "12-thorne-rooms.jpg")],
+         shots=[os.path.join(KIT, f) for f in ("01-alive-bedroom.jpg", "02-alive-grande-jatte.jpg", "03-robot.jpg",
+                "04-alive-moulin-rouge.jpg", "05-butler-field-lights.jpg", "06-alive-vesuvius.jpg", "07-alive-love-of-winter.jpg",
+                "08-singing-tree.jpg", "09-alive-cotopaxi.jpg", "10-front-lion.jpg", "11-garage.jpg", "12-whiteboard.jpg")],
          cover="/img/gallery-ruins.jpg", platforms="Free beta in your browser"),
     dict(slug="far-gate-rising", itch="far-gate-rising", devlog="far-gate-rising", cover="/img/games/fargate.jpg",
          card_tags=["Idle", "Space trading"], platforms="Plays on: Web browser"),
@@ -176,6 +176,16 @@ def itch_cli(*args):
 def fetch_draft(g, folder):
     desc_html = itch_cli("page", g["itch"], "--show-current")
     desc, video = clean_description(desc_html, folder)
+    # the itch page's Downloads section speaks of the files below the game on itch.io; this page has none to offer
+    # until the itch page is public, so it is left out here
+    soup = BeautifulSoup(desc, "html.parser")
+    for h in soup.find_all("h2"):
+        if h.get_text(strip=True) == "Downloads":
+            n = h.next_sibling
+            while n is not None and getattr(n, "name", None) != "h2":
+                nxt = n.next_sibling; n.extract(); n = nxt
+            h.decompose()
+    desc = str(soup)
     tags = itch_cli("tags", g["itch"]).split(":", 1)[1].strip()
     ai = itch_cli("ai", g["itch"]).splitlines()
     kinds = ai[0].split("·", 1)[1].strip() if "·" in ai[0] else ""
