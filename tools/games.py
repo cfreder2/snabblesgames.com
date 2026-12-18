@@ -5,9 +5,9 @@
   python3 tools/games.py build    write games/<slug>/index.html and games/index.html, and point the home page's
                                   game cards at them
 
-Run fetch again after changing a game's page on itch.io, then build. The museum's itch page is still a draft, so
-its text, tags and AI disclosure come through the `itch` CLI (signed in as the owner) and its screenshots from the
-itch kit on the Desktop; it gets no itch.io link until the page is public (set draft=False below).
+Run fetch again after changing a game's page on itch.io, then build. A game whose itch page is still a draft
+(draft=True) gets its text, tags and AI disclosure through the `itch` CLI (signed in as the owner), its screenshots
+from the `shots` listed below, and no itch.io link until the page is public.
 """
 import datetime as dt
 import hashlib
@@ -33,13 +33,11 @@ UA = "Mozilla/5.0 (snabblesgames.com page builder)"
 KIT = os.path.expanduser("~/Desktop/Sorry-the-Museum-is-Closed-itch/v12/shots")
 
 GAMES = [
-    dict(slug="sorry-the-museum-is-closed", itch="sorry-the-museum-is-closed", devlog="museum", draft=True,
-         play="https://cfreder2.github.io/sorry-the-museum-is-closed/", play_label="Play the free beta",
-         kicker="Coming soon", card_tags=["Exploration", "3D"], video="zq2tipC0yZo",
-         shots=[os.path.join(KIT, f) for f in ("01-alive-bedroom.jpg", "02-alive-grande-jatte.jpg", "03-robot.jpg",
-                "04-alive-moulin-rouge.jpg", "05-butler-field-lights.jpg", "06-alive-vesuvius.jpg", "07-alive-love-of-winter.jpg",
-                "08-singing-tree.jpg", "09-alive-cotopaxi.jpg", "10-front-lion.jpg", "11-garage.jpg", "12-whiteboard.jpg")],
-         cover="/img/gallery-ruins.jpg", platforms="Free beta in your browser"),
+    dict(slug="sorry-the-museum-is-closed", itch="sorry-the-museum-is-closed", devlog="museum",
+         title="Sorry, the Museum is Closed", kicker="Open beta, out now", status="Open beta",
+         fix=[("Below the game there are also versions", "Below the game on its itch.io page there are also versions")],
+         tagline="Drive a toy RC car through a great art museum after hours, and find out why it's really closed.", card_tags=["Exploration", "3D"], video="zq2tipC0yZo",
+         cover="/img/gallery-ruins.jpg", platforms="Plays on: Web browser, Windows, macOS, Linux (open beta)"),
     dict(slug="far-gate-rising", itch="far-gate-rising", devlog="far-gate-rising", cover="/img/games/fargate.jpg",
          card_tags=["Idle", "Space trading"], platforms="Plays on: Web browser"),
     dict(slug="mantis", itch="mantis", devlog="mantis", cover="/img/games/mantis.gif",
@@ -144,6 +142,8 @@ def fetch_public(g, folder):
     title = page.select_one("h1.game_title").get_text(strip=True)
     tagline = (page.select_one('meta[name="description"]') or {}).get("content", "")
     desc, video = clean_description(str(page.select_one(".formatted_description")), folder)
+    for old, new in g.get("fix", []):  # words that only make sense on itch.io
+        desc = desc.replace(old, new)
     v = page.select_one(".video_embed iframe")
     video = youtube_id(v.get("src")) if v else video
     info = []
@@ -166,7 +166,9 @@ def fetch_public(g, folder):
     shots = []
     for i, a in enumerate(page.select(".screenshot_list a"), 1):
         shots.append(save_picture(get(a["href"]), folder, f"shot-{i:02d}"))
-    return dict(title=title, tagline=tagline, description=desc, video=video, info=info, shots=shots)
+    if g.get("status"):  # itch.io offers no "Open beta" status
+        info = [[k, g["status"] if k == "Status" else v] for k, v in info]
+    return dict(title=g.get("title") or title, tagline=g.get("tagline") or tagline, description=desc, video=video, info=info, shots=shots)
 
 
 def itch_cli(*args):
