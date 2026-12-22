@@ -1,0 +1,19 @@
+TITLE: I used Opus 5.5, then Opus 5.6, on the same animations in my game. Here's the difference.
+
+In my game, you break into a museum after it closes and drive around in an RC car; as you explore, the paintings come alive. Consequently, I have over 100 animated paintings. These clips show the improvements made by Opus 5.6 on Opus 5.5’s work.
+ 
+[img]UPLOAD THIS IMAGE: img-0e29e4f4e5.webp[/img]
+ 
+[img]UPLOAD THIS IMAGE: img-cf63fe5b1d.webp[/img]
+ 
+[img]UPLOAD THIS IMAGE: img-c25f30f2b6.webp[/img]
+ 
+[img]UPLOAD THIS IMAGE: img-abf6ee2eaf.webp[/img]
+ 
+The prompt, roughly, plus a few rounds of feedback:
+ 
+[quote]Animate the paintings; never obstruct the painting itself or paint directly on the canvas. The paintings should come to life [insert reference painting animations]. For human subjects, rig prior to animation. Keep the painting’s style in mind when creating the animation. In addition, at least one subject from the painting will escape and run around the museum.[/quote]
+ 
+Which one do you think improved the most?
+
+[i]Also on the Snabbles Games dev log: [url=https://snabblesgames.com/devlog/i-used-opus-55-then-opus-56-on-the-same-animations-in-my-game-heres-the-difference/]https://snabblesgames.com/devlog/i-used-opus-55-then-opus-56-on-the-same-animations-in-my-game-heres-the-difference/[/url][/i]

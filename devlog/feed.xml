@@ -7,6 +7,132 @@
   <description>Notes from making Snabbles Games' games.</description>
   <language>en</language>
   <item>
+    <title>I used Opus 5.5, then Opus 5.6, on the same animations in my game. Here&#x27;s the difference.</title>
+    <link>https://snabblesgames.com/devlog/i-used-opus-55-then-opus-56-on-the-same-animations-in-my-game-heres-the-difference/</link>
+    <guid>https://snabblesgames.com/devlog/i-used-opus-55-then-opus-56-on-the-same-animations-in-my-game-heres-the-difference/</guid>
+    <pubDate>Tue, 22 Dec 2026 04:29:00 +0000</pubDate>
+    <category>Sorry, the Museum is Closed</category>
+    <description>&lt;p&gt;In my game, you break into a museum after it closes and drive around in an RC car; as you explore, the paintings come alive. Consequently, I have over 100 animated paintings. These clips show the improvements made by Opus 5.6 on Opus 5.5’s work.&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&quot;American Gothic, before and after&quot; loading=&quot;lazy&quot; src=&quot;https://snabblesgames.com/devlog/i-used-opus-55-then-opus-56-on-the-same-animations-in-my-game-heres-the-difference/img-0e29e4f4e5.webp&quot;/&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&quot;At the Moulin Rouge, before and after&quot; loading=&quot;lazy&quot; src=&quot;https://snabblesgames.com/devlog/i-used-opus-55-then-opus-56-on-the-same-animations-in-my-game-heres-the-difference/img-cf63fe5b1d.webp&quot;/&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&quot;Love of Winter, before and after&quot; loading=&quot;lazy&quot; src=&quot;https://snabblesgames.com/devlog/i-used-opus-55-then-opus-56-on-the-same-animations-in-my-game-heres-the-difference/img-c25f30f2b6.webp&quot;/&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&quot;A Sunday on La Grande Jatte, before and after&quot; loading=&quot;lazy&quot; src=&quot;https://snabblesgames.com/devlog/i-used-opus-55-then-opus-56-on-the-same-animations-in-my-game-heres-the-difference/img-abf6ee2eaf.webp&quot;/&gt;&lt;/p&gt;
+&lt;p&gt;The prompt, roughly, plus a few rounds of feedback:&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Animate the paintings; never obstruct the painting itself or paint directly on the canvas. The paintings should come to life [insert reference painting animations]. For human subjects, rig prior to animation. Keep the painting’s style in mind when creating the animation. In addition, at least one subject from the painting will escape and run around the museum.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Which one do you think improved the most?&lt;/p&gt;</description>
+  </item>
+  <item>
+    <title>VECTRENCH, before and after</title>
+    <link>https://snabblesgames.com/devlog/vectrench-before-and-after/</link>
+    <guid>https://snabblesgames.com/devlog/vectrench-before-and-after/</guid>
+    <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+    <category>VECTRENCH</category>
+    <description>&lt;p&gt;It&#x27;s been 100 days since I put VECTRENCH on itch.io. Today it gets its biggest update so far, and nearly everything on the screen has changed.&lt;/p&gt;
+&lt;p&gt;I did this with Claude Opus 5.6. I played, said what bothered me, and we went again. These pictures compare the old version and the new one. The flying shots are the same canyon at the same second of the same flight.&lt;/p&gt;
+&lt;h2&gt;The bosses&lt;/h2&gt;
+&lt;p&gt;My bosses were stick figures. This is MANTIS, who guards the forest canyon:&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&quot;MANTIS, before and after&quot; src=&quot;https://snabblesgames.com/devlog/vectrench-before-and-after/mantis.webp&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;FURNACE was an octagon with some diamonds around it. Now it has teeth.&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&quot;FURNACE, before and after&quot; src=&quot;https://snabblesgames.com/devlog/vectrench-before-and-after/furnace.webp&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;And HYDRA has a head:&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&quot;HYDRA, before and after&quot; src=&quot;https://snabblesgames.com/devlog/vectrench-before-and-after/hydra.webp&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;There are eight of these, called Wardens, one per canyon. Each one still gives you its weapon when you beat it, and each weapon is strong against another Warden. The armory now tells you which one.&lt;/p&gt;
+&lt;h2&gt;The canyons&lt;/h2&gt;
+&lt;p&gt;In September I said I wanted each level to have its own identity. The old ones were mostly the same black canyon in a different color. Now the neon city has rain and signs, the river is underwater, and the reactor has lava.&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&quot;Neon District, before and after&quot; src=&quot;https://snabblesgames.com/devlog/vectrench-before-and-after/neon-district.webp&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;Obstacles are solid. If you have to fly through one, it turns green when you&#x27;re lined up, and green means you&#x27;ll make it.&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&quot;The Deep, before and after&quot; src=&quot;https://snabblesgames.com/devlog/vectrench-before-and-after/the-deep.webp&quot; /&gt;&lt;/p&gt;
+&lt;h2&gt;The cockpit&lt;/h2&gt;
+&lt;p&gt;You could already fly from inside the ship. It looked like a dashboard with a small window. I wanted to see where I was going.&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&quot;The cockpit, before and after&quot; src=&quot;https://snabblesgames.com/devlog/vectrench-before-and-after/cockpit.webp&quot; /&gt;&lt;/p&gt;
+&lt;h2&gt;The menu&lt;/h2&gt;
+&lt;p&gt;The old menu was a web page on top of the game. The new one is drawn by the game itself. Each Warden is wired to a lock on the Citadel in the middle. Beat a Warden and its lock breaks.&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&quot;The menu, before and after&quot; src=&quot;https://snabblesgames.com/devlog/vectrench-before-and-after/menu.webp&quot; /&gt;&lt;/p&gt;
+&lt;h2&gt;Things you can&#x27;t see in a picture&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Controls.&lt;/strong&gt; The ship felt floaty on a computer. Now it goes where you point and stops when you stop. W, A, S and D steer, and missiles, special weapon and boost each have their own key nearby.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Sound.&lt;/strong&gt; Guns, hits, crashes and explosions are all new. Hitting rock sounds different from hitting metal.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Music.&lt;/strong&gt; I found some of the old songs irritating, so the soundtrack has been redone.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The ending.&lt;/strong&gt; Break all eight locks and there&#x27;s a new finale. I won&#x27;t spoil it.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;What didn&#x27;t change&lt;/h2&gt;
+&lt;p&gt;It&#x27;s still a vector game. It&#x27;s lines and flat shapes, and there are no image files or recorded sounds in it. The code draws and plays everything. It&#x27;s still free, and it still runs in your browser.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://snabbles.itch.io/vector-canyon-simulator&quot;&gt;Play VECTRENCH&lt;/a&gt;, and tell me in the comments which Warden gives you the most trouble.&lt;/p&gt;</description>
+  </item>
+  <item>
+    <title>Phones can play again</title>
+    <link>https://snabblesgames.com/devlog/phones-can-play-again/</link>
+    <guid>https://snabblesgames.com/devlog/phones-can-play-again/</guid>
+    <pubDate>Mon, 21 Dec 2026 03:16:00 +0000</pubDate>
+    <category>Sorry, the Museum is Closed</category>
+    <description>&lt;p&gt;On December 17 I took phone support off this page, because the game kept closing itself on phones after a few minutes. Phones are back as of build 2026.12.18.377, and this is what changed.&lt;/p&gt;
+&lt;h2&gt;Why it crashed&lt;/h2&gt;
+&lt;p&gt;The museum hangs more than a thousand real paintings. A phone’s browser keeps every painting it shows in graphics memory uncompressed, at four bytes per pixel. Drive through a few galleries and that adds up to more than the browser allows one page, so it closes the page.&lt;/p&gt;
+&lt;h2&gt;What changed&lt;/h2&gt;
+&lt;p&gt;Every painting is now also stored as a compressed texture (KTX2, using Basis Universal) that the graphics chip reads directly, without unpacking it first. On a phone a painting now takes about an eighth of the memory it did, and the files are about a third smaller to download.&lt;/p&gt;
+&lt;p&gt;The compressed paintings are a little softer up close. Computers use them too, which should help laptops and Chromebooks with less memory, but when you use Look closer on a painting, the game still loads the full-size picture.&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&quot;The game on a phone, in front of Seurat’s A Sunday on La Grande Jatte&quot; loading=&quot;lazy&quot; src=&quot;https://snabblesgames.com/devlog/phones-can-play-again/img-e5481697f0.jpg&quot;/&gt;&lt;/p&gt;
+&lt;h2&gt;Watching how phones do&lt;/h2&gt;
+&lt;p&gt;Phones are supported again, but they may still have performance issues. A computer with a keyboard or a gamepad is still the best way to play.&lt;/p&gt;
+&lt;p&gt;To see how phones do, the game now notes when a visit ended suddenly, how smoothly it ran (its slowest frames, and how long it spent below 30 frames a second), and which graphics chip it ran on. These are part of the anonymous play statistics. They are on to start with in the United States and off everywhere else, and you can change that in Settings.&lt;/p&gt;
+&lt;p&gt;The Windows, Mac and Linux downloads are on the same build as the browser version.&lt;/p&gt;
+&lt;p&gt;If the game closes or stutters on your phone, tell me in the comments which phone it is.&lt;/p&gt;</description>
+  </item>
+  <item>
+    <title>First bugs from players, and better races</title>
+    <link>https://snabblesgames.com/devlog/first-bugs-from-players-and-better-races/</link>
+    <guid>https://snabblesgames.com/devlog/first-bugs-from-players-and-better-races/</guid>
+    <pubDate>Fri, 18 Dec 2026 03:01:00 +0000</pubDate>
+    <category>Sorry, the Museum is Closed</category>
+    <description>&lt;p&gt;The game came out today, and the first bug reports came in within hours. Thank you to everyone who wrote.&lt;/p&gt;
+&lt;h2&gt;First bugs from players&lt;/h2&gt;
+&lt;h3&gt;A white screen on Windows&lt;/h3&gt;
+&lt;p&gt;On Windows, in Chrome and in Edge, the game showed a white screen where the museum should be. The menus and the story text still appeared, but nothing behind them.&lt;/p&gt;
+&lt;p&gt;The cause was the carved patterns on the picture frames. A small program on the graphics card draws them, and on Windows the browser translates those programs for Direct3D first. The translator rejected this one, and when one is rejected the browser drops the whole 3D view. Macs and phones translate them differently, and I had never tested on Windows, so I never saw it. The frames went in on December 8, so every Windows player since then has had a white screen. Sorry about that.&lt;/p&gt;
+&lt;p&gt;The program now does the same thing in a form Windows accepts. The browser version has had the fix since build 2026.12.17.375, and the Windows download gets it with the next desktop build. I can now run the game on a Windows machine before changes like this go out.&lt;/p&gt;
+&lt;h3&gt;The Controls card was cut off on itch&lt;/h3&gt;
+&lt;p&gt;On itch, in a desktop browser with a short window, the Controls card that comes up after the opening could sit partly below the bottom of the window. You could see the driving keys but not the line telling you to press a key to start. The game now scrolls the card into view, the card is more compact in short windows, and it has a Continue button at the top.&lt;/p&gt;
+&lt;h2&gt;First new feature: better races&lt;/h2&gt;
+&lt;p&gt;The races were too easy. They were flat ovals, the rivals never passed you, and you could pull so far ahead that it stopped being a race. They are rebuilt:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Each course mixes the museum floor with lengths of orange toy track, and each has its own trick: a loop in Griffin Court, a bridge in the Regenstein, a twist in the café, a long jump over the ballpark’s infield, a spiral by the lake, and a wall ride out in the snow.&lt;/li&gt;
+&lt;li&gt;Each course has something to dodge, and cones you can knock over.&lt;/li&gt;
+&lt;li&gt;Wrapped presents sit on the course. Drive through one to get an item, and press E to use it. An oil slick drops behind you and spins out whoever drives into it. A snowball spins out whoever it hits, and a homing snowball chases the toy ahead of you. Bubble wrap takes the next hit. A fizzy drink gives you a burst of speed.&lt;/li&gt;
+&lt;li&gt;Toys knock into each other properly. Clip a rival’s back corner and it spins out, and the same goes for you.&lt;/li&gt;
+&lt;li&gt;The rivals race. They take a racing line, pass you, block you, and use their own items. Toys at the back get the better items, so races stay close to the end.&lt;/li&gt;
+&lt;li&gt;The first time you win a course, you win the lead rival’s toy. The game shows it off at the finish, and you can drive it or keep your own.&lt;/li&gt;
+&lt;li&gt;Every item makes a sound where it happens, the courses are on the map, and Esc gives up a race.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The browser version on this page has all of it now.&lt;/p&gt;</description>
+  </item>
+  <item>
+    <title>A toy car, a closed museum, and four weeks of building it</title>
+    <link>https://snabblesgames.com/devlog/a-toy-car-a-closed-museum-and-four-weeks-of-building-it/</link>
+    <guid>https://snabblesgames.com/devlog/a-toy-car-a-closed-museum-and-four-weeks-of-building-it/</guid>
+    <pubDate>Thu, 17 Dec 2026 20:53:00 +0000</pubDate>
+    <category>Sorry, the Museum is Closed</category>
+    <description>&lt;p&gt;Hi. I’m the one-person studio behind Snabbles Games, and &lt;em&gt;Sorry, the Museum is Closed&lt;/em&gt; is out today.&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&quot;The toy car in front of Van Gogh’s The Bedroom, the room built life-size on the gallery floor&quot; loading=&quot;lazy&quot; src=&quot;https://snabblesgames.com/devlog/a-toy-car-a-closed-museum-and-four-weeks-of-building-it/img-5e3a432133.webp&quot;/&gt;&lt;/p&gt;
+&lt;h2&gt;The game&lt;/h2&gt;
+&lt;p&gt;You drive a little RC car (or fly a toy drone) through a great art museum after hours. The lights are low, the doors are locked, and security robots roll the halls.&lt;/p&gt;
+&lt;p&gt;Every work of art in it is real. They’re public domain, they come from a real museum’s open-access collection, and each one hangs at its true size in the room where the museum actually shows it. That’s over 1,600 pictures, plus sculpture, armour and pottery standing in their cases. You can pull up close and read about any of them.&lt;/p&gt;
+&lt;p&gt;The story starts across the street. It’s a winter night, the TV says the museum is closed for renovations, and a kid at the window sees lights drift into the building. Her parents aren’t having it: “Sorry, honey, the museum is closed.” So she sends in her toy instead. What it finds in there, I’ll leave to you. Let’s just say some of the paintings don’t stay asleep.&lt;/p&gt;
+&lt;p&gt;It’s free, it plays in your browser, and it gets updated almost every day. There are downloads for Windows, Mac and Linux too. They aren’t signed yet, so your computer will warn you the first time (the steps are on the game page); signed versions are coming.&lt;/p&gt;
+&lt;h2&gt;Where it came from&lt;/h2&gt;
+&lt;p&gt;On the game page I put it this way: “This is the result of experimentation with agents and APIs after teaching some of my students about how APIs work.”&lt;/p&gt;
+&lt;p&gt;That’s really all it was at first. An API is a way for one program to ask another for information, and a museum with an open collection will happily answer questions like “what’s in Gallery 201, and how big is it?” I wanted to see what you could build on top of answers like that.&lt;/p&gt;
+&lt;p&gt;The very first version, on 16 November, was an RC car and a drone loose in the museum after closing, with real public-domain works hung at true size in rooms carrying their real gallery numbers, an explore mode, a race mode, and a stunt kit with slow-motion fly-bys. Before that first day was over the car could jump and flip, the rooms had moved to where the galleries really stand, and the doors were locked, with a loose vent grille as the way in.&lt;/p&gt;
+&lt;p&gt;It grew from there, a lot.&lt;/p&gt;
+&lt;h2&gt;How it was made&lt;/h2&gt;
+&lt;p&gt;I should be straight with you about this part. I directed the game: I decided what it should be, played it, and said what was wrong, often bluntly. AI agents wrote the code and built the world, from the floor plan and the lighting to the robots and the physics of a toy car going off a skate ramp. The art is not made up. The paintings, the books on the shelves and the old films playing in the building are real works, credited in the game.&lt;/p&gt;
+&lt;h2&gt;What’s next&lt;/h2&gt;
+&lt;p&gt;Starting tomorrow I’ll post one of these a day, one for each day of work from 16 November to 13 December. Each one tells what got built that day, how the game changed direction, and what went wrong, because plenty did. A toy fell five metres into a gap in the building and couldn’t get out. The security robots quietly stopped chasing anyone for about 180 builds. One staircase got rebuilt four times in a single day.&lt;/p&gt;
+&lt;p&gt;Where the game has secrets, I’ll tell you they exist but not where they are or how to solve them. Some things are better found with your own little car.&lt;/p&gt;
+&lt;p&gt;Thanks for reading, and for playing. If you find something, or something breaks, tell me in the comments. I read every one.&lt;/p&gt;</description>
+  </item>
+  <item>
     <title>Modeling the grand staircase</title>
     <link>https://snabblesgames.com/devlog/modeling-the-grand-staircase/</link>
     <guid>https://snabblesgames.com/devlog/modeling-the-grand-staircase/</guid>
