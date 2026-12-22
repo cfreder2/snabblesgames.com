@@ -3,7 +3,7 @@ title: Introducing VECTRENCH
 date: 2026-09-13
 published: 2026-09-13 19:53:20 UTC
 game: vectrench
-itch: https://snabbles.itch.io/vector-canyon-simulator/devlog/1662894/introducing-vectrench
+itch: https://snabbles.itch.io/vectrench/devlog/1662894/introducing-vectrench
 gallery: img-7823b153ee.webp, img-8bd87e8fd7.webp, img-587c684bbc.webp
 ---
 

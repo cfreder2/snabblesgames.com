@@ -42,7 +42,7 @@ GAMES = {
     "far-gate-rising": ("Far Gate Rising", "https://snabbles.itch.io/far-gate-rising"),
     "mantis": ("MANTIS", "https://snabbles.itch.io/mantis"),
     "axi": ("axi", "https://snabbles.itch.io/axi"),
-    "vectrench": ("VECTRENCH", "https://snabbles.itch.io/vector-canyon-simulator"),
+    "vectrench": ("VECTRENCH", "https://snabbles.itch.io/vectrench"),
     "studio": ("Snabbles Games", SITE),
 }
 IMG_RE = re.compile(r"\.(png|jpe?g|gif|webp)$", re.I)

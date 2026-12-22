@@ -53,6 +53,6 @@ The old menu was a web page on top of the game. The new one is drawn by the game
 
 It's still a vector game. It's lines and flat shapes, and there are no image files or recorded sounds in it. The code draws and plays everything. It's still free, and it still runs in your browser.
 
-[Play VECTRENCH](https://snabbles.itch.io/vector-canyon-simulator), and tell me in the comments which Warden gives you the most trouble.
+[Play VECTRENCH](https://snabbles.itch.io/vectrench), and tell me in the comments which Warden gives you the most trouble.
 
 *Also on the Snabbles Games dev log: [https://snabblesgames.com/devlog/vectrench-before-and-after/](https://snabblesgames.com/devlog/vectrench-before-and-after/)*

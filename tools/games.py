@@ -44,7 +44,7 @@ GAMES = [
          card_tags=["Physics platformer"], platforms="Plays on: Web browser"),
     dict(slug="axi", itch="axi", devlog="axi", cover="/img/games/axi.jpg",
          card_tags=["Platformer"], platforms="Plays on: Web browser"),
-    dict(slug="vectrench", itch="vector-canyon-simulator", devlog="vectrench", cover="/img/games/vectrench.jpg",
+    dict(slug="vectrench", itch="vectrench", devlog="vectrench", cover="/img/games/vectrench.jpg",
          card_tags=["Rail shooter"], platforms="Plays on: Web browser"),
 ]
 for g in GAMES:

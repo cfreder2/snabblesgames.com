@@ -2,7 +2,7 @@
 title: VECTRENCH, before and after
 date: 2026-12-22
 game: vectrench
-itch: https://snabbles.itch.io/vector-canyon-simulator/devlog/1893658/vectrench-before-and-after
+itch: https://snabbles.itch.io/vectrench/devlog/1893658/vectrench-before-and-after
 cover: mantis.webp
 ---
 
@@ -59,4 +59,4 @@ The old menu was a web page on top of the game. The new one is drawn by the game
 
 It's still a vector game. It's lines and flat shapes, and there are no image files or recorded sounds in it. The code draws and plays everything. It's still free, and it still runs in your browser.
 
-[Play VECTRENCH](https://snabbles.itch.io/vector-canyon-simulator), and tell me in the comments which Warden gives you the most trouble.
+[Play VECTRENCH](https://snabbles.itch.io/vectrench), and tell me in the comments which Warden gives you the most trouble.
