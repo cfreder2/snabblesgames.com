@@ -2,6 +2,7 @@
 title: VECTRENCH, before and after
 date: 2026-12-22
 game: vectrench
+itch: https://snabbles.itch.io/vector-canyon-simulator/devlog/1893658/vectrench-before-and-after
 cover: mantis.webp
 ---
 
