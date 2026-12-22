@@ -29,7 +29,7 @@
 <main class="wrap game">
   <p class="kicker"><a href="/games/">Games</a></p>
   <div class="game-top">
-    <span class="frame"><img src="shot-01.webp" alt=""></span>
+    <button class="trailer frame" type="button" data-yt="3jnOcpG-zEI" aria-label="Play the VECTRENCH - Vector Canyon Simulator trailer"><img src="trailer.jpg" alt=""><span class="play-icon" aria-hidden="true">▶</span></button>
     <div class="game-intro">
       <h1>VECTRENCH - Vector Canyon Simulator</h1>
       <p class="lead">A fast-paced, on-rails space shooter</p>
@@ -38,7 +38,7 @@
       <p class="game-actions"><a class="btn" href="https://snabbles.itch.io/vector-canyon-simulator">Play free on itch.io</a></p>
     </div>
   </div>
-  <div class="post-gallery shots"><a href="shot-02.webp"><img src="shot-02.webp" loading="lazy" alt="Screenshot of VECTRENCH - Vector Canyon Simulator"></a><a href="shot-03.webp"><img src="shot-03.webp" loading="lazy" alt="Screenshot of VECTRENCH - Vector Canyon Simulator"></a><a href="shot-04.webp"><img src="shot-04.webp" loading="lazy" alt="Screenshot of VECTRENCH - Vector Canyon Simulator"></a><a href="shot-05.webp"><img src="shot-05.webp" loading="lazy" alt="Screenshot of VECTRENCH - Vector Canyon Simulator"></a><a href="shot-06.webp"><img src="shot-06.webp" loading="lazy" alt="Screenshot of VECTRENCH - Vector Canyon Simulator"></a><a href="shot-07.webp"><img src="shot-07.webp" loading="lazy" alt="Screenshot of VECTRENCH - Vector Canyon Simulator"></a><a href="shot-08.webp"><img src="shot-08.webp" loading="lazy" alt="Screenshot of VECTRENCH - Vector Canyon Simulator"></a></div>
+  <div class="post-gallery shots"><a href="shot-01.webp"><img src="shot-01.webp" loading="lazy" alt="Screenshot of VECTRENCH - Vector Canyon Simulator"></a><a href="shot-02.webp"><img src="shot-02.webp" loading="lazy" alt="Screenshot of VECTRENCH - Vector Canyon Simulator"></a><a href="shot-03.webp"><img src="shot-03.webp" loading="lazy" alt="Screenshot of VECTRENCH - Vector Canyon Simulator"></a><a href="shot-04.webp"><img src="shot-04.webp" loading="lazy" alt="Screenshot of VECTRENCH - Vector Canyon Simulator"></a><a href="shot-05.webp"><img src="shot-05.webp" loading="lazy" alt="Screenshot of VECTRENCH - Vector Canyon Simulator"></a><a href="shot-06.webp"><img src="shot-06.webp" loading="lazy" alt="Screenshot of VECTRENCH - Vector Canyon Simulator"></a><a href="shot-07.webp"><img src="shot-07.webp" loading="lazy" alt="Screenshot of VECTRENCH - Vector Canyon Simulator"></a><a href="shot-08.webp"><img src="shot-08.webp" loading="lazy" alt="Screenshot of VECTRENCH - Vector Canyon Simulator"></a></div>
   <div class="game-body">
     <div class="prose">
 <p>Think you can bullseye a womp rat from 150 yards out? Then prove it.</p>
@@ -105,7 +105,14 @@
     
   </section>
 </main>
-
+<script>
+for (const b of document.querySelectorAll('.trailer')) b.addEventListener('click', () => {
+  const f = document.createElement('iframe');
+  f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.yt + '?autoplay=1&rel=0';
+  f.title = b.getAttribute('aria-label'); f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+  b.replaceWith(f);
+});
+</script>
 <footer>
   <div class="wrap">
     <img class="px" src="/img/brand/snabbles-mark-small-32.png" width="32" height="32" alt="">
