@@ -1,0 +1,59 @@
+TITLE: Opus 5.5 vs Opus 5.6, part 2: eight more paintings, before and after
+
+Last time I showed four paintings in my game that Opus 5.5 animated and Opus 5.6 redid. Here are eight more. Both sides are filmed from the same camera, at the same moment of the animation.
+ 
+[h2]Paris Street; Rainy Day[/h2]
+ 
+[img]UPLOAD THIS IMAGE: paris-street.webp[/img]
+ 
+5.5 had people strolling in the rain. 5.6 found the carriage in the background of the painting, drove it through a puddle, and had the man block the splash with his umbrella.
+ 
+[h2]The Basket of Apples[/h2]
+ 
+[img]UPLOAD THIS IMAGE: basket-of-apples.webp[/img]
+ 
+5.5 dropped apples onto a cloth. 5.6 built the whole table. The bottle tips, knocks the basket over, and everything rolls off.
+ 
+[h2]The Song of the Lark[/h2]
+ 
+[img]UPLOAD THIS IMAGE: song-of-the-lark.webp[/img]
+ 
+5.5 grew a patch of wheat and flew a lark over it. 5.6 brought out the girl and her field, and she stops to listen when the lark sings.
+ 
+[h2]Two Sisters (On the Terrace)[/h2]
+ 
+[img]UPLOAD THIS IMAGE: two-sisters.webp[/img]
+ 
+5.5 used the balls of yarn and a flowering vine. 5.6 used the boats on the river behind the sisters. The yarn balls are now the buoys in a boat race.
+ 
+[h2]Acrobats at the Cirque Fernando[/h2]
+ 
+[img]UPLOAD THIS IMAGE: acrobats.webp[/img]
+ 
+Both versions juggle oranges. In 5.6 every orange is really thrown and caught, and there's an audience behind the ring tossing them in.
+ 
+[h2]Van Gogh's Self-Portrait[/h2]
+ 
+[img]UPLOAD THIS IMAGE: van-gogh-self-portrait.webp[/img]
+ 
+Before, the brushstrokes came off the wall and swirled on the floor. Now they build Van Gogh himself.
+ 
+[h2]Equestrienne (At the Cirque Fernando)[/h2]
+ 
+[img]UPLOAD THIS IMAGE: equestrienne.webp[/img]
+ 
+Before, the horse ran around the ring alone and jumped through the hoop. Now it has its rider, who stands up on its back and jumps through the hoop herself while the ringmaster watches.
+ 
+[h2]Water Lilies[/h2]
+ 
+[img]UPLOAD THIS IMAGE: water-lilies.webp[/img]
+ 
+Before, it was a pond with lily pads and a frog. Now the pond is bigger, and the willow from the painting's reflection grows up out of it.
+ 
+[h2]What I noticed[/h2]
+ 
+The figures move better, but the bigger difference is the ideas. Again and again, 5.6 built the scene around something small in the background of the painting: a carriage, some boats, the people watching the circus.
+ 
+All eight are in the game now. Which one improved the most?
+
+[i]Also on the Snabbles Games dev log: [url=https://snabblesgames.com/devlog/opus-55-vs-opus-56-part-2-eight-more-paintings-before-and-after/]https://snabblesgames.com/devlog/opus-55-vs-opus-56-part-2-eight-more-paintings-before-and-after/[/url][/i]

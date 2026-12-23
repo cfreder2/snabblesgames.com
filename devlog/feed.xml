@@ -7,6 +7,94 @@
   <description>Notes from making Snabbles Games' games.</description>
   <language>en</language>
   <item>
+    <title>Major update: 17 paintings reanimated, and a marble lion gets loose</title>
+    <link>https://snabblesgames.com/devlog/major-update-17-paintings-reanimated-and-a-marble-lion-gets-loose/</link>
+    <guid>https://snabblesgames.com/devlog/major-update-17-paintings-reanimated-and-a-marble-lion-gets-loose/</guid>
+    <pubDate>Wed, 23 Dec 2026 01:34:00 +0000</pubDate>
+    <category>Sorry, the Museum is Closed</category>
+    <description>&lt;p&gt;This is the biggest update to the paintings since the game came out. Seventeen of them have new animations, and for the first time a statue comes alive too. That makes 191 works in the museum that come alive.&lt;/p&gt;
+&lt;h2&gt;Samson and the Lion&lt;/h2&gt;
+&lt;p&gt;&lt;img alt=&quot;The marble lion breaks free of the statue and runs along the balcony and down the stairs&quot; src=&quot;https://snabblesgames.com/devlog/major-update-17-paintings-reanimated-and-a-marble-lion-gets-loose/samson-and-the-lion.webp&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;He&#x27;s on the balcony of the Grand Staircase. The lion shakes itself out of Samson&#x27;s hands, jumps down, runs along the balcony and down the stairs, and roars. Then it climbs back up and turns to stone again.&lt;/p&gt;
+&lt;h2&gt;Van Gogh&#x27;s Self-Portrait&lt;/h2&gt;
+&lt;p&gt;&lt;img alt=&quot;Brushstrokes gather into a bust of Van Gogh, then fly back to the wall&quot; src=&quot;https://snabblesgames.com/devlog/major-update-17-paintings-reanimated-and-a-marble-lion-gets-loose/van-gogh-self-portrait.webp&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;The brushstrokes leave the wall and build Van Gogh on the gallery floor. He blinks, and looks across the room at his own painting of his bedroom.&lt;/p&gt;
+&lt;h2&gt;Water Lilies&lt;/h2&gt;
+&lt;p&gt;&lt;img alt=&quot;Monet&#x27;s pond spreads over the gallery floor and a willow grows out of it&quot; src=&quot;https://snabblesgames.com/devlog/major-update-17-paintings-reanimated-and-a-marble-lion-gets-loose/water-lilies.webp&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;In Monet&#x27;s painting you only see the willow as a reflection. Now the tree grows up out of the pond to meet it.&lt;/p&gt;
+&lt;h2&gt;All the reworked paintings&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;American Gothic&lt;/li&gt;
+&lt;li&gt;At the Moulin Rouge&lt;/li&gt;
+&lt;li&gt;Love of Winter&lt;/li&gt;
+&lt;li&gt;A Sunday on La Grande Jatte&lt;/li&gt;
+&lt;li&gt;Yellow Dancers&lt;/li&gt;
+&lt;li&gt;The Bedroom&lt;/li&gt;
+&lt;li&gt;The Eruption of Vesuvius&lt;/li&gt;
+&lt;li&gt;Paris Street; Rainy Day&lt;/li&gt;
+&lt;li&gt;The Basket of Apples&lt;/li&gt;
+&lt;li&gt;Van Gogh&#x27;s Self-Portrait&lt;/li&gt;
+&lt;li&gt;Equestrienne (At the Cirque Fernando)&lt;/li&gt;
+&lt;li&gt;The Child&#x27;s Bath&lt;/li&gt;
+&lt;li&gt;Two Sisters (On the Terrace)&lt;/li&gt;
+&lt;li&gt;Mahana no atua (Day of the God)&lt;/li&gt;
+&lt;li&gt;Acrobats at the Cirque Fernando&lt;/li&gt;
+&lt;li&gt;The Song of the Lark&lt;/li&gt;
+&lt;li&gt;Water Lilies&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Seven new things on the loose&lt;/h2&gt;
+&lt;p&gt;Once you wake a work, something from it can get out and wander the museum. These are new:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;the marble lion&lt;/li&gt;
+&lt;li&gt;a street lamp that hops&lt;/li&gt;
+&lt;li&gt;a flock of Van Gogh&#x27;s brushstrokes&lt;/li&gt;
+&lt;li&gt;an empty canoe&lt;/li&gt;
+&lt;li&gt;an orange that thinks it can fly&lt;/li&gt;
+&lt;li&gt;a lark, which you&#x27;ll usually hear before you see it&lt;/li&gt;
+&lt;li&gt;a water lily that opens in the dark and closes when you shine a light on it&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Set your headlamp to green to herd them home.&lt;/p&gt;
+&lt;h2&gt;How to see them&lt;/h2&gt;
+&lt;p&gt;Drive up to a work and press E to look at it. If crystals grow around it, hold E to scan it and wake it up.&lt;/p&gt;
+&lt;p&gt;The browser version and the Windows, Mac and Linux downloads all have this update (build 2026.12.22.383).&lt;/p&gt;
+&lt;p&gt;Which one should I redo next?&lt;/p&gt;</description>
+  </item>
+  <item>
+    <title>Opus 5.5 vs Opus 5.6, part 2: eight more paintings, before and after</title>
+    <link>https://snabblesgames.com/devlog/opus-55-vs-opus-56-part-2-eight-more-paintings-before-and-after/</link>
+    <guid>https://snabblesgames.com/devlog/opus-55-vs-opus-56-part-2-eight-more-paintings-before-and-after/</guid>
+    <pubDate>Wed, 23 Dec 2026 01:33:00 +0000</pubDate>
+    <category>Sorry, the Museum is Closed</category>
+    <description>&lt;p&gt;Last time I showed four paintings in my game that Opus 5.5 animated and Opus 5.6 redid. Here are eight more. Both sides are filmed from the same camera, at the same moment of the animation.&lt;/p&gt;
+&lt;h2&gt;Paris Street; Rainy Day&lt;/h2&gt;
+&lt;p&gt;&lt;img alt=&quot;Paris Street; Rainy Day, Opus 5.5 and Opus 5.6 side by side&quot; src=&quot;https://snabblesgames.com/devlog/opus-55-vs-opus-56-part-2-eight-more-paintings-before-and-after/paris-street.webp&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;5.5 had people strolling in the rain. 5.6 found the carriage in the background of the painting, drove it through a puddle, and had the man block the splash with his umbrella.&lt;/p&gt;
+&lt;h2&gt;The Basket of Apples&lt;/h2&gt;
+&lt;p&gt;&lt;img alt=&quot;The Basket of Apples, Opus 5.5 and Opus 5.6 side by side&quot; src=&quot;https://snabblesgames.com/devlog/opus-55-vs-opus-56-part-2-eight-more-paintings-before-and-after/basket-of-apples.webp&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;5.5 dropped apples onto a cloth. 5.6 built the whole table. The bottle tips, knocks the basket over, and everything rolls off.&lt;/p&gt;
+&lt;h2&gt;The Song of the Lark&lt;/h2&gt;
+&lt;p&gt;&lt;img alt=&quot;The Song of the Lark, Opus 5.5 and Opus 5.6 side by side&quot; src=&quot;https://snabblesgames.com/devlog/opus-55-vs-opus-56-part-2-eight-more-paintings-before-and-after/song-of-the-lark.webp&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;5.5 grew a patch of wheat and flew a lark over it. 5.6 brought out the girl and her field, and she stops to listen when the lark sings.&lt;/p&gt;
+&lt;h2&gt;Two Sisters (On the Terrace)&lt;/h2&gt;
+&lt;p&gt;&lt;img alt=&quot;Two Sisters, Opus 5.5 and Opus 5.6 side by side&quot; src=&quot;https://snabblesgames.com/devlog/opus-55-vs-opus-56-part-2-eight-more-paintings-before-and-after/two-sisters.webp&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;5.5 used the balls of yarn and a flowering vine. 5.6 used the boats on the river behind the sisters. The yarn balls are now the buoys in a boat race.&lt;/p&gt;
+&lt;h2&gt;Acrobats at the Cirque Fernando&lt;/h2&gt;
+&lt;p&gt;&lt;img alt=&quot;Acrobats at the Cirque Fernando, Opus 5.5 and Opus 5.6 side by side&quot; src=&quot;https://snabblesgames.com/devlog/opus-55-vs-opus-56-part-2-eight-more-paintings-before-and-after/acrobats.webp&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;Both versions juggle oranges. In 5.6 every orange is really thrown and caught, and there&#x27;s an audience behind the ring tossing them in.&lt;/p&gt;
+&lt;h2&gt;Van Gogh&#x27;s Self-Portrait&lt;/h2&gt;
+&lt;p&gt;&lt;img alt=&quot;Van Gogh&#x27;s Self-Portrait, before and after Opus 5.6&quot; src=&quot;https://snabblesgames.com/devlog/opus-55-vs-opus-56-part-2-eight-more-paintings-before-and-after/van-gogh-self-portrait.webp&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;Before, the brushstrokes came off the wall and swirled on the floor. Now they build Van Gogh himself.&lt;/p&gt;
+&lt;h2&gt;Equestrienne (At the Cirque Fernando)&lt;/h2&gt;
+&lt;p&gt;&lt;img alt=&quot;Equestrienne, before and after Opus 5.6&quot; src=&quot;https://snabblesgames.com/devlog/opus-55-vs-opus-56-part-2-eight-more-paintings-before-and-after/equestrienne.webp&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;Before, the horse ran around the ring alone and jumped through the hoop. Now it has its rider, who stands up on its back and jumps through the hoop herself while the ringmaster watches.&lt;/p&gt;
+&lt;h2&gt;Water Lilies&lt;/h2&gt;
+&lt;p&gt;&lt;img alt=&quot;Water Lilies, before and after Opus 5.6&quot; src=&quot;https://snabblesgames.com/devlog/opus-55-vs-opus-56-part-2-eight-more-paintings-before-and-after/water-lilies.webp&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;Before, it was a pond with lily pads and a frog. Now the pond is bigger, and the willow from the painting&#x27;s reflection grows up out of it.&lt;/p&gt;
+&lt;h2&gt;What I noticed&lt;/h2&gt;
+&lt;p&gt;The figures move better, but the bigger difference is the ideas. Again and again, 5.6 built the scene around something small in the background of the painting: a carriage, some boats, the people watching the circus.&lt;/p&gt;
+&lt;p&gt;All eight are in the game now. Which one improved the most?&lt;/p&gt;</description>
+  </item>
+  <item>
     <title>I used Opus 5.5, then Opus 5.6, on the same animations in my game. Here&#x27;s the difference.</title>
     <link>https://snabblesgames.com/devlog/i-used-opus-55-then-opus-56-on-the-same-animations-in-my-game-heres-the-difference/</link>
     <guid>https://snabblesgames.com/devlog/i-used-opus-55-then-opus-56-on-the-same-animations-in-my-game-heres-the-difference/</guid>

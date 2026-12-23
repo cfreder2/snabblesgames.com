@@ -1,0 +1,69 @@
+TITLE: Major update: 17 paintings reanimated, and a marble lion gets loose
+
+This is the biggest update to the paintings since the game came out. Seventeen of them have new animations, and for the first time a statue comes alive too. That makes 191 works in the museum that come alive.
+ 
+[h2]Samson and the Lion[/h2]
+ 
+[img]UPLOAD THIS IMAGE: samson-and-the-lion.webp[/img]
+ 
+He's on the balcony of the Grand Staircase. The lion shakes itself out of Samson's hands, jumps down, runs along the balcony and down the stairs, and roars. Then it climbs back up and turns to stone again.
+ 
+[h2]Van Gogh's Self-Portrait[/h2]
+ 
+[img]UPLOAD THIS IMAGE: van-gogh-self-portrait.webp[/img]
+ 
+The brushstrokes leave the wall and build Van Gogh on the gallery floor. He blinks, and looks across the room at his own painting of his bedroom.
+ 
+[h2]Water Lilies[/h2]
+ 
+[img]UPLOAD THIS IMAGE: water-lilies.webp[/img]
+ 
+In Monet's painting you only see the willow as a reflection. Now the tree grows up out of the pond to meet it.
+ 
+[h2]All the reworked paintings[/h2]
+ 
+[list] 
+[*]American Gothic 
+[*]At the Moulin Rouge 
+[*]Love of Winter 
+[*]A Sunday on La Grande Jatte 
+[*]Yellow Dancers 
+[*]The Bedroom 
+[*]The Eruption of Vesuvius 
+[*]Paris Street; Rainy Day 
+[*]The Basket of Apples 
+[*]Van Gogh's Self-Portrait 
+[*]Equestrienne (At the Cirque Fernando) 
+[*]The Child's Bath 
+[*]Two Sisters (On the Terrace) 
+[*]Mahana no atua (Day of the God) 
+[*]Acrobats at the Cirque Fernando 
+[*]The Song of the Lark 
+[*]Water Lilies 
+[/list]
+ 
+[h2]Seven new things on the loose[/h2]
+ 
+Once you wake a work, something from it can get out and wander the museum. These are new:
+ 
+[list] 
+[*]the marble lion 
+[*]a street lamp that hops 
+[*]a flock of Van Gogh's brushstrokes 
+[*]an empty canoe 
+[*]an orange that thinks it can fly 
+[*]a lark, which you'll usually hear before you see it 
+[*]a water lily that opens in the dark and closes when you shine a light on it 
+[/list]
+ 
+Set your headlamp to green to herd them home.
+ 
+[h2]How to see them[/h2]
+ 
+Drive up to a work and press E to look at it. If crystals grow around it, hold E to scan it and wake it up.
+ 
+The browser version and the Windows, Mac and Linux downloads all have this update (build 2026.12.22.383).
+ 
+Which one should I redo next?
+
+[i]Also on the Snabbles Games dev log: [url=https://snabblesgames.com/devlog/major-update-17-paintings-reanimated-and-a-marble-lion-gets-loose/]https://snabblesgames.com/devlog/major-update-17-paintings-reanimated-and-a-marble-lion-gets-loose/[/url][/i]
