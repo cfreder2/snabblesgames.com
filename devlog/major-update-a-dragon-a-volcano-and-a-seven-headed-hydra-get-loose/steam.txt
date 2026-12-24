@@ -1,0 +1,80 @@
+TITLE: Major update: a dragon, a volcano and a seven-headed Hydra get loose
+
+Eleven more works in the museum have new animations. Ten are paintings I've redone from scratch, and one, Saint George and the Dragon, comes alive for the first time. That makes 192 works that come alive.
+ 
+Here are all eleven, before and after:
+ 
+[url=https://youtu.be/wBzEpeL6GRs]
+[img]UPLOAD THIS IMAGE: trailer.jpg[/img]
+[/url]
+ 
+[h2]Hercules and the Lernaean Hydra[/h2]
+ 
+[img]UPLOAD THIS IMAGE: hydra.webp[/img]
+ 
+Seven heads come up out of a black pool, one at a time. They sway and snap for a while. Then they notice you.
+ 
+[h2]Arrival of the Normandy Train[/h2]
+ 
+[img]UPLOAD THIS IMAGE: normandy-train.webp[/img]
+ 
+Monet's station unfolds over the landing of the Grand Staircase, glass roof and all. The train pulls in, and for a moment the crowd disappears into the steam.
+ 
+[h2]Saint George and the Dragon[/h2]
+ 
+[img]UPLOAD THIS IMAGE: saint-george.webp[/img]
+ 
+This one is new. The saint rides out of the castle gate, the dragon comes out of its cave, and they size each other up. The dragon thinks better of it.
+ 
+[h2]The Races at Longchamp[/h2]
+ 
+[img]UPLOAD THIS IMAGE: longchamp.webp[/img]
+ 
+Manet painted the horses coming straight at you, so that's what they do. They split and go by on both sides, then race around the gallery behind you.
+ 
+[h2]View of Cotopaxi[/h2]
+ 
+[img]UPLOAD THIS IMAGE: cotopaxi.webp[/img]
+ 
+The whole landscape spreads out over the floor, with waterfalls, forest and somebody in a canoe. Then the volcano goes off.
+ 
+[h2]All eleven[/h2]
+ 
+[list] 
+[*]Hercules and the Lernaean Hydra 
+[*]Arrival of the Normandy Train 
+[*]Saint George and the Dragon (new) 
+[*]The Races at Longchamp 
+[*]View of Cotopaxi 
+[*]The Herring Net 
+[*]Stacks of Wheat (Sunset, Snow Effect) 
+[*]The Millinery Shop 
+[*]Improvisation No. 30 (Cannons) 
+[*]Croquet Scene 
+[*]The Assumption of the Virgin 
+[/list]
+ 
+[h2]Six new things on the loose[/h2]
+ 
+Once you wake a work, something from it can get out and wander the museum. These are new:
+ 
+[list] 
+[*]the dragon 
+[*]the smallest of the Hydra's snakes 
+[*]a crescent moon that floats at knee height 
+[*]a little volcano that puffs smoke rings and burps sparks 
+[*]one of Kandinsky's cannons 
+[*]a croquet ball that treats every doorway as a hoop 
+[/list]
+ 
+Set your headlamp to green to herd them home.
+ 
+[h2]How to see them[/h2]
+ 
+Drive up to a work and press E to look at it. If crystals grow around it, hold E to scan it and wake it up.
+ 
+The browser version and the Windows, Mac and Linux downloads all have this update (build 2026.12.23.384).
+ 
+Which one should I redo next?
+
+[i]Also on the Snabbles Games dev log: [url=https://snabblesgames.com/devlog/major-update-a-dragon-a-volcano-and-a-seven-headed-hydra-get-loose/]https://snabblesgames.com/devlog/major-update-a-dragon-a-volcano-and-a-seven-headed-hydra-get-loose/[/url][/i]
