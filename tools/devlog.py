@@ -17,6 +17,8 @@ A post lives in devlog/<slug>/post.md, images beside it:
   ---
 
   Markdown (or HTML) body. Images: ![alt](a.webp)
+  A trailer: [![Watch the trailer](trailer.jpg)](https://youtu.be/ID), on a line of its own. It plays in place on the
+  site, and stays a linked picture in the feed and on itch.io.
 
 To cross-post: `itch devlog new --file devlog/<slug>/itch.md` (from the game's folder), and paste
 devlog/<slug>/steam.txt into a Steamworks event, uploading the images it names.
@@ -238,6 +240,23 @@ def card(p, prefix="/devlog/"):
     </article>"""
 
 
+TRAILER_JS = """<script>
+for (const b of document.querySelectorAll('.trailer')) b.addEventListener('click', () => {
+  const f = document.createElement('iframe');
+  f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.yt + '?autoplay=1&rel=0';
+  f.title = b.getAttribute('aria-label'); f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+  b.replaceWith(f);
+});
+</script>"""
+
+
+def trailers(body):
+    """A picture linked to YouTube becomes a player that loads nothing from YouTube until it's clicked."""
+    return re.sub(r'<p><a href="https://youtu\.be/([\w-]+)"><img alt="([^"]*)" src="([^"]+)" ?/?></a></p>',
+                  r'<button class="trailer frame" type="button" data-yt="\1" aria-label="\2">'
+                  r'<img src="\3" alt=""><span class="play-icon" aria-hidden="true">▶</span></button>', body)
+
+
 def post_page(p, newer, older):
     name, game_url = GAMES.get(p["game"], (p["game"], ""))
     gallery = ""
@@ -259,6 +278,7 @@ def post_page(p, newer, older):
     head = HEAD.format(title=esc(f'{p["title"]} · Snabbles Games dev log'), desc=esc(p["summary"]),
                        og_title=esc(p["title"]), og_image=og, url=f'{SITE}/devlog/{p["slug"]}/')
     play = f'<p class="post-play"><a class="btn" href="{esc(game_url)}">Play {esc(name)}</a></p>' if p["game"] != "studio" else ""
+    body = trailers(p["body_html"])
     return head + f"""
 <main class="wrap post">
   <p class="kicker"><a href="/devlog/">Dev log</a></p>
@@ -266,12 +286,12 @@ def post_page(p, newer, older):
   <p class="post-meta">{game_chip(p)} <time datetime="{p["date"]}">{nice_date(dt.date.fromisoformat(p["date"]))}</time>{also_html}</p>
   {gallery}
   <div class="prose">
-{p["body_html"]}
+{body}
   </div>
   {play}
   <nav class="post-nav">{"".join(nav)}</nav>
 </main>
-""" + FOOT
+""" + (TRAILER_JS if body != p["body_html"] else "") + FOOT
 
 
 def index_page(posts):

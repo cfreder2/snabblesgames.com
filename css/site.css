@@ -208,6 +208,8 @@ main.game > .kicker a { color: inherit; text-decoration: none; }
 .game-top .frame { aspect-ratio: 16 / 9; }
 .game-top iframe { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border: 3px solid var(--ink); background: #000; }
 .trailer { width: 100%; cursor: pointer; font: inherit; color: inherit; }
+.prose .trailer { aspect-ratio: 16 / 9; margin: 1.4em 0; }
+.prose .trailer img { height: 100%; margin: 0; border-width: 2px; }
 .trailer .play-icon { position: absolute; inset: 0; margin: auto; width: 88px; height: 64px; display: grid; place-items: center;
                       font: 700 26px/1 var(--pixel); color: var(--ink); background: var(--gold); border: 3px solid var(--ink);
                       box-shadow: inset 3px 3px 0 var(--gold-light), inset -3px -3px 0 var(--orange), 4px 4px 0 var(--ink); }

@@ -4,6 +4,10 @@ It's been 100 days since I put VECTRENCH on itch.io. Today it gets its biggest u
 
 I did this with Claude Opus 5.6. I played, said what bothered me, and we went again. These pictures compare the old version and the new one. The flying shots are the same canyon at the same second of the same flight.
 
+There's a trailer now too, with September and today side by side. It has some bright flashes.
+
+[![Watch the VECTRENCH update trailer](trailer.jpg)](https://youtu.be/EUxvo7Y0FQw)
+
 ## The bosses
 
 My bosses were stick figures. This is MANTIS, who guards the forest canyon:

@@ -229,16 +229,6 @@ def fetch():
 # ---- building ------------------------------------------------------------------------
 esc = devlog.esc
 
-TRAILER_JS = """<script>
-for (const b of document.querySelectorAll('.trailer')) b.addEventListener('click', () => {
-  const f = document.createElement('iframe');
-  f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.yt + '?autoplay=1&rel=0';
-  f.title = b.getAttribute('aria-label'); f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
-  b.replaceWith(f);
-});
-</script>"""
-
-
 def nice(iso):
     d = dt.date.fromisoformat(iso)
     return f"{d.day} {d.strftime('%B %Y')}"
@@ -315,7 +305,7 @@ def game_page(g, d, posts):
     </aside>
   </div>{log}
 </main>
-{TRAILER_JS if d["video"] else ""}""" + devlog.FOOT
+{devlog.TRAILER_JS if d["video"] else ""}""" + devlog.FOOT
 
 
 def card(g, d, kicker=False):
