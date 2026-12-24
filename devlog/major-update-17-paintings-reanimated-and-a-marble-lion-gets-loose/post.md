@@ -9,6 +9,10 @@ cover: samson-and-the-lion.webp
 
 This is the biggest update to the paintings since the game came out. Seventeen of them have new animations, and for the first time a statue comes alive too. That makes 191 works in the museum that come alive.
 
+Here are eleven of them, before and after:
+
+[![Watch the before-and-after video](trailer.jpg)](https://youtu.be/v7_w8mUAjR0)
+
 ## Samson and the Lion
 
 ![The marble lion breaks free of the statue and runs along the balcony and down the stairs](samson-and-the-lion.webp)

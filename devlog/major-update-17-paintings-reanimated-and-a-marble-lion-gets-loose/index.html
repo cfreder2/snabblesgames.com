@@ -33,6 +33,8 @@
   
   <div class="prose">
 <p>This is the biggest update to the paintings since the game came out. Seventeen of them have new animations, and for the first time a statue comes alive too. That makes 191 works in the museum that come alive.</p>
+<p>Here are eleven of them, before and after:</p>
+<button class="trailer frame" type="button" data-yt="v7_w8mUAjR0" aria-label="Watch the before-and-after video"><img src="trailer.jpg" alt=""><span class="play-icon" aria-hidden="true">▶</span></button>
 <h2>Samson and the Lion</h2>
 <p><img alt="The marble lion breaks free of the statue and runs along the balcony and down the stairs" src="samson-and-the-lion.webp" /></p>
 <p>He's on the balcony of the Grand Staircase. The lion shakes itself out of Samson's hands, jumps down, runs along the balcony and down the stairs, and roars. Then it climbs back up and turns to stone again.</p>
@@ -82,7 +84,14 @@
   <p class="post-play"><a class="btn" href="https://cfreder2.github.io/sorry-the-museum-is-closed/">Play Sorry, the Museum is Closed</a></p>
   <nav class="post-nav"><a class="older" href="/devlog/opus-55-vs-opus-56-part-2-eight-more-paintings-before-and-after/">◂ Opus 5.5 vs Opus 5.6, part 2: eight more paintings, before and after</a><a class="newer" href="/devlog/major-update-a-dragon-a-volcano-and-a-seven-headed-hydra-get-loose/">Major update: a dragon, a volcano and a seven-headed Hydra get loose ▸</a></nav>
 </main>
-
+<script>
+for (const b of document.querySelectorAll('.trailer')) b.addEventListener('click', () => {
+  const f = document.createElement('iframe');
+  f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.yt + '?autoplay=1&rel=0';
+  f.title = b.getAttribute('aria-label'); f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+  b.replaceWith(f);
+});
+</script>
 <footer>
   <div class="wrap">
     <img class="px" src="/img/brand/snabbles-mark-small-32.png" width="32" height="32" alt="">
