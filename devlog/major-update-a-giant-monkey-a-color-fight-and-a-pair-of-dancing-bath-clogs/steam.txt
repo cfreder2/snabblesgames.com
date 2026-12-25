@@ -1,0 +1,73 @@
+TITLE: Major update: a giant monkey, a color fight and a pair of dancing bath clogs
+
+Eleven more works in the museum have new animations, all redone from scratch. There are still 198 works that come alive, and 73 of them have now had this treatment.
+ 
+[h2]A Monumental Portrait of a Monkey[/h2]
+ 
+[img]UPLOAD THIS IMAGE: monkey.webp[/img]
+ 
+He comes out as tall as a horse, has a good look at you, and works out how to take off his own collar.
+ 
+[h2]Holi Festival in a Walled Garden[/h2]
+ 
+[img]UPLOAD THIS IMAGE: holi.webp[/img]
+ 
+You're in the middle of the festival. The garden starts out white. It doesn't stay that way.
+ 
+[h2]Houses of Parliament, London[/h2]
+ 
+[img]UPLOAD THIS IMAGE: parliament.webp[/img]
+ 
+Monet painted this same view many times, in different light. Fog fills the gallery, a bell rings, and each time it rings the light changes to another one.
+ 
+[h2]Houses at Murnau[/h2]
+ 
+[img]UPLOAD THIS IMAGE: murnau.webp[/img]
+ 
+A few years after this, Kandinsky was painting nothing but shapes. The village gives it a try, then puts itself back together.
+ 
+[h2]Qabqabs (Bath Clogs)[/h2]
+ 
+[img]UPLOAD THIS IMAGE: bath-clogs.webp[/img]
+ 
+These are named after the noise they make on a stone floor. So the gallery turns into a steamy bath house and the clogs dance.
+ 
+[h2]All eleven[/h2]
+ 
+[list] 
+[*]A Monumental Portrait of a Monkey 
+[*]Holi Festival in a Walled Garden 
+[*]Houses of Parliament, London 
+[*]Houses at Murnau 
+[*]Qabqabs (Bath Clogs) 
+[*]Boy on a Ram 
+[*]The Poet's Garden 
+[*]Autumn Maples with Poem Slips 
+[*]The Watermill with the Great Red Roof 
+[*]The Girl by the Window 
+[*]Portrait of a Man in Costume 
+[/list]
+ 
+[h2]Three new things on the loose[/h2]
+ 
+Once you wake a work, something from it can get out and wander the museum. These are new:
+ 
+[list] 
+[*]the monkey's red cord, getting around without the monkey 
+[*]a bowl of color that hops and leaves powder behind it 
+[*]a small orange sun in its own patch of fog 
+[/list]
+ 
+The other eight have been remade to match their new animations: three lambs, a drift of leaves, a poem slip, a red roof, three ducks, a lit window, a collar and the bath clogs.
+ 
+Set your headlamp to green to herd them home.
+ 
+[h2]How to see them[/h2]
+ 
+Drive up to a work and press E to look at it. If crystals grow around it, hold E to scan it and wake it up.
+ 
+The browser version and the Windows, Mac and Linux downloads all have this update (build 2026.12.25.389).
+ 
+Which one should I redo next?
+
+[i]Also on the Snabbles Games dev log: [url=https://snabblesgames.com/devlog/major-update-a-giant-monkey-a-color-fight-and-a-pair-of-dancing-bath-clogs/]https://snabblesgames.com/devlog/major-update-a-giant-monkey-a-color-fight-and-a-pair-of-dancing-bath-clogs/[/url][/i]
