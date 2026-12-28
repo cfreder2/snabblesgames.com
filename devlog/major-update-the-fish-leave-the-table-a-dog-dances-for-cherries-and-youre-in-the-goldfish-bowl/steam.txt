@@ -1,0 +1,65 @@
+TITLE: Major update: the fish leave the table, a dog dances for cherries, and you're in the goldfish bowl
+
+Eleven more works have been redone from scratch. That makes 106 of the 200 that come alive, so 94 are still waiting their turn.
+ 
+[h2]Fish (Still Life)[/h2]
+ 
+[img]UPLOAD THIS IMAGE: fish.webp[/img]
+ 
+The carp opens one eye. It looks at the lemon. It looks at the knife. Then it leaves, and the other fish go with it.
+ 
+[h2]Woman before an Aquarium[/h2]
+ 
+[img]UPLOAD THIS IMAGE: goldfish-bowl.webp[/img]
+ 
+She has been staring into that bowl since 1923. Now you're in it. The room fills with water, goldfish the size of your toy car swim by, and she watches them, and then you.
+ 
+[h2]Lady Playing with a Dog[/h2]
+ 
+[img]UPLOAD THIS IMAGE: lady-and-dog.webp[/img]
+ 
+A proper dance with proper steps, for one lady and one spaniel. He gets the cherries. He also takes a bow.
+ 
+[h2]Ice-Bound Falls[/h2]
+ 
+[img]UPLOAD THIS IMAGE: ice-falls.webp[/img]
+ 
+The falls freeze from the bottom up, splash and all. Then the icicles start to drip, and the drips turn out to know a tune.
+ 
+[h2]Provincetown[/h2]
+ 
+[img]UPLOAD THIS IMAGE: boat-of-boards.webp[/img]
+ 
+A pile of flat painted shapes tries to work out what it is. It has a go at being a person. That doesn't last. Then it sets sail.
+ 
+[h2]All eleven[/h2]
+ 
+[list] 
+[*]Fish (Still Life) 
+[*]Woman before an Aquarium 
+[*]Lady Playing with a Dog 
+[*]Ice-Bound Falls 
+[*]Provincetown 
+[*]Study of a Cow 
+[*]Four Sailing Vessels in a Breakwater 
+[*]The Harvesters 
+[*]Wine, Cheese, and Fruit 
+[*]Water Carriers on the Nile 
+[*]Thistles 
+[/list]
+ 
+[h2]Loose in the museum[/h2]
+ 
+Once you wake a work, something from it can get out and wander the museum. These eleven have been made to match their new animations: an eel, a fir cone, a pair of cherries, a bush of red twigs, a striped ring, a cow, a ship's flag, a kerchief, a piece of cheese, a water jar with the moon in it, and a ball of thistledown.
+ 
+Set your headlamp to green to herd them home.
+ 
+[h2]How to see them[/h2]
+ 
+Drive up to a work and press E to look at it. If crystals grow around it, hold E to scan it and wake it up. The animation keeps playing after you drive away, until you start another one.
+ 
+The browser version and the Windows, Mac and Linux downloads all have this update (build 2026.12.28.393). There are eleven more works in the same build, and they get a post of their own.
+ 
+Which one should I redo next?
+
+[i]Also on the Snabbles Games dev log: [url=https://snabblesgames.com/devlog/major-update-the-fish-leave-the-table-a-dog-dances-for-cherries-and-youre-in-the-goldfish-bowl/]https://snabblesgames.com/devlog/major-update-the-fish-leave-the-table-a-dog-dances-for-cherries-and-youre-in-the-goldfish-bowl/[/url][/i]

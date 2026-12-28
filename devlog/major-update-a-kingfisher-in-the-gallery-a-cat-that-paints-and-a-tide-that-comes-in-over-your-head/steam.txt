@@ -1,0 +1,65 @@
+TITLE: Major update: a kingfisher in the gallery, a cat that paints, and a tide that comes in over your head
+
+Eleven more works, in the same build as the last eleven. That makes 117 of the 200 that come alive, so 83 are still waiting their turn.
+ 
+[h2]Mountain Brook[/h2]
+ 
+[img]UPLOAD THIS IMAGE: kingfisher.webp[/img]
+ 
+A waterfall runs out of the painting and into the room. The kingfisher dives into the pool, comes up with nothing, and shakes itself dry all over you. It's very pleased anyway.
+ 
+[h2]The Four Accomplishments: Painting[/h2]
+ 
+[img]UPLOAD THIS IMAGE: ink-cat.webp[/img]
+ 
+Somebody left a blank scroll on the floor next to some ink. The cat walks across it, as cats do, and every paw print opens into plum blossom.
+ 
+[h2]Boats at Rest[/h2]
+ 
+[img]UPLOAD THIS IMAGE: rising-tide.webp[/img]
+ 
+The tide comes in. It keeps coming. Soon you're at the bottom of the creek, looking up at the boats.
+ 
+[h2]In the Sea[/h2]
+ 
+[img]UPLOAD THIS IMAGE: sea-harp.webp[/img]
+ 
+A harp rises out of the sea, and a wave leans over and plays it. It plays Schubert. At the end, every drop in the room hangs in the air.
+ 
+[h2]Still Life with Geranium[/h2]
+ 
+[img]UPLOAD THIS IMAGE: geranium.webp[/img]
+ 
+The jug gives the geranium a little water. The geranium grows. The jug is delighted and pours some more. Nobody tells it to stop.
+ 
+[h2]All eleven[/h2]
+ 
+[list] 
+[*]Mountain Brook 
+[*]The Four Accomplishments: Painting 
+[*]Boats at Rest 
+[*]In the Sea 
+[*]Still Life with Geranium 
+[*]Maharana Bhim Singh in Procession 
+[*]Royal Horse Inspection 
+[*]House of Mère Bazot 
+[*]Sandvika, Norway 
+[*]Magnolias on Light Blue Velvet Cloth 
+[*]Landscape with a Herdsman and Goats 
+[/list]
+ 
+[h2]Loose in the museum[/h2]
+ 
+Once you wake a work, something from it can get out and wander the museum. All eleven of these have been remade to match their new animations: a kingfisher, a white cat, a piece of the tide, a harp, a jug, a rain cloud, a grey horse, a rooster, a small bridge, a magnolia and a goat.
+ 
+Set your headlamp to green to herd them home.
+ 
+[h2]How to see them[/h2]
+ 
+Drive up to a work and press E to look at it. If crystals grow around it, hold E to scan it and wake it up. The animation keeps playing after you drive away, until you start another one.
+ 
+The browser version and the Windows, Mac and Linux downloads all have this update (build 2026.12.28.393).
+ 
+Which one should I redo next?
+
+[i]Also on the Snabbles Games dev log: [url=https://snabblesgames.com/devlog/major-update-a-kingfisher-in-the-gallery-a-cat-that-paints-and-a-tide-that-comes-in-over-your-head/]https://snabblesgames.com/devlog/major-update-a-kingfisher-in-the-gallery-a-cat-that-paints-and-a-tide-that-comes-in-over-your-head/[/url][/i]
