@@ -7,7 +7,9 @@
 
 Run fetch again after changing a game's page on itch.io, then build. A game whose itch page is still a draft
 (draft=True) gets its text, tags and AI disclosure through the `itch` CLI (signed in as the owner), its screenshots
-from the `shots` listed below, and no itch.io link until the page is public.
+from the `shots` listed below, and no itch.io link until the page is public. A game coming soon (soon=True) has no
+itch.io page yet: fetch leaves it alone, its games/<slug>/itch.json is written by hand, and its pages show "Coming soon"
+where the others have a Play button.
 """
 import datetime as dt
 import hashlib
@@ -38,6 +40,8 @@ GAMES = [
          fix=[("Below the game there are also versions", "Below the game on its itch.io page there are also versions")],
          tagline="Drive a toy RC car through a great art museum after hours, and find out why it's really closed.", card_tags=["Exploration", "3D"], video="zq2tipC0yZo",
          cover="/img/gallery-ruins.jpg", platforms="Plays on: Web browser, Windows, macOS, Linux (open beta)"),
+    dict(slug="avara-next", itch=None, devlog="avara-next", soon=True, kicker="Coming soon", cover="/img/games/avara-next.jpg",
+         card_tags=["Multiplayer", "Arena shooter"], platforms="Coming to: Web browser"),
     dict(slug="far-gate-rising", itch="far-gate-rising", devlog="far-gate-rising", cover="/img/games/fargate.jpg",
          card_tags=["Idle", "Space trading"], platforms="Plays on: Web browser"),
     dict(slug="mantis", itch="mantis", devlog="mantis", cover="/img/games/mantis.gif",
@@ -49,9 +53,10 @@ GAMES = [
 ]
 for g in GAMES:
     g.setdefault("draft", False)
-    g.setdefault("play", ITCH + g["itch"])
+    g.setdefault("soon", False)
+    g.setdefault("play", None if g["soon"] else ITCH + g["itch"])
     g.setdefault("play_label", "Play free on itch.io")
-    g["itch_url"] = None if g["draft"] else ITCH + g["itch"]
+    g["itch_url"] = None if g["draft"] or g["soon"] else ITCH + g["itch"]
 
 PLATFORM = {"HTML5": "Web browser", "Windows": "Windows", "macOS": "macOS", "Linux": "Linux", "Android": "Android", "iOS": "iOS"}
 INFO = ["Status", "Platforms", "Published", "Updated", "Genre", "Tags", "Inputs", "Languages", "Average session", "AI Disclosure"]
@@ -202,6 +207,8 @@ def fetch_draft(g, folder):
 
 def fetch():
     for g in GAMES:
+        if g["soon"]:  # no itch.io page yet: its itch.json is written by hand
+            continue
         folder = os.path.join(OUT, g["slug"])
         os.makedirs(folder, exist_ok=True)
         for f in os.listdir(folder):  # pictures from an older fetch
@@ -258,7 +265,8 @@ def game_page(g, d, posts):
     rest = d["shots"] if d["video"] else d["shots"][1:]  # with no trailer, the first screenshot is already at the top
     shots = "".join(f'<a href="{esc(s)}"><img src="{esc(s)}" loading="lazy" alt="Screenshot of {esc(d["title"])}"></a>' for s in rest)
     tags = next((v for k, v in d["info"] if k == "Tags"), "")
-    buttons = f'<a class="btn" href="{esc(g["play"])}">{esc(g["play_label"])}</a>'
+    buttons = ('<span class="btn ghost">Coming soon</span>' if g["soon"]
+               else f'<a class="btn" href="{esc(g["play"])}">{esc(g["play_label"])}</a>')
     if g["itch_url"] and g["itch_url"] != g["play"]:
         buttons += f' <a class="btn ghost" href="{esc(g["itch_url"])}">On itch.io</a>'
     own = [p for p in posts if p["game"] == g["devlog"]]
@@ -275,7 +283,7 @@ def game_page(g, d, posts):
     {more}
   </section>"""
     source = (f'From the game\'s <a href="{esc(g["itch_url"])}">itch.io page</a>.' if g["itch_url"]
-              else "From the game's itch.io page, which opens with the full release.")
+              else "" if g["soon"] else "From the game's itch.io page, which opens with the full release.")
     head = devlog.HEAD.format(title=esc(f'{d["title"]} · Snabbles Games'), desc=esc(d["tagline"]), og_title=esc(d["title"]),
                               og_image=f"{SITE}{base}og.jpg", url=f"{SITE}{base}")
     return head + f"""
@@ -301,7 +309,7 @@ def game_page(g, d, posts):
       <dl>
 {info_html(d["info"])}
       </dl>
-      <p class="source">{source}</p>
+      {f'<p class="source">{source}</p>' if source else ''}
     </aside>
   </div>{log}
 </main>
@@ -316,7 +324,7 @@ def card(g, d, kicker=False):
       <ul class="tags">{"".join(f"<li>{esc(t)}</li>" for t in g["card_tags"])}</ul>
       <p class="blurb">{esc(d["tagline"])}</p>
       <p class="platforms">{esc(g["platforms"])}</p>
-      <a class="play" href="{esc(g["play"])}">{"Play the free beta" if g["draft"] else "Play free"} ▸</a>
+      {'<span class="play">Coming soon</span>' if g["soon"] else f'<a class="play" href="{esc(g["play"])}">{"Play the free beta" if g["draft"] else "Play free"} ▸</a>'}
     </article>"""
 
 
@@ -341,6 +349,8 @@ def link_home(pairs):
     s = open(home).read()
     for g, d in pairs:
         page = f"/games/{g['slug']}/"
+        if g["soon"]:  # its home card is written by hand and already points here
+            continue
         if g["draft"]:
             s = s.replace(f'<a class="frame" href="{g["play"]}">', f'<a class="frame" href="{page}">')
             s = s.replace("<h3>Sorry, the Museum is Closed</h3>", f'<h3><a href="{page}">Sorry, the Museum is Closed</a></h3>')

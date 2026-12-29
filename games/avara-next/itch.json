@@ -1,0 +1,41 @@
+{
+ "title": "Avara Next",
+ "tagline": "Arena battles in walking tanks, played in your web browser with friends or bots.",
+ "description": "<p><strong>Pilot a HECTOR, a tank that walks on two legs.</strong> Jump gaps, climb ramps, ride lifts and drifting ships, and take the high ground before anyone else does. Plasma for the close fights, grenades over walls, smart missiles for the long shots.</p>\n<p>Avara Next is a successor to <em>Avara</em>, Juri Munkki's 1996 Mac classic, rebuilt for the web. It plays in your browser, with friends from a shared link or against bots that know the map: they ride the lifts, take other routes and look for height.</p>\n<h2>What's in it</h2>\n<ul>\n<li><strong>Free-for-all, teams and capture the flag</strong> in arenas from a frozen sea to a desert pit with teeth</li>\n<li><strong>Missions</strong>, including Juri Munkki's originals from 1996, kept as he made them</li>\n<li><strong>Bots</strong> at four skill levels to fill empty seats</li>\n<li><strong>Community levels:</strong> build your own arena with an AI agent and the Avara Next level tools, then share it with everyone</li>\n</ul>\n<h3>Controls</h3>\n<p>Keyboard and mouse: your legs and your turret move apart, the way they did in the original.</p>",
+ "video": null,
+ "info": [
+  [
+   "Status",
+   "Coming soon"
+  ],
+  [
+   "Platforms",
+   "Web browser"
+  ],
+  [
+   "Genre",
+   "Shooter, Action"
+  ],
+  [
+   "Tags",
+   "3D, Arena shooter, Mech, Multiplayer, Level editor"
+  ],
+  [
+   "Inputs",
+   "Keyboard, Mouse"
+  ],
+  [
+   "AI Disclosure",
+   "AI Assisted, Code, Graphics Code and levels built with AI agents (Claude) directed by Snabbles Games; the HECTOR models and sounds are Juri Munkki's originals from Avara (MIT)."
+  ]
+ ],
+ "shots": [
+  "shot-01.webp",
+  "shot-02.webp",
+  "shot-03.webp",
+  "shot-04.webp",
+  "shot-05.webp",
+  "shot-06.webp"
+ ],
+ "fetched": null
+}
