@@ -147,8 +147,15 @@ export function buildAtmosphere(scene, renderer, bounds, { quality = "high", cam
     sky = sky.add(vec3(0.5, 0.62, 1.0).mul(flash).mul(lit));
     if (look.scenery === "synthwave") sky = synthSky(viewDir); // a retro sunset: sun, stars, a glowing horizon
     if (look.scenery === "ocean") sky = oceanSky(viewDir, sky); // stars as it darkens, the sun or moon low over the sea
-    // Under the horizon: the ground's colour, or over the sea the haze it fades into.
-    skyMat.colorNode = mix(look.scenery === "ocean" ? hazeColor(viewDir) : vec3(groundFar), sky, smoothstep(-0.004, 0.0, viewDir.y));
+    // Under the horizon: the ground as an endless floor would look from the eye, out past
+    // the end of the real one (level.js), in the level's haze as the floor is (fogAmount):
+    // where the floor stops, the ground goes on in the same colour and fades into the
+    // horizon's as it nears it. A flat ground colour here was a dark band between the
+    // floor's hazy edge and the sky (Octagon Pit). Over the sea, the haze it fades into.
+    const down = max(viewDir.y.negate(), 1e-4);
+    const reach = max(cameraPosition.y, 0.1).div(down); // metres along the view to y = 0
+    const under = mix(vec3(groundFar), hazeColor(viewDir), float(1).sub(exp(reach.mul(U.haze).negate())));
+    skyMat.colorNode = mix(look.scenery === "ocean" ? hazeColor(viewDir) : under, sky, smoothstep(-0.004, 0.0, viewDir.y));
   }
   const skyMesh = new THREE.Mesh(new THREE.SphereGeometry(700, 32, 16), skyMat);
   skyMesh.position.set(cx, 0, cz);
