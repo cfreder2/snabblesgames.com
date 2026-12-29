@@ -121,22 +121,41 @@ PLAYER_JS = """<script>
 // The game loads when it's asked for, so the page costs nothing until then, and the click gives the game the
 // keyboard and lets it play sound.
 const stage = document.querySelector('.arcade-stage'), start = stage.querySelector('.arcade-start');
+const close = stage.querySelector('.arcade-close');
 function run() {
-  if (stage.querySelector('iframe')) return;
-  const f = document.createElement('iframe');
+  let f = stage.querySelector('iframe');
+  if (f) return f;
+  f = document.createElement('iframe');
   f.src = stage.dataset.src; f.title = stage.dataset.title;
-  f.allow = 'autoplay; fullscreen; gamepad; xr-spatial-tracking; clipboard-write';
+  f.allow = 'autoplay; fullscreen; gamepad; xr-spatial-tracking; clipboard-write; screen-wake-lock';
   f.setAttribute('allowfullscreen', '');
-  stage.appendChild(f); start.remove(); f.focus();
+  stage.insertBefore(f, close); start.remove(); f.focus();
   f.addEventListener('load', () => f.focus());
+  return f;
 }
 start.addEventListener('click', run);
+// Full screen: the browser's own where it has one (phones then turn to landscape where they allow it); where it
+// hasn't (an iPhone's Safari keeps it for video) or it's refused, the game fills the window, with a close button.
+function fill(on) {
+  stage.classList.toggle('arcade-fill', on);
+  document.documentElement.classList.toggle('arcade-filling', on);
+  if (on) scrollTo(0, 0);
+  stage.querySelector('iframe')?.focus();
+}
 document.querySelector('.arcade-full').addEventListener('click', () => {
-  run();
-  const f = stage.querySelector('iframe'), go = stage.requestFullscreen || stage.webkitRequestFullscreen;
-  if (go) go.call(stage);
-  f.focus();
+  const f = run();
+  const go = stage.requestFullscreen || stage.webkitRequestFullscreen;
+  const can = document.fullscreenEnabled || document.webkitFullscreenEnabled;
+  if (!go || !can) { fill(true); return; }
+  let p;
+  try { p = go.call(stage, { navigationUI: 'hide' }); } catch (e) { fill(true); return; }
+  Promise.resolve(p).then(() => {
+    f.focus();
+    if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {});
+  }, () => fill(true));
 });
+close.addEventListener('click', () => fill(false));
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && stage.classList.contains('arcade-fill')) fill(false); });
 </script>"""
 
 
@@ -156,6 +175,7 @@ def player_page(g, d, a):
   <h1>{esc(d["title"])}</h1>
   <div class="arcade-stage" style="aspect-ratio: {a["aspect"]}" data-src="{esc(src)}" data-title="{esc(d["title"])}">
     <button class="arcade-start" type="button" aria-label="Play {esc(d["title"])}">{poster_html}<span class="btn">Play</span></button>
+    <button class="arcade-close" type="button" aria-label="Leave full screen">✕</button>
   </div>
   <p class="arcade-actions"><button class="btn arcade-full" type="button">Full screen</button> {links}</p>
   <p class="lead">{esc(d["tagline"])}</p>

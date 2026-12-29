@@ -4,7 +4,16 @@
 .arcade-stage { position: relative; width: 100%; max-height: calc(100vh - 140px); margin: 0 auto; background: var(--ink);
                 border: 3px solid var(--ink); box-shadow: inset 3px 3px 0 var(--panel-raised), 6px 6px 0 var(--gold); overflow: hidden; }
 .arcade-stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #000; }
-.arcade-stage:fullscreen { max-height: none; border: 0; box-shadow: none; }
+.arcade-stage:fullscreen, .arcade-stage:-webkit-full-screen { width: 100%; height: 100%; max-height: none; aspect-ratio: auto !important;
+                                                               border: 0; box-shadow: none; }
+/* Full screen where the browser has none (an iPhone): the game fills the window. */
+.arcade-stage.arcade-fill { position: fixed; inset: 0; z-index: 1000; width: 100vw; height: 100vh; height: 100dvh; max-height: none;
+                            aspect-ratio: auto !important; margin: 0; border: 0; box-shadow: none; }
+html.arcade-filling, html.arcade-filling body { overflow: hidden; overscroll-behavior: none; }
+.arcade-close { display: none; position: absolute; z-index: 2; top: max(8px, env(safe-area-inset-top)); right: max(8px, env(safe-area-inset-right));
+                width: 40px; height: 40px; border: 2px solid var(--ink); background: rgba(16, 15, 24, .7); color: var(--text);
+                font: 700 18px/1 var(--sans); cursor: pointer; }
+.arcade-fill .arcade-close { display: block; }
 .arcade-start { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: var(--ink); cursor: pointer;
                 display: grid; place-items: center; }
 .arcade-start img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55; transition: opacity .15s; }
