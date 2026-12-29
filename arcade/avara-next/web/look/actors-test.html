@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-SPRfiJ/kP0lb7PJ6HpMrmjurkcEFYHSTz2xjtFL72rc=' 'sha256-51RDR1zUuSWkDqlr6Zyx4cZpUNdrCduZ+5hKMHwYEr4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://avara-next-relay.avara-next-relay.workers.dev; media-src 'self' data: blob: https://avara-next-relay.avara-next-relay.workers.dev; connect-src 'self' data: blob: https://avara-next-relay.avara-next-relay.workers.dev wss://avara-next-relay.avara-next-relay.workers.dev; worker-src 'self' blob:; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; manifest-src 'self'">
+<title>Avara Next: actors</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #14161a; overflow: hidden; color: #c9cfd9; font: 12px/1.4 ui-monospace, Menlo, monospace; }
+  canvas { display: block; }
+  .label { position: fixed; transform: translate(-50%, 0); white-space: pre; text-align: center; pointer-events: none; opacity: 0.85; }
+  #error { position: fixed; left: 14px; top: 12px; right: 14px; color: #ff8a70; white-space: pre-wrap; pointer-events: none; }
+</style>
+<!-- A studio for actors.js: each actor as the game draws it (top row) over a plain render
+     of the DXF it comes from, flat grey with one shade a layer (bottom row). The guard
+     guns track a point circling them, the UFO flies a circle (so it banks), the scout
+     spins, the pickups turn. ?only=guard|ufo|scout|goody|shots frames one group close up;
+     ?t=SECONDS sets the clock for a capture; ?orbit=DEG&tilt=DEG move the camera. -->
+<script type="importmap">{ "imports": { "three": "../vendor/three/three.webgpu.js", "three/webgpu": "../vendor/three/three.webgpu.js", "three/tsl": "../vendor/three/three.tsl.js", "three/addons/": "../vendor/three/addons/" } }</script>
+</head>
+<body>
+<div id="error"></div>
+<script type="module">
+import * as THREE from "three/webgpu";
+import * as actors from "./actors.js";
+import * as TSL from "three/tsl";
+import { ACTOR_MODELS } from "./actors/models.js";
+import { WALKER_MODELS } from "./walker/models.js";
+
+const showError = (e) => { document.getElementById("error").textContent += (e?.stack || e?.message || e) + "\n"; };
+addEventListener("error", (e) => showError(e.error || e.message));
+addEventListener("unhandledrejection", (e) => showError(e.reason));
+const q = new URLSearchParams(location.search);
+const DEG = Math.PI / 180;
+
+const renderer = new THREE.WebGPURenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.shadowMap.enabled = true;
+document.body.appendChild(renderer.domElement);
+await renderer.init();
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x24272d);
+const camera = new THREE.PerspectiveCamera(30, innerWidth / innerHeight, 0.1, 200);
+const key = new THREE.DirectionalLight(0xfff4e6, 2.2);
+key.position.set(-6, 10, 8);
+key.castShadow = true;
+Object.assign(key.shadow.camera, { left: -16, right: 16, top: 10, bottom: -10, near: 1, far: 40 });
+key.shadow.mapSize.set(2048, 2048);
+scene.add(key);
+const fill = new THREE.DirectionalLight(0x9fc4ff, 0.7);
+fill.position.set(7, 3, -8);
+scene.add(fill);
+scene.add(new THREE.HemisphereLight(0x8792a6, 0x2a2c30, 1.1));
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(80, 40), new THREE.MeshStandardMaterial({ color: 0x3a3d44, roughness: 0.85 }));
+floor.rotation.x = -Math.PI / 2;
+floor.receiveShadow = true;
+scene.add(floor);
+
+// The raw DXF: its triangles flat, one grey a layer kind.
+const SHADES = [0xb8bcc4, 0x5a5e66, 0x8a8f99, 0xd0b070, 0x9a4a40, 0x60656e, 0x703030, 0xc8c4bc];
+function raw(model) {
+  const g = new THREE.Group();
+  const by = new Map();
+  for (let f = 0; f < model.kinds.length; f++) {
+    const k = model.kinds[f];
+    if (!by.has(k)) by.set(k, []);
+    by.get(k).push(...model.tris.slice(f * 9, f * 9 + 9));
+  }
+  for (const [k, v] of by) {
+    const geo = new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(v, 3));
+    geo.computeVertexNormals();
+    const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: SHADES[k % SHADES.length], flatShading: true, roughness: 0.7, side: THREE.DoubleSide }));
+    m.castShadow = true;
+    g.add(m);
+  }
+  return g;
+}
+
+const GOODY = ["#6fd3ff", "#ffe26f", "#c6ff6a", "#ffb04d", "#ff7ad9", "#b48cff"].map((c) => { const m = new THREE.MeshBasicMaterial(); m.userData.hex = c; return m; });
+const groups = {
+  guard: { x: -11, items: [["guard, cobalt", actors.guard(1)], ["guard, ember", actors.guard(2)]], src: [["GuardGun.dxf", ACTOR_MODELS.guard, 0.8]] },
+  ufo: { x: -4.5, items: [["UFO, ember", actors.ufo(2)]], src: [["superufo.dxf", ACTOR_MODELS.ufo, 0.6]] },
+  scout: { x: 0.5, items: [["scout, cobalt", actors.scout(1)]], src: [["ScoutCopter.dxf", ACTOR_MODELS.scout, 0.6]] },
+  goody: { x: 6.5, items: [0, 1, 2, 3, 4].map((i) => { const g = actors.goody(GOODY); g.material = GOODY[i]; return [["shields", "energy", "grenades", "missiles", "booster"][i], g]; }), src: [["powerup.dxf", ACTOR_MODELS.goody, 0], ["grenade.dxf", WALKER_MODELS.grenade, 0.5], ["guido.dxf", WALKER_MODELS.missile, 0.5]] },
+  shots: { x: 12, items: [["grenade", actors.grenade()], ["plasma", actors.plasma()]], src: [["missile.dxf", ACTOR_MODELS.plasma, 0.8], ["Bolt.dxf (unused)", ACTOR_MODELS.bolt, 0.8]] },
+};
+const labels = [];
+const label = (text, obj, dy) => { const d = document.createElement("div"); d.className = "label"; d.textContent = text; document.body.appendChild(d); labels.push({ d, obj, dy }); };
+const plasmaMat = new THREE.MeshBasicMaterial({ color: new THREE.Color("rgb(255,57,0)"), side: THREE.DoubleSide });
+for (const [name, G] of Object.entries(groups)) {
+  G.items.forEach(([text, obj], i) => {
+    const x = G.x + (i - (G.items.length - 1) / 2) * (name === "goody" ? 2.2 : 3.2);
+    obj.position.set(x, name === "goody" ? 0.9 : name === "guard" ? 0.6 : 1.4, 1.6);
+    if (name === "shots") obj.position.y = 1.2;
+    if (text === "plasma") obj.material = plasmaMat;
+    obj.userData.home = obj.position.clone();
+    scene.add(obj);
+    label(text, obj, -0.6);
+  });
+  G.src.forEach(([text, model, y], i) => {
+    const r = raw(model);
+    r.position.set(G.x + (i - (G.src.length - 1) / 2) * 2.4, y, -2.6);
+    r.rotation.y = -30 * DEG;
+    scene.add(r);
+    label(text, r, -0.7);
+  });
+}
+
+const only = q.get("only");
+const orbit = Number(q.get("orbit") ?? (only ? 25 : 0)) * DEG, tilt = Number(q.get("tilt") ?? (only ? 16 : 22)) * DEG;
+const aim = only ? new THREE.Vector3(groups[only].x, 1.0, -0.5) : new THREE.Vector3(0.5, 0.8, -0.5);
+const dist = only ? (only === "shots" ? 9 : only === "goody" ? 16 : 11) : 38;
+camera.position.set(aim.x + Math.sin(orbit) * Math.cos(tilt) * dist, aim.y + Math.sin(tilt) * dist, aim.z + Math.cos(orbit) * Math.cos(tilt) * dist);
+camera.lookAt(aim);
+
+const t0 = q.has("t") ? Number(q.get("t")) : null;
+const start = performance.now();
+function frame() {
+  const t = t0 ?? (performance.now() - start) / 1000;
+  // Guards aim at a point circling above them (what the simulation's heading and pitch do).
+  for (const [, g] of groups.guard.items) {
+    const tx = g.userData.home.x + Math.sin(t * 0.6) * 6, tz = g.userData.home.z + Math.cos(t * 0.6) * 6, ty = 0.8 + 2 + Math.sin(t * 0.9) * 2;
+    const dx = tx - g.position.x, dz = tz - g.position.z, dy = ty - (g.position.y + 0.8);
+    g.rotation.set(-Math.atan2(dy, Math.hypot(dx, dz)), Math.atan2(dx, dz), 0, "YXZ");
+  }
+  // The UFO flies a circle, nose first, climbing and diving.
+  const [, u] = groups.ufo.items[0];
+  const a = t * 0.8;
+  u.position.set(u.userData.home.x + Math.cos(a) * 1.5, u.userData.home.y + 0.6 + Math.sin(a * 0.5) * 0.6, u.userData.home.z + Math.sin(a) * 1.5);
+  u.rotation.set(0, Math.atan2(-Math.sin(a), Math.cos(a)), 0, "YXZ");
+  for (const [, g] of groups.goody.items) g.rotation.set(0, t * 1.4, 0);
+  const [, gren] = groups.shots.items[0], [, bolt] = groups.shots.items[1];
+  gren.rotation.set(-0.3, t * 0.5, 0, "YXZ");
+  bolt.rotation.set(0, Math.PI / 2 - 0.5, t * 4.6, "YXZ");
+  renderer.render(scene, camera);
+  for (const L of labels) {
+    const v = L.obj.getWorldPosition(new THREE.Vector3()); v.y += L.dy; v.project(camera);
+    L.d.style.left = `${(v.x * 0.5 + 0.5) * innerWidth}px`; L.d.style.top = `${(1 - (v.y * 0.5 + 0.5)) * innerHeight}px`;
+    L.d.style.display = v.z < 1 ? "" : "none";
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+window.studio = { groups, THREE, TSL, scene, renderer };
+document.title += " (ready)";
+</script>
+</body>
+</html>

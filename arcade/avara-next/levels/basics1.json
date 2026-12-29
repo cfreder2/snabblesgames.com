@@ -1,0 +1,558 @@
+{
+ "name": "Basics 1: First Steps",
+ "kind": "mission",
+ "designer": "Snabbles Games",
+ "message": "Your first steps in a HECTOR. Look round and walk, jump a gap, then climb the ramp to the beacon and step on the exit pad. Each station tells you what to do as you reach it.",
+ "mission": {
+  "lives": 5,
+  "team": 1
+ },
+ "solids": [
+  {
+   "x": 18,
+   "z": -0.5,
+   "w": 38,
+   "d": 1,
+   "h": 9,
+   "color": "#eef4f9",
+   "material": "snowbrick"
+  },
+  {
+   "x": 18,
+   "z": 118.5,
+   "w": 38,
+   "d": 1,
+   "h": 9,
+   "color": "#eef4f9",
+   "material": "snowbrick"
+  },
+  {
+   "x": -0.5,
+   "z": 59,
+   "w": 1,
+   "d": 120,
+   "h": 9,
+   "color": "#eef4f9",
+   "material": "snowbrick"
+  },
+  {
+   "x": 36.5,
+   "z": 59,
+   "w": 1,
+   "d": 120,
+   "h": 9,
+   "color": "#eef4f9",
+   "material": "snowbrick"
+  },
+  {
+   "x": 7,
+   "z": 11,
+   "w": 3,
+   "d": 3,
+   "h": 1.6,
+   "color": "#9fc4d8",
+   "material": "snowbrick"
+  },
+  {
+   "x": 28,
+   "z": 11,
+   "w": 4,
+   "d": 2,
+   "h": 1.3,
+   "color": "#9fc4d8",
+   "material": "snowbrick"
+  },
+  {
+   "x": 11,
+   "z": 34,
+   "w": 2.5,
+   "d": 2.5,
+   "h": 2.2,
+   "color": "#9fc4d8",
+   "material": "snowbrick"
+  },
+  {
+   "x": 7,
+   "z": 40,
+   "w": 14,
+   "d": 1.5,
+   "h": 5,
+   "color": "#dfe9ef",
+   "material": "snowbrick"
+  },
+  {
+   "x": 29,
+   "z": 40,
+   "w": 14,
+   "d": 1.5,
+   "h": 5,
+   "color": "#dfe9ef",
+   "material": "snowbrick"
+  },
+  {
+   "x": 18,
+   "z": 48,
+   "y": 0,
+   "w": 12,
+   "d": 8,
+   "h": 0,
+   "rise": 2,
+   "color": "#e3a640"
+  },
+  {
+   "x": 18,
+   "z": 56,
+   "w": 24,
+   "d": 8,
+   "h": 2,
+   "color": "#c3d2dc",
+   "material": "deckplate"
+  },
+  {
+   "x": 18,
+   "z": 69.75,
+   "w": 36,
+   "d": 12.5,
+   "h": 2,
+   "color": "#c3d2dc",
+   "material": "deckplate"
+  },
+  {
+   "x": 18,
+   "z": 83,
+   "y": 0,
+   "w": 3.2,
+   "d": 14,
+   "h": 2,
+   "rise": 3,
+   "color": "#e3a640"
+  },
+  {
+   "x": 4,
+   "z": 81,
+   "y": 0,
+   "w": 4,
+   "d": 10,
+   "h": 0,
+   "rise": 2,
+   "color": "#e3a640",
+   "yaw": 180
+  },
+  {
+   "x": 32,
+   "z": 81,
+   "y": 0,
+   "w": 4,
+   "d": 10,
+   "h": 0,
+   "rise": 2,
+   "color": "#e3a640",
+   "yaw": 180
+  },
+  {
+   "x": 18,
+   "z": 97,
+   "w": 12,
+   "d": 14,
+   "h": 5,
+   "color": "#c3d2dc",
+   "material": "deckplate"
+  },
+  {
+   "x": 18,
+   "z": 102,
+   "y": 5,
+   "w": 2.4,
+   "d": 2.4,
+   "h": 13,
+   "color": "#5d6f7c",
+   "material": "metal"
+  },
+  {
+   "x": 18,
+   "z": 102,
+   "y": 18,
+   "w": 3.4,
+   "d": 3.4,
+   "h": 1.6,
+   "color": "#ffd27a",
+   "material": "beaconglow"
+  },
+  {
+   "x": 12.2,
+   "z": 97,
+   "y": 5,
+   "w": 0.4,
+   "d": 14,
+   "h": 1.3,
+   "color": "#5d6f7c",
+   "material": "metal"
+  },
+  {
+   "x": 23.8,
+   "z": 97,
+   "y": 5,
+   "w": 0.4,
+   "d": 14,
+   "h": 1.3,
+   "color": "#5d6f7c",
+   "material": "metal"
+  },
+  {
+   "x": 18,
+   "z": 103.8,
+   "y": 5,
+   "w": 12,
+   "d": 0.4,
+   "h": 1.3,
+   "color": "#5d6f7c",
+   "material": "metal"
+  },
+  {
+   "x": 14.3,
+   "z": 90.2,
+   "y": 5,
+   "w": 4.6,
+   "d": 0.4,
+   "h": 1.3,
+   "color": "#5d6f7c",
+   "material": "metal"
+  },
+  {
+   "x": 21.7,
+   "z": 90.2,
+   "y": 5,
+   "w": 4.6,
+   "d": 0.4,
+   "h": 1.3,
+   "color": "#5d6f7c",
+   "material": "metal"
+  },
+  {
+   "x": 2.5,
+   "z": 4,
+   "w": 3,
+   "d": 3,
+   "h": 2.6,
+   "color": "#bfe6f2",
+   "material": "ice"
+  },
+  {
+   "x": 33.5,
+   "z": 31,
+   "w": 3,
+   "d": 4,
+   "h": 3.2,
+   "color": "#bfe6f2",
+   "material": "ice"
+  },
+  {
+   "x": 2.5,
+   "z": 108,
+   "w": 3,
+   "d": 5,
+   "h": 3.4,
+   "color": "#bfe6f2",
+   "material": "ice"
+  },
+  {
+   "x": 33,
+   "z": 112,
+   "w": 4,
+   "d": 3,
+   "h": 2.4,
+   "color": "#bfe6f2",
+   "material": "ice"
+  }
+ ],
+ "objects": [
+  {
+   "type": "goody",
+   "item": "marker",
+   "x": 7,
+   "z": 28,
+   "y": 0.5,
+   "signal": "markL"
+  },
+  {
+   "type": "area",
+   "x": 7,
+   "z": 28,
+   "r": 3,
+   "h": 3,
+   "enter": "markL"
+  },
+  {
+   "type": "goody",
+   "item": "marker",
+   "x": 26,
+   "z": 23,
+   "y": 0.5,
+   "signal": "markR"
+  },
+  {
+   "type": "area",
+   "x": 26,
+   "z": 23,
+   "r": 3,
+   "h": 3,
+   "enter": "markR"
+  },
+  {
+   "type": "and",
+   "inputs": [
+    "markL",
+    "markR"
+   ],
+   "output": "gate1"
+  },
+  {
+   "type": "text",
+   "input": "markL",
+   "once": true,
+   "text": "Left marker found."
+  },
+  {
+   "type": "text",
+   "input": "markR",
+   "once": true,
+   "text": "Right marker found."
+  },
+  {
+   "type": "door",
+   "x": 18,
+   "z": 40,
+   "w": 8,
+   "d": 1.5,
+   "h": 5,
+   "dy": -5.2,
+   "time": 1.2,
+   "open": "gate1",
+   "color": "#f2b632",
+   "material": "gate",
+   "shader": "gate-bands"
+  },
+  {
+   "type": "teleporter",
+   "x": 18,
+   "z": 95,
+   "y": 5,
+   "r": 2.5,
+   "goal": true
+  },
+  {
+   "type": "spawn",
+   "x": 18,
+   "z": 5,
+   "angle": 0,
+   "team": 1,
+   "stop": "s3"
+  },
+  {
+   "type": "spawn",
+   "x": 18,
+   "z": 71,
+   "y": 2,
+   "angle": 0,
+   "team": 1,
+   "on": false,
+   "start": "s3"
+  },
+  {
+   "type": "area",
+   "x": 18,
+   "z": 70,
+   "y": 2,
+   "r": 6,
+   "h": 4,
+   "enter": "s3"
+  },
+  {
+   "type": "area",
+   "x": 18,
+   "z": 95,
+   "y": 5,
+   "r": 5,
+   "h": 4,
+   "enter": "s4"
+  },
+  {
+   "type": "text",
+   "input": "start",
+   "once": true,
+   "title": "Look and walk",
+   "text": "Move the mouse to look round; your legs follow. {move} walk. Take the two glowing markers, one on each side of the yard."
+  },
+  {
+   "type": "text",
+   "input": "gate1",
+   "once": true,
+   "title": "Jump",
+   "text": "Gate open. Run up the ramp and jump the gap: hold {jump} to crouch and gather, let go to leap. Miss it, and you walk back round from the end of the trench."
+  },
+  {
+   "type": "text",
+   "input": "s3",
+   "once": true,
+   "title": "Climb",
+   "text": "Walk up the narrow ramp to the beacon. Ramps take every HECTOR up without a jump. Keep to the middle: a fall means the long way back."
+  },
+  {
+   "type": "text",
+   "input": "s4",
+   "once": true,
+   "title": "The exit",
+   "text": "Step onto the glowing pad to finish. The results show your time against the medal times."
+  }
+ ],
+ "materials": {
+  "snowbrick": {
+   "base": "snowblock",
+   "color": "#eef4f9",
+   "doc": "the yard's walls: cut blocks of packed snow"
+  },
+  "deckplate": {
+   "base": "plate",
+   "color": "#c3d2dc",
+   "doc": "the decks: pale steel plate"
+  },
+  "gate": {
+   "base": "metal",
+   "color": "#f2b632",
+   "emissive": "#5a3a06",
+   "doc": "the gate: amber steel with a glow, so the way on reads as one"
+  },
+  "beaconglow": {
+   "base": "glow",
+   "color": "#ffd27a",
+   "emissive": "#ffb43a",
+   "doc": "the beacon's lamp house"
+  }
+ },
+ "shaders": {
+  "gate-bands": {
+   "params": {
+    "dark": "#3a2a10",
+    "glow": "#ffcf6a"
+   },
+   "color": "mix(base, dark, step(0.5, fract((u + v) * 0.5)))",
+   "emissive": "glow * (smoothstep(0.06, 0, abs(height - 0.92)) * 1.4 + smoothstep(0.06, 0, abs(height - 0.08)) * 1.4)",
+   "doc": "a gate: diagonal bands, a glowing line near its top and its foot"
+  }
+ },
+ "scenery": "frozen",
+ "sky": "#3d7fc4",
+ "horizon": "#e6f0f4",
+ "horizonSpan": [
+  0,
+  0.12
+ ],
+ "ground": "#cfe0ea",
+ "lights": {
+  "ambient": {
+   "i": 0.42,
+   "c": "#dbe8ff"
+  },
+  "dir": [
+   {
+    "i": 0.5,
+    "a": 38,
+    "b": 25,
+    "c": "#fff1d8"
+   },
+   {
+    "i": 0.2,
+    "a": 22,
+    "b": 250,
+    "c": "#9fbfff"
+   }
+  ]
+ },
+ "snow": 0.12,
+ "wind": [
+  0.7,
+  0.3
+ ],
+ "accent": "#ffb43a",
+ "lamps": [
+  {
+   "at": [
+    18,
+    16.5,
+    100.5
+   ],
+   "to": [
+    18,
+    5,
+    95
+   ],
+   "angle": 0.45,
+   "c": "#ffd9a0",
+   "i": 0.35
+  }
+ ],
+ "view": [
+  18,
+  7,
+  2,
+  180,
+  -6
+ ],
+ "medals": [
+  25,
+  40,
+  60
+ ],
+ "route": [
+  [
+   3.8,
+   0,
+   34.7
+  ],
+  [
+   32.5,
+   0,
+   20.5
+  ],
+  [
+   18,
+   0,
+   37
+  ],
+  [
+   18,
+   0,
+   44
+  ],
+  [
+   18,
+   2,
+   53
+  ],
+  [
+   18,
+   2,
+   58
+  ],
+  [
+   18,
+   2,
+   66
+  ],
+  [
+   18,
+   2,
+   75
+  ],
+  [
+   18,
+   5,
+   90
+  ],
+  [
+   18,
+   5,
+   95
+  ]
+ ]
+}

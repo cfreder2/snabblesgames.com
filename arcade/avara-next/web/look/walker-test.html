@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-SPRfiJ/kP0lb7PJ6HpMrmjurkcEFYHSTz2xjtFL72rc=' 'sha256-98Oveou7e7UImE5P6nInaDmnI7j8pbQjLgwDSUr8T4s='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://avara-next-relay.avara-next-relay.workers.dev; media-src 'self' data: blob: https://avara-next-relay.avara-next-relay.workers.dev; connect-src 'self' data: blob: https://avara-next-relay.avara-next-relay.workers.dev wss://avara-next-relay.avara-next-relay.workers.dev; worker-src 'self' blob:; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; manifest-src 'self'">
+<title>Avara Next: walker</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #14161a; overflow: hidden; color: #c9cfd9; font: 12px/1.5 ui-monospace, Menlo, monospace; }
+  canvas { display: block; }
+  #bar { position: fixed; left: 14px; top: 12px; display: flex; gap: 8px; align-items: center; }
+  #bar button { font: inherit; color: #c9cfd9; background: #23262d; border: 1px solid #3a3f49; border-radius: 4px; padding: 4px 10px; cursor: pointer; }
+  #bar button[aria-pressed="true"] { background: #31445c; border-color: #5fb4ff; color: #fff; }
+  #note { position: fixed; left: 14px; bottom: 12px; opacity: 0.75; white-space: pre; pointer-events: none; }
+  #error { position: fixed; left: 14px; top: 50px; right: 14px; color: #ff8a70; white-space: pre-wrap; pointer-events: none; }
+  body.shot #bar, body.shot #note { display: none; }
+</style>
+<!-- A studio for the walker (walker.js: Avara's own models): three walkers on gait.js, on a
+     dark grey sweep: blue medium, red light, blue heavy. Drag to orbit, scroll to zoom,
+     space to freeze. Turning on the spot, each looks left and right as far as the
+     neck goes (120 degrees); ?yaw=DEG&pitch=DEG holds the heads there instead.
+     For captures: ?shot=<seconds> runs the gait that long and then holds the pose;
+     ?view=close&who=0..2 frames one walker (&solo=1 hides the others; &orbit= &tilt=
+     &cdist= place the camera, &drop=0 aims it at the head; the aim rises if the top of the
+     walker would leave the frame); ?armed=0 takes the missile and grenade off;
+     ?fog=70&fov=60&dist=40 shows the silhouette at range; ?flip=1 swaps the teams;
+     ?webgl=1 forces the WebGL2 backend. -->
+<script type="importmap">{ "imports": { "three": "../vendor/three/three.webgpu.js", "three/webgpu": "../vendor/three/three.webgpu.js", "three/tsl": "../vendor/three/three.tsl.js", "three/addons/": "../vendor/three/addons/" } }</script>
+</head>
+<body>
+<div id="bar">
+  <button id="freeze" aria-pressed="false">Freeze</button>
+  <button id="arm" aria-pressed="true">Armed</button>
+  <button id="follow" aria-pressed="false">Close-up</button>
+</div>
+<div id="note"></div>
+<div id="error"></div>
+<script type="module">
+import * as THREE from "three";
+import { pass, reflector, color, mix, smoothstep, positionWorld, length, float } from "three/tsl";
+import { bloom } from "three/addons/tsl/display/BloomNode.js";
+import { Gait } from "../gait.js";
+import { createWalker, walkerDims } from "./walker.js";
+
+const showError = (e) => { document.getElementById("error").textContent += (e?.stack || e?.message || e) + "\n"; };
+addEventListener("error", (e) => showError(e.error || e.message));
+addEventListener("unhandledrejection", (e) => showError(e.reason));
+
+const q = new URLSearchParams(location.search);
+const shot = q.has("shot") ? Number(q.get("shot")) || 0.001 : 0;
+if (shot) document.body.classList.add("shot");
+
+const renderer = new THREE.WebGPURenderer({ antialias: true, forceWebGL: q.has("webgl") });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+renderer.shadowMap.enabled = true;
+document.body.appendChild(renderer.domElement);
+await renderer.init();
+
+const scene = new THREE.Scene();
+const GREY = new THREE.Color(0x17191d);
+scene.background = GREY;
+if (q.has("fog")) scene.fog = new THREE.Fog(0x30333a, 8, Number(q.get("fog")) || 70); // for judging the silhouette at range
+const camera = new THREE.PerspectiveCamera(Number(q.get("fov") ?? 36), innerWidth / innerHeight, 0.1, 200);
+
+// What the glossy shells see: a dim dome, lighter overhead, with a few soft boxes.
+{
+  const room = new THREE.Scene();
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(30, 32, 16), new THREE.MeshBasicNodeMaterial({ side: THREE.BackSide }));
+  dome.material.colorNode = mix(color(0x050607), color(0x3b414b), smoothstep(-0.25, 0.9, positionWorld.y.div(30)));
+  room.add(dome);
+  const panel = (w, h, at, c, power) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(power), side: THREE.DoubleSide }));
+    m.position.set(...at);
+    m.lookAt(0, 0, 0);
+    room.add(m);
+  };
+  // Big boxes: a flat glazed facet only shows as much of the room as it happens to mirror.
+  panel(14, 7, [0, 12, 1], 0xffffff, 2.4); //    overhead
+  panel(7, 10, [-12, 4, 5], 0xdfe8ff, 2.8); //   cool key, left
+  panel(6, 9, [12, 3.5, -3], 0xfff0e0, 2.0); //  warm fill, right
+  panel(14, 3, [0, 3, -13], 0xffffff, 2.2); //   a low strip behind
+  panel(11, 4, [3, 4, 13], 0xcfd8ff, 1.5); //    and a soft one in front
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(room, 0.02).texture;
+  // For the shells (the sweep takes its own share): enough to glaze a coloured facet, not to bleach it.
+  scene.environmentIntensity = Number(q.get("env") ?? 0.75);
+}
+
+// The sweep: a floor that curves up into a wall all the way round.
+{
+  const profile = [];
+  const R = 26, bend = 7;
+  profile.push(new THREE.Vector2(0.001, 0), new THREE.Vector2(R - bend, 0));
+  for (let i = 1; i <= 12; i++) { const a = (i / 12) * Math.PI / 2; profile.push(new THREE.Vector2(R - bend + Math.sin(a) * bend, bend - Math.cos(a) * bend)); }
+  profile.push(new THREE.Vector2(R, 30));
+  const grey = { color: 0x30333a, roughness: 0.7, metalness: 0, envMap: scene.environment, envMapIntensity: 0.9 };
+  const sweep = new THREE.Mesh(new THREE.LatheGeometry(profile, 72), new THREE.MeshStandardNodeMaterial({ ...grey, emissive: 0x0b0c0e, side: THREE.BackSide }));
+  sweep.receiveShadow = true;
+  scene.add(sweep);
+
+  // A polished disc in the middle: a soft mirror that fades into the sweep.
+  const mirror = reflector({ resolutionScale: 1 });
+  mirror.target.rotation.x = -Math.PI / 2;
+  scene.add(mirror.target);
+  const disc = new THREE.Mesh(new THREE.CircleGeometry(18, 64), new THREE.MeshStandardNodeMaterial(grey));
+  const fade = float(1).sub(smoothstep(8, 17, length(positionWorld.xz)));
+  disc.material.emissiveNode = mirror.rgb.mul(fade).mul(0.12);
+  disc.rotation.x = -Math.PI / 2;
+  disc.position.y = 0.002;
+  disc.receiveShadow = true;
+  scene.add(disc);
+}
+
+// Simple lighting: a key with shadows, a cool rim, and the room.
+const key = new THREE.DirectionalLight(0xfff4e6, 1.4);
+key.position.set(-7, 12, 8);
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+Object.assign(key.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12, near: 1, far: 40 });
+key.shadow.radius = 4;
+key.shadow.bias = -0.0004;
+scene.add(key);
+const rim = new THREE.DirectionalLight(0x9fc4ff, 1.0);
+rim.position.set(7, 3.2, -10);
+scene.add(rim);
+scene.add(new THREE.HemisphereLight(0x8792a6, 0x1a1c20, 0.5));
+
+// Three walkers: blue medium, red light, blue heavy. Each strolls round its own mark.
+const cast = [
+  { team: 1, hull: 1, home: [0, 0.3], start: 0.4, dir: 1, t0: 0 },
+  { team: 2, hull: 0, home: [-4.4, -0.3], start: 2.2, dir: -1, t0: 2.1 },
+  { team: 1, hull: 2, home: [4.4, -0.3], start: 4.3, dir: 1, t0: 4.2 },
+].map((c, i) => {
+  if (q.has("flip")) c.team = 3 - c.team; // debugging: swap the teams
+  const dims = walkerDims(c.hull);
+  const walker = createWalker(c);
+  scene.add(walker.object);
+  const a = c.start;
+  return {
+    ...c, i, dims, walker, gait: new Gait(dims), g: null, t: c.t0, dir: c.dir, turned: -1,
+    body: { x: c.home[0] + Math.sin(a) * 1.1, y: 0, z: c.home[1] + Math.cos(a) * 1.1, heading: a + c.dir * Math.PI / 2, stance: dims.stance, pitch: 0, speed: 0 },
+  };
+});
+const ground = (x, z, top, reach) => (top <= reach + 1e-6 ? 0 : null);
+
+let armed = q.get("armed") !== "0";
+const DEG = Math.PI / 180;
+const held = q.has("yaw") || q.has("pitch") ? { yaw: Number(q.get("yaw") ?? 0) * DEG, pitch: Number(q.get("pitch") ?? 0) * DEG } : null;
+// ?hot=0 or ?hot=1 isolates one depleted barrel for backend comparisons.
+const charge = q.has("hot") ? { guns: q.get("hot") === "0" ? [0, 1] : [1, 0], activeGun: 0.3, fullGun: 1 } : null;
+const opts = (w) => ({ charge, armed: { missile: armed, grenade: armed }, look: held ?? w.look });
+/** Moves everyone on by dt: walk an arc, stop, turn on the spot, walk back. */
+function advance(dt) {
+  for (const w of cast) {
+    w.t += dt;
+    const c = w.t % 11, lap = Math.floor(w.t / 11);
+    const top = (w.dims.upper + w.dims.lower) * 1.25, radius = 1.1;
+    let fwd = 0, turn = 0, crouch = false;
+    if (c < 5.6) fwd = 1;
+    else if (c < 6.4) fwd = 0;
+    else if (c < 9) { turn = Math.PI / 2.6; crouch = c > 7.6; }
+    else {
+      fwd = 0.45;
+      if (w.turned !== lap) { w.turned = lap; w.dir = -w.dir; } // it has turned round: walk back the other way
+    }
+    w.body.speed += (fwd * top - w.body.speed) * Math.min(1, dt * 4);
+    // Walking keeps to the circle round the mark; standing, it turns on the spot.
+    w.body.heading += (turn + (w.body.speed / radius) * w.dir) * dt;
+    w.body.x += Math.sin(w.body.heading) * w.body.speed * dt;
+    w.body.z += Math.cos(w.body.heading) * w.body.speed * dt;
+    w.body.stance += ((crouch ? w.dims.stance * 0.68 : w.dims.stance) - w.body.stance) * Math.min(1, dt * 5);
+    // Turning on the spot, the head looks one way and then the other, to the neck's stops.
+    const sweep = c > 6.4 && c < 9 ? Math.sin(((c - 6.4) / 2.6) * Math.PI * 2) : 0;
+    w.look = { yaw: sweep * 120 * DEG, pitch: 0 };
+    w.g = w.gait.step({ ...w.body, dt }, ground);
+    w.walker.update(w.g, w.body.heading, dt, opts(w));
+  }
+}
+advance(1 / 60);
+
+// Bloom over the lit scene.
+const pipeline = new THREE.RenderPipeline(renderer);
+const scenePass = pass(scene, camera);
+const lit = scenePass.getTextureNode("output");
+pipeline.outputNode = lit.add(bloom(lit, 0.5, 0.45, 1.35));
+
+// Camera: orbit by drag, zoom by wheel. The close-up follows one walker.
+let orbit = 0, tilt = 0.1, dist = 12.2, follow = q.get("view") === "close", who = Number(q.get("who") ?? 0) % cast.length;
+if (q.has("orbit")) orbit = Number(q.get("orbit"));
+if (q.has("tilt")) tilt = Number(q.get("tilt"));
+if (q.has("dist")) dist = Number(q.get("dist"));
+let closeDist = Number(q.get("cdist") ?? 5.6), dragging = false;
+const drop = Number(q.get("drop") ?? 0.9); // how far below the head the close-up aims (0: at the head)
+const el = renderer.domElement;
+el.addEventListener("pointerdown", (e) => { dragging = true; el.setPointerCapture(e.pointerId); });
+el.addEventListener("pointerup", () => (dragging = false));
+el.addEventListener("pointermove", (e) => { if (dragging) { orbit -= e.movementX * 0.005; tilt = Math.min(1.35, Math.max(-0.02, tilt + e.movementY * 0.004)); } });
+el.addEventListener("wheel", (e) => { e.preventDefault(); const k = Math.exp(e.deltaY * 0.001); if (follow) closeDist = Math.min(14, Math.max(2, closeDist * k)); else dist = Math.min(40, Math.max(4, dist * k)); }, { passive: false });
+addEventListener("resize", () => { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); });
+
+let frozen = q.has("freeze") || !!shot;
+const press = (id, on) => document.getElementById(id).setAttribute("aria-pressed", on);
+document.getElementById("freeze").onclick = () => press("freeze", (frozen = !frozen));
+document.getElementById("arm").onclick = () => press("arm", (armed = !armed));
+document.getElementById("follow").onclick = () => { if (follow) who = (who + 1) % cast.length; follow = !(follow && who === 0); press("follow", follow); };
+addEventListener("keydown", (e) => { if (e.code === "Space" || e.code === "KeyF") document.getElementById("freeze").click(); });
+press("freeze", frozen); press("arm", armed); press("follow", follow);
+
+const backend = renderer.backend.isWebGPUBackend ? "WebGPU" : "WebGL2";
+document.getElementById("note").textContent =
+  cast.map((w) => `${w.walker.object.name}: ${w.walker.stats.triangles} triangles, ${w.walker.stats.drawCalls} draw call`).join("\n") +
+  `\n${backend}   drag: orbit   scroll: zoom   space: freeze`;
+
+// For a capture, run the gait ahead and hold the pose.
+if (shot) for (let t = 0; t < shot; t += 1 / 60) advance(1 / 60);
+if (q.has("solo")) for (const w of cast) w.walker.object.visible = w.i === who;
+
+const target = new THREE.Vector3();
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000);
+  last = now;
+  // Frozen, the walkers hold their pose (the Armed button still works).
+  if (!frozen) advance(dt);
+  else for (const w of cast) w.walker.update(w.g, w.body.heading, dt, opts(w));
+
+  if (follow) {
+    const w = cast[who];
+    // Aim `drop` below the head, but never so low that the top of the walker (the armed
+    // missile's fin) leaves the frame: the heavy one's used to.
+    const reach = closeDist * Math.tan((camera.fov * Math.PI) / 360);
+    target.set(w.g.head[0], Math.max(w.g.head[1] - drop, w.g.head[1] + w.walker.mounts.top - 0.75 * reach), w.g.head[2]);
+    const a = shot ? w.body.heading + (q.has("orbit") ? orbit : 0.75) : orbit;
+    camera.position.set(target.x + Math.sin(a) * Math.cos(tilt) * closeDist, target.y + Math.sin(tilt) * closeDist, target.z + Math.cos(a) * Math.cos(tilt) * closeDist);
+  } else {
+    target.set(0, 1.5, 0);
+    camera.position.set(target.x + Math.sin(orbit) * Math.cos(tilt) * dist, target.y + Math.sin(tilt) * dist, target.z + Math.cos(orbit) * Math.cos(tilt) * dist);
+  }
+  camera.lookAt(target);
+  pipeline.render();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

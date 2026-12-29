@@ -1,0 +1,1469 @@
+{
+ "source": "Juri Munkki's Avara source release (MIT), Avara_C/sound; see NOTICES.md",
+ "format": "WAV, mono; 8-bit unsigned as released, except scout (16-bit)",
+ "samples": [
+  {
+   "file": "arctic-wind-v0.wav",
+   "source": "Arctic-Wind-V0",
+   "rate": 22050,
+   "length": 80582,
+   "seconds": 3.655,
+   "ids": [
+    131
+   ],
+   "note": "rate from the resource's base rate"
+  },
+  {
+   "file": "ball-buzz-v0.wav",
+   "source": "Ball-Buzz-V0",
+   "rate": 22050,
+   "length": 8672,
+   "seconds": 0.393,
+   "ids": [
+    430
+   ],
+   "note": "rate from the resource's base rate"
+  },
+  {
+   "file": "ball-buzz-v1.wav",
+   "source": "Ball-Buzz-V1",
+   "rate": 22050,
+   "length": 31488,
+   "seconds": 1.428,
+   "ids": [],
+   "note": "no resource matched: rate assumed 22050"
+  },
+  {
+   "file": "ball-buzz-v2.wav",
+   "source": "Ball-Buzz-V2",
+   "rate": 22050,
+   "length": 7278,
+   "seconds": 0.33,
+   "ids": [],
+   "note": "no resource matched: rate assumed 22050"
+  },
+  {
+   "file": "ball-eject-v0.wav",
+   "source": "Ball-Eject-V0",
+   "rate": 22050,
+   "length": 8947,
+   "seconds": 0.406,
+   "ids": [
+    432
+   ],
+   "note": "rate from the resource's base rate"
+  },
+  {
+   "file": "ball-reprogram-v0.wav",
+   "source": "Ball-Reprogram-V0",
+   "rate": 22050,
+   "length": 4683,
+   "seconds": 0.212,
+   "ids": [
+    433
+   ],
+   "note": "rate from the resource's base rate"
+  },
+  {
+   "file": "ball-snap-v0.wav",
+   "source": "Ball-Snap-V0",
+   "rate": 22050,
+   "length": 292,
+   "seconds": 0.013,
+   "ids": [
+    431
+   ],
+   "note": "rate from the resource's base rate"
+  },
+  {
+   "file": "ball-suck-v0.wav",
+   "source": "Ball-Suck-V0",
+   "rate": 22050,
+   "length": 4125,
+   "seconds": 0.187,
+   "ids": [
+    434
+   ],
+   "note": "rate from the resource's base rate"
+  },
+  {
+   "file": "birds2.wav",
+   "source": "Birds2",
+   "rate": 11025,
+   "length": 62682,
+   "seconds": 5.685,
+   "ids": [
+    133
+   ],
+   "note": "rate from the resource's base rate"
+  },
+  {
+   "file": "blast-v0.wav",
+   "source": "Blast-V0",
+   "rate": 22050,
+   "length": 21376,
+   "seconds": 0.969,
+   "ids": [],
+   "note": "no resource matched: rate assumed 22050"
+  },
+  {
+   "file": "blast-v0-amp.wav",
+   "source": "Blast-V0-amp",
+   "rate": 22050,
+   "length": 21376,
+   "seconds": 0.969,
+   "ids": [
+    230
+   ],
+   "note": "rate from the resource's base rate"
+  },
+  {
+   "file": "blast-v1.wav",
+   "source": "Blast-V1",
+   "rate": 22050,
+   "length": 69120,
+   "seconds": 3.135,
+   "ids": [],
+   "note": "no resource matched: rate assumed 22050"
+  },
+  {
+   "file": "blast-v1-amp.wav",
+   "source": "Blast-V1-amp",
+   "rate": 22050,
+   "length": 69120,
+   "seconds": 3.135,
+   "ids": [],
+   "note": "no resource matched: rate assumed 22050"
+  },
+  {
+   "file": "blast-v1-amp-s.wav",
+   "source": "Blast-V1-amp-S",
+   "rate": 22050,
+   "length": 49664,
+   "seconds": 2.252,
+   "ids": [
+    231
+   ],
+   "note": "rate from the resource's base rate"
+  },
+  {
+   "file": "door-clang-v0.wav",
+   "source": "Door-Clang-V0",
+   "rate": 22050,
+   "length": 10912,
+   "seconds": 0.495,
+   "ids": [
+    401
+   ],
+   "note": "rate from the resource's base rate"
+  },
+  {
+   "file": "door-v0.wav",
+   "source": "Door-V0",
+   "rate": 22050,
+   "length": 11147,
+   "seconds": 0.506,
+   "ids": [
+    400
+   ],
+   "note": "rate from the resource's base rate"
+  },
+  {
+   "file": "dull-hit-v0.wav",
+   "source": "Dull-Hit-V0",
+   "rate": 22050,
+   "length": 14496,
+   "seconds": 0.657,
+   "ids": [
+    210
+   ],
+   "note": "rate from the resource's base rate"
+  },
+  {
+   "file": "dull-hit-v1.wav",
+   "source": "Dull-Hit-V1",
+   "rate": 22050,
+   "length": 16256,
+   "seconds": 0.737,
+   "ids": [
+    211
+   ],
+   "note": "rate from the resource's base rate"
+  },
+  {
+   "file": "dull-hit-v2.wav",
+   "source": "Dull-Hit-V2",
+   "rate": 22050,
+   "length": 11494,
+   "seconds": 0.521,
+   "ids": [],
+   "note": "no resource matched: rate assumed 22050"
+  },
+  {
+   "file": "echostep-v0.wav",
+   "source": "EchoStep-V0",
+   "rate": 22050,
+   "length": 11820,
+   "seconds": 0.536,
+   "ids": [
+    164
+   ],
+   "note": "rate from the resource's base rate"
+  },
+  {
+   "file": "footstep-v0.wav",
+   "source": "Footstep-V0",
+   "rate": 22050,
+   "length": 2260,
+   "seconds": 0.102,
+   "ids": [
+    160
+   ],
+   "note": "rate from the resource's base rate"
+  },
+  {
+   "file": "footstep-v1.wav",
+   "source": "Footstep-V1",
+   "rate": 16538,
+   "length": 1752,
+   "seconds": 0.106,
+   "ids": [
+    161
+   ],
+   "note": "rate from the resource's base rate"
+  },
+  {
+   "file": "gobblesound8-v0.wav",
+   "source": "GobbleSound8-V0",
+   "rate": 22050,
+   "length": 4370,
+   "seconds": 0.198,
+   "ids": [
+    440
+   ],
+   "note": "rate from the resource's base rate"
+  },
+  {
+   "file": "guided-v1.wav",
+   "source": "Guided-V1",
+   "rate": 22050,
+   "length": 12863,
+   "seconds": 0.583,
+   "ids": [],
+   "note": "no resource matched: rate assumed 22050"
+  },
+  {
+   "file": "heartbeat.wav",
+   "source": "Heartbeat",
+   "rate": 22050,
+   "length": 44544,
+   "seconds": 2.02,
+   "ids": [],
+   "note": "no resource matched: rate assumed 22050"
+  },
+  {
+   "file": "incarnation-v1.wav",
+   "source": "Incarnation-V1",
+   "rate": 22050,
+   "length": 12960,
+   "seconds": 0.588,
+   "ids": [],
+   "note": "no resource matched: rate assumed 22050"
+  },
+  {
+   "file": "incarnation-v2.wav",
+   "source": "Incarnation-V2",
+   "rate": 22050,
+   "length": 12960,
+   "seconds": 0.588,
+   "ids": [
+    411
+   ],
+   "note": "rate from the resource's base rate"
+  },
+  {
+   "file": "jungleloop-v0.wav",
+   "source": "JungleLoop-V0",
+   "rate": 11025,
+   "length": 155648,
+   "seconds": 14.118,
+   "ids": [
+    130
+   ],
+   "note": "rate from the resource's base rate"
+  },
+  {
+   "file": "messageblip-v0.wav",
+   "source": "MessageBlip-V0",
+   "rate": 22050,
+   "length": 9920,
+   "seconds": 0.45,
+   "ids": [
+    151
+   ],
+   "note": "rate from the resource's base rate"
+  },
+  {
+   "file": "messageblip-v1.wav",
+   "source": "MessageBlip-V1",
+   "rate": 22050,
+   "length": 22257,
+   "seconds": 1.009,
+   "ids": [],
+   "note": "no resource matched: rate assumed 22050"
+  },
+  {
+   "file": "messageblip-v2.wav",
+   "source": "MessageBlip-V2",
+   "rate": 22050,
+   "length": 11128,
+   "seconds": 0.505,
+   "ids": [
+    152
+   ],
+   "note": "rate from the resource's base rate"
+  },
+  {
+   "file": "metal-step-v0.wav",
+   "source": "Metal-Step-V0",
+   "rate": 22050,
+   "length": 3859,
+   "seconds": 0.175,
+   "ids": [
+    162
+   ],
+   "note": "rate from the resource's base rate"
+  },
+  {
+   "file": "mineactivebleep-v0.wav",
+   "source": "MineActiveBleep-V0",
+   "rate": 22050,
+   "length": 2636,
+   "seconds": 0.12,
+   "ids": [
+    300
+   ],
+   "note": "rate from the resource's base rate"
+  },
+  {
+   "file": "mineblow-v0.wav",
+   "source": "MineBlow-V0",
+   "rate": 22050,
+   "length": 26880,
+   "seconds": 1.219,
+   "ids": [
+    301
+   ],
+   "note": "rate from the resource's base rate"
+  },
+  {
+   "file": "parasite-clamp-v0.wav",
+   "source": "Parasite-Clamp-V0",
+   "rate": 22050,
+   "length": 9347,
+   "seconds": 0.424,
+   "ids": [],
+   "note": "no resource matched: rate assumed 22050"
+  },
+  {
+   "file": "parasite-clamp-v1.wav",
+   "source": "Parasite-Clamp-V1",
+   "rate": 22050,
+   "length": 11296,
+   "seconds": 0.512,
+   "ids": [
+    311
+   ],
+   "note": "rate from the resource's base rate"
+  },
+  {
+   "file": "parasite-death-v1.wav",
+   "source": "Parasite-Death-V1",
+   "rate": 22050,
+   "length": 14592,
+   "seconds": 0.662,
+   "ids": [
+    310
+   ],
+   "note": "rate from the resource's base rate"
+  },
+  {
+   "file": "powerup-v0.wav",
+   "source": "PowerUp-V0",
+   "rate": 22050,
+   "length": 34183,
+   "seconds": 1.55,
+   "ids": [
+    250
+   ],
+   "note": "rate from the resource's base rate"
+  },
+  {
+   "file": "shield-hit-v0.wav",
+   "source": "Shield-Hit-V0",
+   "rate": 22050,
+   "length": 21632,
+   "seconds": 0.981,
+   "ids": [
+    220
+   ],
+   "note": "rate from the resource's base rate"
+  },
+  {
+   "file": "shield-hit-v1.wav",
+   "source": "Shield-Hit-V1",
+   "rate": 22050,
+   "length": 15616,
+   "seconds": 0.708,
+   "ids": [
+    221
+   ],
+   "note": "rate from the resource's base rate"
+  },
+  {
+   "file": "shield-hit-v2.wav",
+   "source": "Shield-Hit-V2",
+   "rate": 11025,
+   "length": 9056,
+   "seconds": 0.821,
+   "ids": [
+    222
+   ],
+   "note": "rate from the resource's base rate"
+  },
+  {
+   "file": "shield-hit-v3.wav",
+   "source": "Shield-Hit-V3",
+   "rate": 22050,
+   "length": 16640,
+   "seconds": 0.755,
+   "ids": [],
+   "note": "no resource matched: rate assumed 22050"
+  },
+  {
+   "file": "shot-v0.wav",
+   "source": "Shot-V0",
+   "rate": 22050,
+   "length": 17728,
+   "seconds": 0.804,
+   "ids": [
+    201
+   ],
+   "note": "rate from the resource's base rate"
+  },
+  {
+   "file": "shot-v1.wav",
+   "source": "Shot-V1",
+   "rate": 22050,
+   "length": 14157,
+   "seconds": 0.642,
+   "ids": [],
+   "note": "no resource matched: rate assumed 22050"
+  },
+  {
+   "file": "shot-v2.wav",
+   "source": "Shot-V2",
+   "rate": 22050,
+   "length": 22304,
+   "seconds": 1.012,
+   "ids": [
+    200
+   ],
+   "note": "rate from the resource's base rate"
+  },
+  {
+   "file": "switch-v0.wav",
+   "source": "Switch-V0",
+   "rate": 22050,
+   "length": 2872,
+   "seconds": 0.13,
+   "ids": [
+    240
+   ],
+   "note": "rate from the resource's base rate"
+  },
+  {
+   "file": "textblip-v0.wav",
+   "source": "TextBlip-V0",
+   "rate": 22050,
+   "length": 5696,
+   "seconds": 0.258,
+   "ids": [
+    150
+   ],
+   "note": "rate from the resource's base rate"
+  },
+  {
+   "file": "transportersound-v0.wav",
+   "source": "TransporterSound-V0",
+   "rate": 22050,
+   "length": 30592,
+   "seconds": 1.387,
+   "ids": [],
+   "note": "no resource matched: rate assumed 22050"
+  },
+  {
+   "file": "transportersound-v1.wav",
+   "source": "TransporterSound-V1",
+   "rate": 22050,
+   "length": 26249,
+   "seconds": 1.19,
+   "ids": [],
+   "note": "no resource matched: rate assumed 22050"
+  },
+  {
+   "file": "transportersound-v2.wav",
+   "source": "TransporterSound-V2",
+   "rate": 22050,
+   "length": 22136,
+   "seconds": 1.004,
+   "ids": [
+    410
+   ],
+   "note": "rate from the resource's base rate"
+  },
+  {
+   "file": "turbo-v0.wav",
+   "source": "Turbo-V0",
+   "rate": 22050,
+   "length": 44514,
+   "seconds": 2.019,
+   "ids": [],
+   "note": "no resource matched: rate assumed 22050"
+  },
+  {
+   "file": "turbo-v1.wav",
+   "source": "Turbo-V1",
+   "rate": 22050,
+   "length": 16713,
+   "seconds": 0.758,
+   "ids": [],
+   "note": "no resource matched: rate assumed 22050"
+  },
+  {
+   "file": "turbo-v2.wav",
+   "source": "Turbo-V2",
+   "rate": 22050,
+   "length": 12288,
+   "seconds": 0.557,
+   "ids": [],
+   "note": "no resource matched: rate assumed 22050"
+  },
+  {
+   "file": "turbo-v3.wav",
+   "source": "Turbo-V3",
+   "rate": 11025,
+   "length": 23373,
+   "seconds": 2.12,
+   "ids": [
+    413
+   ],
+   "note": "rate from the resource's base rate"
+  },
+  {
+   "file": "underwaterloop-v0.wav",
+   "source": "UnderWaterLoop-V0",
+   "rate": 11025,
+   "length": 72920,
+   "seconds": 6.614,
+   "ids": [
+    129
+   ],
+   "note": "rate from the resource's base rate"
+  },
+  {
+   "file": "win-v0.wav",
+   "source": "Win-V0",
+   "rate": 11025,
+   "length": 34880,
+   "seconds": 3.164,
+   "ids": [
+    412
+   ],
+   "note": "rate from the resource's base rate"
+  },
+  {
+   "file": "win-v1.wav",
+   "source": "Win-V1",
+   "rate": 22050,
+   "length": 44220,
+   "seconds": 2.005,
+   "ids": [],
+   "note": "no resource matched: rate assumed 22050"
+  },
+  {
+   "file": "win-v2.wav",
+   "source": "Win-V2",
+   "rate": 22050,
+   "length": 33536,
+   "seconds": 1.521,
+   "ids": [],
+   "note": "no resource matched: rate assumed 22050"
+  },
+  {
+   "file": "bubbly-sound.wav",
+   "source": "bubbly-sound",
+   "rate": 22050,
+   "length": 6656,
+   "seconds": 0.302,
+   "ids": [],
+   "note": "no resource matched: rate assumed 22050"
+  },
+  {
+   "file": "guided-v0.wav",
+   "source": "guided-V0",
+   "rate": 22050,
+   "length": 19552,
+   "seconds": 0.887,
+   "ids": [],
+   "note": "no resource matched: rate assumed 22050"
+  },
+  {
+   "file": "scoutdestroyed.wav",
+   "source": "scoutdestroyed.aiff",
+   "rate": 44100,
+   "length": 60128,
+   "seconds": 1.363,
+   "ids": [],
+   "note": "AIFF: 16-bit, rate from its header"
+  },
+  {
+   "file": "short-step-v0.wav",
+   "source": "short-step-V0",
+   "rate": 22050,
+   "length": 7492,
+   "seconds": 0.34,
+   "ids": [
+    163
+   ],
+   "note": "rate from the resource's base rate"
+  },
+  {
+   "file": "testsound.wav",
+   "source": "testsound",
+   "rate": 22050,
+   "length": 68688,
+   "seconds": 3.115,
+   "ids": [],
+   "note": "no resource matched: rate assumed 22050"
+  }
+ ],
+ "ids": {
+  "129": {
+   "file": "underwaterloop-v0.wav",
+   "name": "snUnderwater",
+   "rate": 11025,
+   "length": 72920,
+   "loop": {
+    "start": 0,
+    "end": 72920,
+    "count": 0
+   },
+   "resource": "HSND 129 'UnderWaterLoop V0'",
+   "use": "level ambience (CSoundActor)"
+  },
+  "130": {
+   "file": "jungleloop-v0.wav",
+   "name": "snJungle",
+   "rate": 11025,
+   "length": 155648,
+   "loop": {
+    "start": 0,
+    "end": 155648,
+    "count": 0
+   },
+   "resource": "HSND 130 'JungleLoop V0'",
+   "use": "level ambience (CSoundActor)"
+  },
+  "131": {
+   "file": "arctic-wind-v0.wav",
+   "name": "snArcticWind",
+   "rate": 22050,
+   "length": 80582,
+   "loop": {
+    "start": 0,
+    "end": 80582,
+    "count": 0
+   },
+   "resource": "HSND 131 'Arctic Wind V0'",
+   "use": "level ambience (CSoundActor)"
+  },
+  "133": {
+   "file": "birds2.wav",
+   "name": "snBirds",
+   "rate": 11025,
+   "length": 62682,
+   "loop": {
+    "start": 0,
+    "end": 62682,
+    "count": 0
+   },
+   "resource": "HSND 133 'Birds2'",
+   "use": "level ambience (CSoundActor)"
+  },
+  "150": {
+   "file": "textblip-v0.wav",
+   "name": "snTextBlip",
+   "rate": 22050,
+   "length": 5696,
+   "loop": null,
+   "resource": "HSND 150 'TextBlip V0'",
+   "use": "a level's text message (CTextActor.c:33)"
+  },
+  "151": {
+   "file": "messageblip-v0.wav",
+   "name": "snMessageSend",
+   "rate": 22050,
+   "length": 9920,
+   "loop": null,
+   "resource": "HSND 151 'MessageBlip V0'",
+   "use": "you open chat (CAbstractPlayer.c:815)"
+  },
+  "152": {
+   "file": "messageblip-v2.wav",
+   "name": "snMessageReceive",
+   "rate": 22050,
+   "length": 11128,
+   "loop": null,
+   "resource": "HSND 152 'MessageBlip V2'",
+   "use": "someone else chats (CAbstractPlayer.c:815)"
+  },
+  "160": {
+   "file": "footstep-v0.wav",
+   "name": "snStep",
+   "rate": 22050,
+   "length": 2260,
+   "loop": {
+    "start": 858,
+    "end": 2260,
+    "count": 0
+   },
+   "resource": "HSND 160 'Footstep V0'",
+   "use": "a foot lands on the ground (groundStepSound)"
+  },
+  "161": {
+   "file": "footstep-v1.wav",
+   "name": "",
+   "rate": 16538,
+   "length": 1752,
+   "loop": null,
+   "resource": "HSND 161 'Footstep V1'",
+   "use": "a foot lands on a solid (stepSound default, TEXT 2128 line 54)"
+  },
+  "162": {
+   "file": "metal-step-v0.wav",
+   "name": "",
+   "rate": 22050,
+   "length": 3859,
+   "loop": null,
+   "resource": "HSND 162 'Metal Step V0'",
+   "use": "never played by Avara_C"
+  },
+  "163": {
+   "file": "short-step-v0.wav",
+   "name": "",
+   "rate": 22050,
+   "length": 7492,
+   "loop": null,
+   "resource": "HSND 163 'short step V0'",
+   "use": "never played by Avara_C"
+  },
+  "164": {
+   "file": "echostep-v0.wav",
+   "name": "",
+   "rate": 22050,
+   "length": 11820,
+   "loop": null,
+   "resource": "HSND 164 'EchoStep V0'",
+   "use": "never played by Avara_C"
+  },
+  "200": {
+   "file": "shot-v2.wav",
+   "name": "snShot",
+   "rate": 22050,
+   "length": 22304,
+   "loop": {
+    "start": 3008,
+    "end": 22304,
+    "count": 0
+   },
+   "resource": "HSND 200 'Shot V2'",
+   "use": "a plasma shot in flight (CAbstractMissile.c:186)"
+  },
+  "201": {
+   "file": "shot-v0.wav",
+   "name": "",
+   "rate": 22050,
+   "length": 17728,
+   "loop": {
+    "start": 3008,
+    "end": 17728,
+    "count": 0
+   },
+   "resource": "HSND 201 'Shot V0'",
+   "use": "grenade and smart missile in flight (CGrenade.c:112, CSmart.c:222)"
+  },
+  "210": {
+   "file": "dull-hit-v0.wav",
+   "name": "snDoorClang / snHit0",
+   "rate": 22050,
+   "length": 14496,
+   "loop": null,
+   "resource": "HSND 210 'Dull Hit V0'",
+   "use": "a shot hits a wall (hitSoundDefault)"
+  },
+  "211": {
+   "file": "dull-hit-v1.wav",
+   "name": "snHit1",
+   "rate": 22050,
+   "length": 16256,
+   "loop": null,
+   "resource": "HSND 211 'Dull Hit V1'",
+   "use": "a shot hits the ground (CAbstractMissile.c:13,145)"
+  },
+  "220": {
+   "file": "shield-hit-v0.wav",
+   "name": "snShieldHit",
+   "rate": 22050,
+   "length": 21632,
+   "loop": null,
+   "resource": "HSND 220 'Shield Hit V0'",
+   "use": "a hit on shields: scout, glowing actors (CScout.c:52)"
+  },
+  "221": {
+   "file": "shield-hit-v1.wav",
+   "name": "snShieldHit1",
+   "rate": 22050,
+   "length": 15616,
+   "loop": null,
+   "resource": "HSND 221 'Shield Hit V1'",
+   "use": "a hit on a mine (CMineActor.c:20)"
+  },
+  "222": {
+   "file": "shield-hit-v2.wav",
+   "name": "snShieldHit2",
+   "rate": 11025,
+   "length": 9056,
+   "loop": null,
+   "resource": "HSND 222 'Shield Hit V2'",
+   "use": "a hit on a HECTOR (playerHitSoundDefault)"
+  },
+  "230": {
+   "file": "blast-v0-amp.wav",
+   "name": "snBlast",
+   "rate": 22050,
+   "length": 21376,
+   "loop": null,
+   "resource": "HSND 230 'Blast V0 amp'",
+   "use": "something destroyed (blastSoundDefault)"
+  },
+  "231": {
+   "file": "blast-v1-amp-s.wav",
+   "name": "snBlast1",
+   "rate": 22050,
+   "length": 49664,
+   "loop": null,
+   "resource": "HSND 231 'Blast V1 amp S'",
+   "use": "a grenade goes off (CGrenade.c:24)"
+  },
+  "240": {
+   "file": "switch-v0.wav",
+   "name": "snSwitch",
+   "rate": 22050,
+   "length": 2872,
+   "loop": null,
+   "resource": "HSND 240 'Switch V0'",
+   "use": "a switch is shot (CSwitchActor.c:37)"
+  },
+  "250": {
+   "file": "powerup-v0.wav",
+   "name": "snGoody",
+   "rate": 22050,
+   "length": 34183,
+   "loop": null,
+   "resource": "HSND 250 'PowerUp V0'",
+   "use": "a goody is picked up (CGoody.c:156)"
+  },
+  "300": {
+   "file": "mineactivebleep-v0.wav",
+   "name": "snMineBleep",
+   "rate": 22050,
+   "length": 2636,
+   "loop": {
+    "start": 0,
+    "end": 2636,
+    "count": -1
+   },
+   "resource": "HSND 300 'MineActiveBleep V0'",
+   "use": "a mine arms (CMineActor.c:14)"
+  },
+  "301": {
+   "file": "mineblow-v0.wav",
+   "name": "snMineBlow",
+   "rate": 22050,
+   "length": 26880,
+   "loop": {
+    "start": 12336,
+    "end": 13552,
+    "count": 0
+   },
+   "resource": "HSND 301 'MineBlow V0'",
+   "use": "a smart missile or mine goes off (CWeapon.c:29)"
+  },
+  "310": {
+   "file": "parasite-death-v1.wav",
+   "name": "snParasiteBlow",
+   "rate": 22050,
+   "length": 14592,
+   "loop": null,
+   "resource": "HSND 310 'Parasite Death V1'",
+   "use": "a parasite dies"
+  },
+  "311": {
+   "file": "parasite-clamp-v1.wav",
+   "name": "",
+   "rate": 22050,
+   "length": 11296,
+   "loop": null,
+   "resource": "HSND 311 'Parasite Clamp V1'",
+   "use": "a parasite attaches"
+  },
+  "400": {
+   "file": "door-v0.wav",
+   "name": "snDoor",
+   "rate": 22050,
+   "length": 11147,
+   "loop": {
+    "start": 4080,
+    "end": 8048,
+    "count": 0
+   },
+   "resource": "HSND 400 'Door V0'",
+   "use": "a door moving (CDoorActor.c:220)"
+  },
+  "401": {
+   "file": "door-clang-v0.wav",
+   "name": "snDoorStop",
+   "rate": 22050,
+   "length": 10912,
+   "loop": null,
+   "resource": "HSND 401 'Door Clang V0'",
+   "use": "a door stops (CDoorActor.c:220)"
+  },
+  "410": {
+   "file": "transportersound-v2.wav",
+   "name": "snTeleport",
+   "rate": 22050,
+   "length": 22136,
+   "loop": {
+    "start": 0,
+    "end": 22136,
+    "count": 0
+   },
+   "resource": "HSND 410 'TransporterSound V2'",
+   "use": "a teleport (CTeleporter.c:25)"
+  },
+  "411": {
+   "file": "incarnation-v2.wav",
+   "name": "snIncarnate",
+   "rate": 22050,
+   "length": 12960,
+   "loop": {
+    "start": 0,
+    "end": 12960,
+    "count": 0
+   },
+   "resource": "HSND 411 'Incarnation V2'",
+   "use": "a HECTOR appears (CAbstractPlayer.c:1172)"
+  },
+  "412": {
+   "file": "win-v0.wav",
+   "name": "snWin",
+   "rate": 11025,
+   "length": 34880,
+   "loop": {
+    "start": 0,
+    "end": 34880,
+    "count": 0
+   },
+   "resource": "HSND 412 'Win V0'",
+   "use": "you reach the goal (CAbstractPlayer.c:1413)"
+  },
+  "413": {
+   "file": "turbo-v3.wav",
+   "name": "snLose",
+   "rate": 11025,
+   "length": 23373,
+   "loop": {
+    "start": 3115,
+    "end": 12018,
+    "count": 5
+   },
+   "resource": "HSND 413 'Turbo V3'",
+   "use": "a boost (CAbstractPlayer.c:673, 1561)"
+  },
+  "430": {
+   "file": "ball-buzz-v0.wav",
+   "name": "snBallBuzz",
+   "rate": 22050,
+   "length": 8672,
+   "loop": {
+    "start": 0,
+    "end": 4781,
+    "count": -1
+   },
+   "resource": "HSND 430 'Ball Buzz V0'",
+   "use": "the ball buzzing (CBall.c:64)"
+  },
+  "431": {
+   "file": "ball-snap-v0.wav",
+   "name": "snBallSnap",
+   "rate": 22050,
+   "length": 292,
+   "loop": null,
+   "resource": "HSND 431 'Ball Snap V0'",
+   "use": "the ball snaps on (CBall.c:67)"
+  },
+  "432": {
+   "file": "ball-eject-v0.wav",
+   "name": "snBallEject",
+   "rate": 22050,
+   "length": 8947,
+   "loop": null,
+   "resource": "HSND 432 'Ball Eject V0'",
+   "use": "the ball is ejected (CBall.c:70)"
+  },
+  "433": {
+   "file": "ball-reprogram-v0.wav",
+   "name": "snBallReprogram",
+   "rate": 22050,
+   "length": 4683,
+   "loop": null,
+   "resource": "HSND 433 'Ball Reprogram V0'",
+   "use": "the ball changes owner (CPill.c:52)"
+  },
+  "434": {
+   "file": "ball-suck-v0.wav",
+   "name": "",
+   "rate": 22050,
+   "length": 4125,
+   "loop": null,
+   "resource": "HSND 434 'Ball Suck V0'",
+   "use": "the ball is sucked in"
+  },
+  "440": {
+   "file": "gobblesound8-v0.wav",
+   "name": "snGobble",
+   "rate": 22050,
+   "length": 4370,
+   "loop": {
+    "start": 0,
+    "end": 4368,
+    "count": 0
+   },
+   "resource": "HSND 440 'GobbleSound8 V0'",
+   "use": "a goody is gobbled"
+  },
+  "scout": {
+   "file": "scoutdestroyed.wav",
+   "name": "",
+   "rate": 44100,
+   "length": 60128,
+   "loop": null,
+   "resource": null,
+   "use": "our pick: a scout is destroyed"
+  }
+ },
+ "names": {
+  "underwater": {
+   "file": "underwaterloop-v0.wav",
+   "rate": 11025,
+   "length": 72920,
+   "loop": {
+    "start": 0,
+    "end": 72920,
+    "count": 0
+   },
+   "id": 129,
+   "from": "avara"
+  },
+  "jungle": {
+   "file": "jungleloop-v0.wav",
+   "rate": 11025,
+   "length": 155648,
+   "loop": {
+    "start": 0,
+    "end": 155648,
+    "count": 0
+   },
+   "id": 130,
+   "from": "avara"
+  },
+  "arctic-wind": {
+   "file": "arctic-wind-v0.wav",
+   "rate": 22050,
+   "length": 80582,
+   "loop": {
+    "start": 0,
+    "end": 80582,
+    "count": 0
+   },
+   "id": 131,
+   "from": "avara"
+  },
+  "birds": {
+   "file": "birds2.wav",
+   "rate": 11025,
+   "length": 62682,
+   "loop": {
+    "start": 0,
+    "end": 62682,
+    "count": 0
+   },
+   "id": 133,
+   "from": "avara"
+  },
+  "text-blip": {
+   "file": "textblip-v0.wav",
+   "rate": 22050,
+   "length": 5696,
+   "loop": null,
+   "id": 150,
+   "from": "avara"
+  },
+  "message-send": {
+   "file": "messageblip-v0.wav",
+   "rate": 22050,
+   "length": 9920,
+   "loop": null,
+   "id": 151,
+   "from": "avara"
+  },
+  "message-receive": {
+   "file": "messageblip-v2.wav",
+   "rate": 22050,
+   "length": 11128,
+   "loop": null,
+   "id": 152,
+   "from": "avara"
+  },
+  "step": {
+   "file": "footstep-v0.wav",
+   "rate": 22050,
+   "length": 2260,
+   "loop": {
+    "start": 858,
+    "end": 2260,
+    "count": 0
+   },
+   "id": 160,
+   "from": "avara"
+  },
+  "solid-step": {
+   "file": "footstep-v1.wav",
+   "rate": 16538,
+   "length": 1752,
+   "loop": null,
+   "id": 161,
+   "from": "avara"
+  },
+  "shot": {
+   "file": "shot-v2.wav",
+   "rate": 22050,
+   "length": 22304,
+   "loop": {
+    "start": 3008,
+    "end": 22304,
+    "count": 0
+   },
+   "id": 200,
+   "from": "avara"
+  },
+  "flight": {
+   "file": "shot-v0.wav",
+   "rate": 22050,
+   "length": 17728,
+   "loop": {
+    "start": 3008,
+    "end": 17728,
+    "count": 0
+   },
+   "id": 201,
+   "from": "avara"
+  },
+  "door-clang": {
+   "file": "dull-hit-v0.wav",
+   "rate": 22050,
+   "length": 14496,
+   "loop": null,
+   "id": 210,
+   "from": "avara"
+  },
+  "hit": {
+   "file": "dull-hit-v1.wav",
+   "rate": 22050,
+   "length": 16256,
+   "loop": null,
+   "id": 211,
+   "from": "avara"
+  },
+  "shield-hit": {
+   "file": "shield-hit-v0.wav",
+   "rate": 22050,
+   "length": 21632,
+   "loop": null,
+   "id": 220,
+   "from": "avara"
+  },
+  "shield-hit-1": {
+   "file": "shield-hit-v1.wav",
+   "rate": 22050,
+   "length": 15616,
+   "loop": null,
+   "id": 221,
+   "from": "avara"
+  },
+  "shield-hit-2": {
+   "file": "shield-hit-v2.wav",
+   "rate": 11025,
+   "length": 9056,
+   "loop": null,
+   "id": 222,
+   "from": "avara"
+  },
+  "blast": {
+   "file": "blast-v0-amp.wav",
+   "rate": 22050,
+   "length": 21376,
+   "loop": null,
+   "id": 230,
+   "from": "avara"
+  },
+  "blast-1": {
+   "file": "blast-v1-amp-s.wav",
+   "rate": 22050,
+   "length": 49664,
+   "loop": null,
+   "id": 231,
+   "from": "avara"
+  },
+  "switch": {
+   "file": "switch-v0.wav",
+   "rate": 22050,
+   "length": 2872,
+   "loop": null,
+   "id": 240,
+   "from": "avara"
+  },
+  "goody": {
+   "file": "powerup-v0.wav",
+   "rate": 22050,
+   "length": 34183,
+   "loop": null,
+   "id": 250,
+   "from": "avara"
+  },
+  "mine-bleep": {
+   "file": "mineactivebleep-v0.wav",
+   "rate": 22050,
+   "length": 2636,
+   "loop": {
+    "start": 0,
+    "end": 2636,
+    "count": -1
+   },
+   "id": 300,
+   "from": "avara"
+  },
+  "mine-blow": {
+   "file": "mineblow-v0.wav",
+   "rate": 22050,
+   "length": 26880,
+   "loop": {
+    "start": 12336,
+    "end": 13552,
+    "count": 0
+   },
+   "id": 301,
+   "from": "avara"
+  },
+  "parasite-blow": {
+   "file": "parasite-death-v1.wav",
+   "rate": 22050,
+   "length": 14592,
+   "loop": null,
+   "id": 310,
+   "from": "avara"
+  },
+  "parasite-attach": {
+   "file": "parasite-clamp-v1.wav",
+   "rate": 22050,
+   "length": 11296,
+   "loop": null,
+   "id": 311,
+   "from": "avara"
+  },
+  "door": {
+   "file": "door-v0.wav",
+   "rate": 22050,
+   "length": 11147,
+   "loop": {
+    "start": 4080,
+    "end": 8048,
+    "count": 0
+   },
+   "id": 400,
+   "from": "avara"
+  },
+  "door-stop": {
+   "file": "door-clang-v0.wav",
+   "rate": 22050,
+   "length": 10912,
+   "loop": null,
+   "id": 401,
+   "from": "avara"
+  },
+  "teleport": {
+   "file": "transportersound-v2.wav",
+   "rate": 22050,
+   "length": 22136,
+   "loop": {
+    "start": 0,
+    "end": 22136,
+    "count": 0
+   },
+   "id": 410,
+   "from": "avara"
+  },
+  "incarnate": {
+   "file": "incarnation-v2.wav",
+   "rate": 22050,
+   "length": 12960,
+   "loop": {
+    "start": 0,
+    "end": 12960,
+    "count": 0
+   },
+   "id": 411,
+   "from": "avara"
+  },
+  "win": {
+   "file": "win-v0.wav",
+   "rate": 11025,
+   "length": 34880,
+   "loop": {
+    "start": 0,
+    "end": 34880,
+    "count": 0
+   },
+   "id": 412,
+   "from": "avara"
+  },
+  "boost": {
+   "file": "turbo-v3.wav",
+   "rate": 11025,
+   "length": 23373,
+   "loop": {
+    "start": 3115,
+    "end": 12018,
+    "count": 5
+   },
+   "id": 413,
+   "from": "avara"
+  },
+  "ball-buzz": {
+   "file": "ball-buzz-v0.wav",
+   "rate": 22050,
+   "length": 8672,
+   "loop": {
+    "start": 0,
+    "end": 4781,
+    "count": -1
+   },
+   "id": 430,
+   "from": "avara"
+  },
+  "ball-snap": {
+   "file": "ball-snap-v0.wav",
+   "rate": 22050,
+   "length": 292,
+   "loop": null,
+   "id": 431,
+   "from": "avara"
+  },
+  "ball-eject": {
+   "file": "ball-eject-v0.wav",
+   "rate": 22050,
+   "length": 8947,
+   "loop": null,
+   "id": 432,
+   "from": "avara"
+  },
+  "ball-reprogram": {
+   "file": "ball-reprogram-v0.wav",
+   "rate": 22050,
+   "length": 4683,
+   "loop": null,
+   "id": 433,
+   "from": "avara"
+  },
+  "ball-suck": {
+   "file": "ball-suck-v0.wav",
+   "rate": 22050,
+   "length": 4125,
+   "loop": null,
+   "id": 434,
+   "from": "avara"
+  },
+  "gobble": {
+   "file": "gobblesound8-v0.wav",
+   "rate": 22050,
+   "length": 4370,
+   "loop": {
+    "start": 0,
+    "end": 4368,
+    "count": 0
+   },
+   "id": 440,
+   "from": "avara"
+  },
+  "scout-destroyed": {
+   "file": "scoutdestroyed.wav",
+   "rate": 44100,
+   "length": 60128,
+   "loop": null,
+   "id": "scout",
+   "from": "avara"
+  },
+  "echo-step": {
+   "file": "echostep-v0.wav",
+   "rate": 22050,
+   "length": 11820,
+   "note": "Avara release sample with no resource id; named for level materials (web/look/materials.js)"
+  },
+  "short-step": {
+   "file": "short-step-v0.wav",
+   "rate": 22050,
+   "length": 7492,
+   "note": "Avara release sample with no resource id; named for level materials (web/look/materials.js)"
+  },
+  "step-2": {
+   "file": "footstep-v1.wav",
+   "rate": 22050,
+   "length": 1752,
+   "note": "Avara release sample with no resource id; named for level materials (web/look/materials.js)"
+  },
+  "hit-2": {
+   "file": "dull-hit-v2.wav",
+   "rate": 22050,
+   "length": 11494,
+   "note": "Avara release sample with no resource id; named for level materials (web/look/materials.js)"
+  },
+  "shield-hit-3": {
+   "file": "shield-hit-v3.wav",
+   "rate": 22050,
+   "length": 16640,
+   "note": "Avara release sample with no resource id; named for level materials (web/look/materials.js)"
+  }
+ }
+}

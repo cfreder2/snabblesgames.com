@@ -1,0 +1,128 @@
+[
+ {
+  "kind": "material",
+  "name": "panel",
+  "doc": "Avara's flat colour with faint seams",
+  "picture": "looks/material-panel.png"
+ },
+ {
+  "kind": "material",
+  "name": "concrete",
+  "doc": "mottled, matt",
+  "picture": "looks/material-concrete.png"
+ },
+ {
+  "kind": "material",
+  "name": "metal",
+  "doc": "brushed, with a sheen",
+  "picture": "looks/material-metal.png"
+ },
+ {
+  "kind": "material",
+  "name": "plate",
+  "doc": "diamond tread plate",
+  "picture": "looks/material-plate.png"
+ },
+ {
+  "kind": "material",
+  "name": "hull",
+  "doc": "riveted, weathered hull plating",
+  "picture": "looks/material-hull.png"
+ },
+ {
+  "kind": "material",
+  "name": "brick",
+  "doc": "courses of brick",
+  "picture": "looks/material-brick.png"
+ },
+ {
+  "kind": "material",
+  "name": "snowblock",
+  "doc": "cut blocks of packed snow, as an igloo's: uneven courses, rounded faces, snow on top",
+  "picture": "looks/material-snowblock.png"
+ },
+ {
+  "kind": "material",
+  "name": "rock",
+  "doc": "rough, blotchy stone",
+  "picture": "looks/material-rock.png"
+ },
+ {
+  "kind": "material",
+  "name": "ice",
+  "doc": "pale, glossy, a little see-through",
+  "picture": "looks/material-ice.png"
+ },
+ {
+  "kind": "material",
+  "name": "glass",
+  "doc": "clear, glossy",
+  "picture": "looks/material-glass.png"
+ },
+ {
+  "kind": "material",
+  "name": "wood",
+  "doc": "planks with grain",
+  "picture": "looks/material-wood.png"
+ },
+ {
+  "kind": "material",
+  "name": "grid",
+  "doc": "dark with glowing grid lines (grating)",
+  "picture": "looks/material-grid.png"
+ },
+ {
+  "kind": "material",
+  "name": "glow",
+  "doc": "lit from within",
+  "picture": "looks/material-glow.png"
+ },
+ {
+  "kind": "shader",
+  "name": "pulse",
+  "doc": "the surface glows and fades",
+  "picture": "looks/shader-pulse.png"
+ },
+ {
+  "kind": "shader",
+  "name": "scroll",
+  "doc": "stripes run across it (a conveyor, a warning band)",
+  "picture": "looks/shader-scroll.png"
+ },
+ {
+  "kind": "shader",
+  "name": "hologram",
+  "doc": "see-through, scan lines, flicker",
+  "picture": "looks/shader-hologram.png"
+ },
+ {
+  "kind": "shader",
+  "name": "forcefield",
+  "doc": "a bright edge, see-through middle, ripples where seen edge-on",
+  "picture": "looks/shader-forcefield.png"
+ },
+ {
+  "kind": "shader",
+  "name": "water",
+  "doc": "moving ripples, reflective",
+  "picture": "looks/shader-water.png"
+ },
+ {
+  "kind": "shader",
+  "name": "lava",
+  "doc": "slow, bright, crusted flow",
+  "picture": "looks/shader-lava.png"
+ },
+ {
+  "kind": "shader",
+  "name": "heat",
+  "doc": "glows hotter toward the top",
+  "picture": "looks/shader-heat.png"
+ },
+ {
+  "kind": "shader",
+  "name": "flicker",
+  "doc": "a failing light: random on and off",
+  "picture": "looks/shader-flicker.png"
+ }
+]

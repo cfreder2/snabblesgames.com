@@ -1,0 +1,1406 @@
+{
+ "name": "Cold Storage",
+ "kind": "multiplayer",
+ "designer": "Snabbles Games",
+ "message": "Hold the flag. Ninety seconds wins. When the sub comes up, run. Four towers mark the lake's corners: the radio mast, the crane, the fish hut and the lighthouse. Only a light climbs the ice ridges, where grenades and shields wait.",
+ "accent": "#6ff2ff",
+ "game": {
+  "mode": "flag",
+  "target": 90,
+  "time": 300,
+  "return": 10
+ },
+ "set": {
+  "crateLift": 3
+ },
+ "groundStep": {
+  "sound": "synth:snow",
+  "volume": 0.7
+ },
+ "sky": "#28548e",
+ "horizon": "#f2e4dc",
+ "horizonSpan": [
+  0,
+  0.3
+ ],
+ "ground": "#cfe4ef",
+ "haze": 0,
+ "snow": 0.35,
+ "wind": [
+  0.8,
+  0.35
+ ],
+ "scenery": "frozen",
+ "view": [
+  48,
+  30,
+  -14,
+  180,
+  -28
+ ],
+ "lights": {
+  "ambient": {
+   "i": 0.4,
+   "c": "#d4e6ff"
+  },
+  "dir": [
+   {
+    "i": 0.62,
+    "a": 20,
+    "b": 255,
+    "c": "#ffe4c8"
+   },
+   {
+    "i": 0.24,
+    "a": 45,
+    "b": 80,
+    "c": "#8fb6ff"
+   },
+   {
+    "i": 0.16,
+    "a": -35,
+    "b": 80,
+    "c": "#e6f3ff"
+   }
+  ]
+ },
+ "materials": {
+  "snowbrick": {
+   "base": "snowblock",
+   "color": "#eef4f9",
+   "doc": "walls, towers, steps: cut blocks of packed snow, as an igloo's"
+  },
+  "icecube": {
+   "base": "ice",
+   "color": "#bfe6f2",
+   "shader": "packed-ice",
+   "doc": "the blocks: giant ice cubes, packed hard enough to read as cover"
+  }
+ },
+ "solids": [
+  {
+   "x": 48,
+   "z": -1,
+   "w": 98,
+   "d": 2,
+   "h": 5,
+   "color": "#e6eef5",
+   "material": "snowbrick"
+  },
+  {
+   "x": 48,
+   "z": 97,
+   "w": 98,
+   "d": 2,
+   "h": 5,
+   "color": "#e6eef5",
+   "material": "snowbrick"
+  },
+  {
+   "x": -1,
+   "z": 48,
+   "w": 2,
+   "d": 98,
+   "h": 5,
+   "color": "#e6eef5",
+   "material": "snowbrick"
+  },
+  {
+   "x": 97,
+   "z": 48,
+   "w": 2,
+   "d": 98,
+   "h": 5,
+   "color": "#e6eef5",
+   "material": "snowbrick"
+  },
+  {
+   "x": 8,
+   "z": 8,
+   "w": 12,
+   "d": 12,
+   "h": 8,
+   "color": "#dbe6ef",
+   "material": "snowbrick"
+  },
+  {
+   "x": 3.5,
+   "z": 3.5,
+   "y": 8,
+   "w": 3,
+   "d": 3,
+   "h": 1.6,
+   "color": "#f2c230",
+   "material": "metal"
+  },
+  {
+   "x": 88,
+   "z": 8,
+   "w": 12,
+   "d": 12,
+   "h": 8,
+   "color": "#dbe6ef",
+   "material": "snowbrick"
+  },
+  {
+   "x": 92.5,
+   "z": 3.5,
+   "y": 8,
+   "w": 3,
+   "d": 3,
+   "h": 1.6,
+   "color": "#e1eaf2",
+   "material": "snowbrick"
+  },
+  {
+   "x": 88,
+   "z": 88,
+   "w": 12,
+   "d": 12,
+   "h": 8,
+   "color": "#dbe6ef",
+   "material": "snowbrick"
+  },
+  {
+   "x": 92.5,
+   "z": 92.5,
+   "y": 8,
+   "w": 3,
+   "d": 3,
+   "h": 1.6,
+   "color": "#3d4a52",
+   "material": "wood"
+  },
+  {
+   "x": 8,
+   "z": 88,
+   "w": 12,
+   "d": 12,
+   "h": 8,
+   "color": "#dbe6ef",
+   "material": "snowbrick"
+  },
+  {
+   "x": 3.5,
+   "z": 92.5,
+   "y": 8,
+   "w": 3,
+   "d": 3,
+   "h": 1.6,
+   "color": "#26a69a",
+   "material": "panel"
+  },
+  {
+   "x": 48,
+   "z": 20,
+   "w": 9,
+   "d": 1.4,
+   "h": 1.8,
+   "color": "#e1eaf2",
+   "material": "snowbrick"
+  },
+  {
+   "x": 48,
+   "z": 76,
+   "w": 9,
+   "d": 1.4,
+   "h": 1.8,
+   "color": "#e1eaf2",
+   "material": "snowbrick"
+  },
+  {
+   "x": 20,
+   "z": 48,
+   "w": 1.4,
+   "d": 9,
+   "h": 1.8,
+   "color": "#e1eaf2",
+   "material": "snowbrick"
+  },
+  {
+   "x": 76,
+   "z": 48,
+   "w": 1.4,
+   "d": 9,
+   "h": 1.8,
+   "color": "#e1eaf2",
+   "material": "snowbrick"
+  },
+  {
+   "x": 28,
+   "z": 28,
+   "w": 6,
+   "d": 6,
+   "h": 3.7,
+   "color": "#5f9db8",
+   "material": "ice",
+   "shader": "packed-ice"
+  },
+  {
+   "x": 68,
+   "z": 28,
+   "w": 6,
+   "d": 6,
+   "h": 3.7,
+   "color": "#5f9db8",
+   "material": "ice",
+   "shader": "packed-ice"
+  },
+  {
+   "x": 70,
+   "z": 70,
+   "w": 6,
+   "d": 6,
+   "h": 3.7,
+   "color": "#5f9db8",
+   "material": "ice",
+   "shader": "packed-ice"
+  },
+  {
+   "x": 28,
+   "z": 68,
+   "w": 6,
+   "d": 6,
+   "h": 3.7,
+   "color": "#5f9db8",
+   "material": "ice",
+   "shader": "packed-ice"
+  },
+  {
+   "x": 19.5,
+   "z": 8,
+   "y": 0,
+   "w": 6,
+   "d": 11,
+   "h": 0,
+   "rise": 8,
+   "color": "#e1eaf2",
+   "yaw": 270
+  },
+  {
+   "x": 8,
+   "z": 19.5,
+   "y": 0,
+   "w": 6,
+   "d": 11,
+   "h": 0,
+   "rise": 8,
+   "color": "#e1eaf2",
+   "yaw": 180
+  },
+  {
+   "x": 76.5,
+   "z": 8,
+   "y": 0,
+   "w": 6,
+   "d": 11,
+   "h": 0,
+   "rise": 8,
+   "color": "#e1eaf2",
+   "yaw": 90
+  },
+  {
+   "x": 88,
+   "z": 19.5,
+   "y": 0,
+   "w": 6,
+   "d": 11,
+   "h": 0,
+   "rise": 8,
+   "color": "#e1eaf2",
+   "yaw": 180
+  },
+  {
+   "x": 76.5,
+   "z": 88,
+   "y": 0,
+   "w": 6,
+   "d": 11,
+   "h": 0,
+   "rise": 8,
+   "color": "#e1eaf2",
+   "yaw": 90
+  },
+  {
+   "x": 88,
+   "z": 76.5,
+   "y": 0,
+   "w": 6,
+   "d": 11,
+   "h": 0,
+   "rise": 8,
+   "color": "#e1eaf2"
+  },
+  {
+   "x": 19.5,
+   "z": 88,
+   "y": 0,
+   "w": 6,
+   "d": 11,
+   "h": 0,
+   "rise": 8,
+   "color": "#e1eaf2",
+   "yaw": 270
+  },
+  {
+   "x": 8,
+   "z": 76.5,
+   "y": 0,
+   "w": 6,
+   "d": 11,
+   "h": 0,
+   "rise": 8,
+   "color": "#e1eaf2"
+  }
+ ],
+ "objects": [
+  {
+   "type": "goody",
+   "x": 10.0,
+   "z": 10,
+   "y": 8,
+   "item": "missiles",
+   "amount": 2,
+   "respawn": 20
+  },
+  {
+   "type": "goody",
+   "x": 12.5,
+   "z": 10,
+   "y": 8,
+   "item": "grenades",
+   "amount": 3,
+   "respawn": 20
+  },
+  {
+   "type": "goody",
+   "x": 86.0,
+   "z": 10,
+   "y": 8,
+   "item": "booster",
+   "amount": 1,
+   "respawn": 20
+  },
+  {
+   "type": "goody",
+   "x": 83.5,
+   "z": 10,
+   "y": 8,
+   "item": "shields",
+   "amount": 5,
+   "respawn": 20
+  },
+  {
+   "type": "goody",
+   "x": 86.0,
+   "z": 86,
+   "y": 8,
+   "item": "missiles",
+   "amount": 2,
+   "respawn": 20
+  },
+  {
+   "type": "goody",
+   "x": 83.5,
+   "z": 86,
+   "y": 8,
+   "item": "grenades",
+   "amount": 3,
+   "respawn": 20
+  },
+  {
+   "type": "goody",
+   "x": 10.0,
+   "z": 86,
+   "y": 8,
+   "item": "booster",
+   "amount": 1,
+   "respawn": 20
+  },
+  {
+   "type": "goody",
+   "x": 12.5,
+   "z": 86,
+   "y": 8,
+   "item": "shields",
+   "amount": 5,
+   "respawn": 20
+  },
+  {
+   "type": "crate",
+   "x": 56.08,
+   "z": 41.13,
+   "w": 5,
+   "d": 5,
+   "h": 5,
+   "mass": 1.0,
+   "friction": 0.05,
+   "bounce": 0.3,
+   "hit": 8,
+   "color": "#9fd3e6",
+   "material": "icecube",
+   "respawn": 30
+  },
+  {
+   "type": "crate",
+   "x": 39.43,
+   "z": 64.95,
+   "w": 4,
+   "d": 4,
+   "h": 4,
+   "mass": 0.9,
+   "friction": 0.05,
+   "bounce": 0.3,
+   "hit": 8,
+   "color": "#bfe6f2",
+   "material": "icecube",
+   "respawn": 30
+  },
+  {
+   "type": "crate",
+   "x": 23.47,
+   "z": 38.95,
+   "w": 3,
+   "d": 3,
+   "h": 3,
+   "mass": 0.8,
+   "friction": 0.05,
+   "bounce": 0.3,
+   "hit": 8,
+   "color": "#bfe6f2",
+   "material": "icecube",
+   "respawn": 30
+  },
+  {
+   "type": "crate",
+   "x": 70.68,
+   "z": 56.6,
+   "w": 5,
+   "d": 5,
+   "h": 5,
+   "mass": 1.0,
+   "friction": 0.05,
+   "bounce": 0.3,
+   "hit": 8,
+   "color": "#9fd3e6",
+   "material": "icecube",
+   "respawn": 30
+  },
+  {
+   "type": "crate",
+   "x": 56.88,
+   "z": 24.6,
+   "w": 4,
+   "d": 4,
+   "h": 4,
+   "mass": 0.9,
+   "friction": 0.05,
+   "bounce": 0.3,
+   "hit": 8,
+   "color": "#bfe6f2",
+   "material": "icecube",
+   "respawn": 30
+  },
+  {
+   "type": "crate",
+   "x": 57.44,
+   "z": 54.85,
+   "w": 3,
+   "d": 3,
+   "h": 3,
+   "mass": 0.8,
+   "friction": 0.05,
+   "bounce": 0.3,
+   "hit": 8,
+   "color": "#bfe6f2",
+   "material": "icecube",
+   "respawn": 30
+  },
+  {
+   "type": "crate",
+   "x": 54.96,
+   "z": 71.97,
+   "w": 5,
+   "d": 5,
+   "h": 5,
+   "mass": 1.0,
+   "friction": 0.05,
+   "bounce": 0.3,
+   "hit": 8,
+   "color": "#9fd3e6",
+   "material": "icecube",
+   "respawn": 30
+  },
+  {
+   "type": "crate",
+   "x": 41.43,
+   "z": 38.64,
+   "w": 4,
+   "d": 4,
+   "h": 4,
+   "mass": 0.9,
+   "friction": 0.05,
+   "bounce": 0.3,
+   "hit": 8,
+   "color": "#bfe6f2",
+   "material": "icecube",
+   "respawn": 30
+  },
+  {
+   "type": "crate",
+   "x": 46.68,
+   "z": 39.12,
+   "w": 3,
+   "d": 3,
+   "h": 3,
+   "mass": 0.8,
+   "friction": 0.05,
+   "bounce": 0.3,
+   "hit": 8,
+   "color": "#bfe6f2",
+   "material": "icecube",
+   "respawn": 30
+  },
+  {
+   "type": "crate",
+   "x": 64.79,
+   "z": 40.22,
+   "w": 5,
+   "d": 5,
+   "h": 5,
+   "mass": 1.0,
+   "friction": 0.05,
+   "bounce": 0.3,
+   "hit": 8,
+   "color": "#9fd3e6",
+   "material": "icecube",
+   "respawn": 30
+  },
+  {
+   "type": "crate",
+   "x": 47.86,
+   "z": 71.4,
+   "w": 4,
+   "d": 4,
+   "h": 4,
+   "mass": 0.9,
+   "friction": 0.05,
+   "bounce": 0.3,
+   "hit": 8,
+   "color": "#bfe6f2",
+   "material": "icecube",
+   "respawn": 30
+  },
+  {
+   "type": "crate",
+   "x": 40.38,
+   "z": 25.34,
+   "w": 3,
+   "d": 3,
+   "h": 3,
+   "mass": 0.8,
+   "friction": 0.05,
+   "bounce": 0.3,
+   "hit": 8,
+   "color": "#bfe6f2",
+   "material": "icecube",
+   "respawn": 30
+  },
+  {
+   "type": "crate",
+   "x": 64.24,
+   "z": 63.87,
+   "w": 5,
+   "d": 5,
+   "h": 5,
+   "mass": 1.0,
+   "friction": 0.05,
+   "bounce": 0.3,
+   "hit": 8,
+   "color": "#9fd3e6",
+   "material": "icecube",
+   "respawn": 30
+  },
+  {
+   "type": "crate",
+   "x": 55.75,
+   "z": 64.77,
+   "w": 4,
+   "d": 4,
+   "h": 4,
+   "mass": 0.9,
+   "friction": 0.05,
+   "bounce": 0.3,
+   "hit": 8,
+   "color": "#bfe6f2",
+   "material": "icecube",
+   "respawn": 30
+  },
+  {
+   "type": "crate",
+   "x": 48.14,
+   "z": 30.69,
+   "w": 3,
+   "d": 3,
+   "h": 3,
+   "mass": 0.8,
+   "friction": 0.05,
+   "bounce": 0.3,
+   "hit": 8,
+   "color": "#bfe6f2",
+   "material": "icecube",
+   "respawn": 30
+  },
+  {
+   "type": "crate",
+   "x": 24.11,
+   "z": 55.6,
+   "w": 5,
+   "d": 5,
+   "h": 5,
+   "mass": 1.0,
+   "friction": 0.05,
+   "bounce": 0.3,
+   "hit": 8,
+   "color": "#9fd3e6",
+   "material": "icecube",
+   "respawn": 30
+  },
+  {
+   "type": "crate",
+   "x": 41,
+   "z": 48,
+   "w": 5,
+   "d": 5,
+   "h": 5,
+   "mass": 1.0,
+   "friction": 0.05,
+   "bounce": 0.3,
+   "color": "#9fd3e6",
+   "material": "icecube",
+   "respawn": 30
+  },
+  {
+   "type": "crate",
+   "x": 41,
+   "z": 48,
+   "y": 5,
+   "w": 3,
+   "d": 3,
+   "h": 3,
+   "mass": 0.8,
+   "friction": 0.05,
+   "bounce": 0.3,
+   "color": "#bfe6f2",
+   "material": "icecube",
+   "respawn": 30
+  },
+  {
+   "type": "crate",
+   "x": 55,
+   "z": 48,
+   "w": 5,
+   "d": 5,
+   "h": 5,
+   "mass": 1.0,
+   "friction": 0.05,
+   "bounce": 0.3,
+   "color": "#9fd3e6",
+   "material": "icecube",
+   "respawn": 30
+  },
+  {
+   "type": "crate",
+   "x": 55,
+   "z": 48,
+   "y": 5,
+   "w": 3,
+   "d": 3,
+   "h": 3,
+   "mass": 0.8,
+   "friction": 0.05,
+   "bounce": 0.3,
+   "color": "#bfe6f2",
+   "material": "icecube",
+   "respawn": 30
+  },
+  {
+   "type": "flag",
+   "x": 48,
+   "z": 48
+  },
+  {
+   "type": "goody",
+   "x": 48,
+   "z": 26,
+   "item": "shields",
+   "amount": 3,
+   "respawn": 15
+  },
+  {
+   "type": "goody",
+   "x": 48,
+   "z": 70,
+   "item": "shields",
+   "amount": 3,
+   "respawn": 15
+  },
+  {
+   "type": "goody",
+   "x": 26,
+   "z": 48,
+   "item": "shields",
+   "amount": 3,
+   "respawn": 15
+  },
+  {
+   "type": "goody",
+   "x": 70,
+   "z": 48,
+   "item": "shields",
+   "amount": 3,
+   "respawn": 15
+  },
+  {
+   "type": "spawn",
+   "x": 24,
+   "z": 4,
+   "angle": 12
+  },
+  {
+   "type": "spawn",
+   "x": 72,
+   "z": 92,
+   "angle": 192
+  },
+  {
+   "type": "spawn",
+   "x": 4,
+   "z": 72,
+   "angle": 102
+  },
+  {
+   "type": "spawn",
+   "x": 92,
+   "z": 24,
+   "angle": 282
+  },
+  {
+   "type": "spawn",
+   "x": 32,
+   "z": 4,
+   "angle": 0
+  },
+  {
+   "type": "spawn",
+   "x": 64,
+   "z": 92,
+   "angle": 180
+  },
+  {
+   "type": "spawn",
+   "x": 4,
+   "z": 64,
+   "angle": 90
+  },
+  {
+   "type": "spawn",
+   "x": 92,
+   "z": 32,
+   "angle": -90
+  },
+  {
+   "type": "spawn",
+   "x": 40,
+   "z": 4,
+   "angle": 0
+  },
+  {
+   "type": "spawn",
+   "x": 56,
+   "z": 92,
+   "angle": 180
+  },
+  {
+   "type": "spawn",
+   "x": 4,
+   "z": 56,
+   "angle": 90
+  },
+  {
+   "type": "spawn",
+   "x": 92,
+   "z": 40,
+   "angle": -90
+  },
+  {
+   "type": "spawn",
+   "x": 48,
+   "z": 4,
+   "angle": 0
+  },
+  {
+   "type": "spawn",
+   "x": 48,
+   "z": 92,
+   "angle": 180
+  },
+  {
+   "type": "spawn",
+   "x": 4,
+   "z": 48,
+   "angle": 90
+  },
+  {
+   "type": "spawn",
+   "x": 92,
+   "z": 48,
+   "angle": -90
+  },
+  {
+   "type": "spawn",
+   "x": 56,
+   "z": 4,
+   "angle": 0
+  },
+  {
+   "type": "spawn",
+   "x": 40,
+   "z": 92,
+   "angle": 180
+  },
+  {
+   "type": "spawn",
+   "x": 4,
+   "z": 40,
+   "angle": 90
+  },
+  {
+   "type": "spawn",
+   "x": 92,
+   "z": 56,
+   "angle": -90
+  },
+  {
+   "type": "spawn",
+   "x": 64,
+   "z": 4,
+   "angle": 0
+  },
+  {
+   "type": "spawn",
+   "x": 32,
+   "z": 92,
+   "angle": 180
+  },
+  {
+   "type": "spawn",
+   "x": 4,
+   "z": 32,
+   "angle": 90
+  },
+  {
+   "type": "spawn",
+   "x": 92,
+   "z": 64,
+   "angle": -90
+  },
+  {
+   "type": "spawn",
+   "x": 72,
+   "z": 4,
+   "angle": 348
+  },
+  {
+   "type": "spawn",
+   "x": 24,
+   "z": 92,
+   "angle": 168
+  },
+  {
+   "type": "spawn",
+   "x": 4,
+   "z": 24,
+   "angle": 78
+  },
+  {
+   "type": "spawn",
+   "x": 92,
+   "z": 72,
+   "angle": 258
+  },
+  {
+   "type": "spawn",
+   "x": 8,
+   "z": 8,
+   "y": 8,
+   "angle": 45
+  },
+  {
+   "type": "spawn",
+   "x": 88,
+   "z": 8,
+   "y": 8,
+   "angle": -45
+  },
+  {
+   "type": "spawn",
+   "x": 88,
+   "z": 88,
+   "y": 8,
+   "angle": -135
+  },
+  {
+   "type": "spawn",
+   "x": 8,
+   "z": 88,
+   "y": 8,
+   "angle": 135
+  },
+  {
+   "type": "mover",
+   "name": "sub",
+   "x": 82,
+   "z": 22,
+   "y": -9.0,
+   "boxes": [
+    {
+     "x": 0,
+     "z": 0,
+     "y": 0,
+     "w": 22,
+     "d": 4.6,
+     "h": 4.2,
+     "color": "#3b4650",
+     "material": "hull"
+    },
+    {
+     "x": -3,
+     "z": 0,
+     "y": 4.2,
+     "w": 4.5,
+     "d": 2.4,
+     "h": 3.6,
+     "color": "#3b4650",
+     "material": "hull"
+    }
+   ],
+   "path": [
+    [
+     82,
+     -9.0,
+     22
+    ],
+    [
+     82,
+     -9.0,
+     62
+    ],
+    [
+     48,
+     -9.0,
+     62
+    ],
+    [
+     48,
+     -1.7,
+     62
+    ],
+    [
+     48,
+     -9.0,
+     62
+    ],
+    [
+     14,
+     -9.0,
+     62
+    ],
+    [
+     14,
+     -9.0,
+     22
+    ]
+   ],
+   "time": [
+    9,
+    7,
+    2.5,
+    3.5,
+    7,
+    9,
+    14
+   ],
+   "wait": [
+    0,
+    0,
+    1.5,
+    10,
+    0,
+    0,
+    0
+   ],
+   "mode": "loop",
+   "ease": true,
+   "crush": 60,
+   "toss": 9
+  },
+  {
+   "type": "barrage",
+   "ride": "sub",
+   "x": 87,
+   "z": 22,
+   "y": -4.3999999999999995,
+   "angle": 90,
+   "count": 20,
+   "gap": 0.25,
+   "radius": 42,
+   "around": [
+    48,
+    48
+   ],
+   "apex": 34,
+   "power": 6,
+   "surface": 1.2
+  },
+  {
+   "type": "goody",
+   "x": 27,
+   "z": 28,
+   "y": 3.7,
+   "item": "grenades",
+   "amount": 3,
+   "respawn": 30
+  },
+  {
+   "type": "goody",
+   "x": 69,
+   "z": 28,
+   "y": 3.7,
+   "item": "grenades",
+   "amount": 3,
+   "respawn": 30
+  },
+  {
+   "type": "goody",
+   "x": 71,
+   "z": 70,
+   "y": 3.7,
+   "item": "grenades",
+   "amount": 3,
+   "respawn": 30
+  },
+  {
+   "type": "goody",
+   "x": 27,
+   "z": 68,
+   "y": 3.7,
+   "item": "grenades",
+   "amount": 3,
+   "respawn": 30
+  },
+  {
+   "type": "goody",
+   "x": 29.5,
+   "z": 28,
+   "y": 3.7,
+   "item": "shields",
+   "amount": 3,
+   "respawn": 20
+  },
+  {
+   "type": "goody",
+   "x": 66.5,
+   "z": 28,
+   "y": 3.7,
+   "item": "shields",
+   "amount": 3,
+   "respawn": 20
+  },
+  {
+   "type": "goody",
+   "x": 68.5,
+   "z": 70,
+   "y": 3.7,
+   "item": "shields",
+   "amount": 3,
+   "respawn": 20
+  },
+  {
+   "type": "goody",
+   "x": 29.5,
+   "z": 68,
+   "y": 3.7,
+   "item": "shields",
+   "amount": 3,
+   "respawn": 20
+  }
+ ],
+ "props": [
+  {
+   "mesh": "cylinder",
+   "x": 3.5,
+   "y": 9.6,
+   "z": 3.5,
+   "scale": [
+    0.5,
+    18,
+    0.5
+   ],
+   "color": "#f2c230",
+   "material": "metal"
+  },
+  {
+   "mesh": "box",
+   "x": 3.5,
+   "y": 14,
+   "z": 3.5,
+   "scale": [
+    3.2,
+    0.25,
+    0.25
+   ],
+   "color": "#f2c230",
+   "material": "metal"
+  },
+  {
+   "mesh": "box",
+   "x": 3.5,
+   "y": 19,
+   "z": 3.5,
+   "scale": [
+    0.25,
+    0.25,
+    2.6
+   ],
+   "color": "#f2c230",
+   "material": "metal"
+  },
+  {
+   "mesh": "box",
+   "x": 3.5,
+   "y": 24,
+   "z": 3.5,
+   "scale": [
+    2,
+    0.25,
+    0.25
+   ],
+   "color": "#f2c230",
+   "material": "metal"
+  },
+  {
+   "mesh": "sphere",
+   "x": 3.5,
+   "y": 27.4,
+   "z": 3.5,
+   "scale": 1.3,
+   "color": "#fff4b8",
+   "material": "glow"
+  },
+  {
+   "mesh": "box",
+   "x": 92.5,
+   "y": 9.6,
+   "z": 3.5,
+   "scale": [
+    1,
+    14,
+    1
+   ],
+   "color": "#d8542e"
+  },
+  {
+   "mesh": "box",
+   "x": 88.26,
+   "y": 23.6,
+   "z": 7.74,
+   "scale": [
+    0.7,
+    0.9,
+    13
+   ],
+   "color": "#d8542e",
+   "yaw": 315
+  },
+  {
+   "mesh": "box",
+   "x": 94.62,
+   "y": 23.6,
+   "z": 1.38,
+   "scale": [
+    0.7,
+    0.9,
+    5
+   ],
+   "color": "#d8542e",
+   "yaw": 315
+  },
+  {
+   "mesh": "box",
+   "x": 95.5,
+   "y": 22.4,
+   "z": 0.5,
+   "scale": [
+    1.6,
+    1.6,
+    1.6
+   ],
+   "color": "#6b7378",
+   "material": "concrete"
+  },
+  {
+   "mesh": "cylinder",
+   "x": 85.2,
+   "y": 15.6,
+   "z": 10.8,
+   "scale": [
+    0.12,
+    8,
+    0.12
+   ],
+   "color": "#2f3b33"
+  },
+  {
+   "mesh": "box",
+   "x": 85.2,
+   "y": 14.6,
+   "z": 10.8,
+   "scale": [
+    0.9,
+    1,
+    0.9
+   ],
+   "color": "#f2c230"
+  },
+  {
+   "mesh": "box",
+   "x": 92.5,
+   "y": 9.6,
+   "z": 92.5,
+   "scale": [
+    3,
+    2.6,
+    3
+   ],
+   "color": "#3d4a52",
+   "material": "wood"
+  },
+  {
+   "mesh": "pyramid",
+   "x": 92.5,
+   "y": 12.2,
+   "z": 92.5,
+   "scale": [
+    3.8,
+    1.8,
+    3.8
+   ],
+   "color": "#f4f7fa"
+  },
+  {
+   "mesh": "cylinder",
+   "x": 93.4,
+   "y": 12.2,
+   "z": 93.4,
+   "scale": [
+    0.35,
+    7,
+    0.35
+   ],
+   "color": "#2b3338",
+   "material": "metal"
+  },
+  {
+   "mesh": "cylinder",
+   "x": 3.5,
+   "y": 9.6,
+   "z": 92.5,
+   "scale": [
+    2.4,
+    3,
+    2.4
+   ],
+   "color": "#f4f7fa"
+  },
+  {
+   "mesh": "cylinder",
+   "x": 3.5,
+   "y": 12.6,
+   "z": 92.5,
+   "scale": [
+    2.2,
+    3,
+    2.2
+   ],
+   "color": "#26a69a"
+  },
+  {
+   "mesh": "cylinder",
+   "x": 3.5,
+   "y": 15.6,
+   "z": 92.5,
+   "scale": [
+    2,
+    3,
+    2
+   ],
+   "color": "#f4f7fa"
+  },
+  {
+   "mesh": "cylinder",
+   "x": 3.5,
+   "y": 18.6,
+   "z": 92.5,
+   "scale": [
+    1.8,
+    3,
+    1.8
+   ],
+   "color": "#26a69a"
+  },
+  {
+   "mesh": "cylinder",
+   "x": 3.5,
+   "y": 21.6,
+   "z": 92.5,
+   "scale": [
+    1.6,
+    1.6,
+    1.6
+   ],
+   "color": "#fff4b8",
+   "material": "glow"
+  },
+  {
+   "mesh": "cone",
+   "x": 3.5,
+   "y": 23.2,
+   "z": 92.5,
+   "scale": [
+    2,
+    1.6,
+    2
+   ],
+   "color": "#26a69a"
+  }
+ ],
+ "vents": [
+  {
+   "at": [
+    93.4,
+    19.4,
+    93.4
+   ],
+   "kind": "smoke",
+   "size": 0.5
+  }
+ ],
+ "shaders": {
+  "packed-ice": {
+   "color": "base",
+   "opacity": "0.86 + facing * 0.12",
+   "doc": "ice that reads as cover: the ice look, but solid enough at the core that you do not see a walker through it"
+  }
+ }
+}

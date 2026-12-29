@@ -1,0 +1,806 @@
+{
+ "name": "Training Grounds 2",
+ "kind": "mission",
+ "designer": "Juri Munkki",
+ "message": "How fast can you complete this mission?\n\na) Hit switch\nb) Step onto the round platform\nc) Exit",
+ "sky": "#003399",
+ "horizon": "#66ffff",
+ "ground": "#330066",
+ "accent": "#ff3fc8",
+ "lights": {
+  "ambient": {
+   "i": 0.4,
+   "c": "#ffffff"
+  },
+  "dir": [
+   {
+    "i": 0.4,
+    "a": 45.0,
+    "b": 20.0,
+    "c": "#ffffff"
+   },
+   {
+    "i": 0.3,
+    "a": 20.0,
+    "b": 200.0,
+    "c": "#ffffff"
+   }
+  ]
+ },
+ "mission": {
+  "lives": 3,
+  "team": 1
+ },
+ "sounds": [
+  {
+   "sound": "arctic-wind",
+   "x": 120.764,
+   "y": 150.0,
+   "z": 191.389,
+   "volume": 700.0
+  }
+ ],
+ "solids": [
+  {
+   "x": 14.236,
+   "z": 17.361,
+   "y": 6.0,
+   "w": 2.5,
+   "d": 12.5,
+   "h": 1.0,
+   "color": "#663399"
+  },
+  {
+   "x": 14.236,
+   "z": 22.361,
+   "y": 0.0,
+   "w": 2.5,
+   "d": 2.5,
+   "h": 6.0,
+   "color": "#663399"
+  },
+  {
+   "x": 14.236,
+   "z": 12.361,
+   "y": 0.0,
+   "w": 2.5,
+   "d": 2.5,
+   "h": 6.0,
+   "color": "#663399"
+  },
+  {
+   "x": 34.236,
+   "z": 17.361,
+   "y": 4.0,
+   "w": 15.0,
+   "d": 5.0,
+   "h": 0.2,
+   "color": "#9966ff"
+  },
+  {
+   "x": 49.236,
+   "z": 17.361,
+   "y": 4.0,
+   "w": 15.0,
+   "d": 15.0,
+   "h": 0.2,
+   "color": "#9966ff"
+  },
+  {
+   "x": 74.236,
+   "z": 17.361,
+   "y": 4.7,
+   "w": 5.0,
+   "d": 15.0,
+   "h": 0.2,
+   "color": "#9966ff"
+  },
+  {
+   "x": 79.236,
+   "z": 22.361,
+   "y": 5.4,
+   "w": 5.0,
+   "d": 15.0,
+   "h": 0.2,
+   "color": "#9966ff"
+  },
+  {
+   "x": 84.236,
+   "z": 27.361,
+   "y": 6.1,
+   "w": 5.0,
+   "d": 15.0,
+   "h": 0.2,
+   "color": "#9966ff"
+  },
+  {
+   "x": 96.111,
+   "z": 27.361,
+   "y": 6.1,
+   "w": 11.25,
+   "d": 6.9,
+   "h": 0.2,
+   "color": "#9966ff"
+  },
+  {
+   "x": 84.236,
+   "z": 39.861,
+   "y": 7.1,
+   "w": 5.0,
+   "d": 10.0,
+   "h": 0.2,
+   "color": "#9966ff"
+  },
+  {
+   "x": 80.486,
+   "z": 49.861,
+   "y": 7.7,
+   "w": 17.5,
+   "d": 10.0,
+   "h": 0.2,
+   "color": "#cc0099"
+  },
+  {
+   "x": 66.424,
+   "z": 49.17,
+   "y": 11.0,
+   "w": 9.375,
+   "d": 12.63,
+   "h": 0.2,
+   "color": "#cc0099"
+  },
+  {
+   "x": 56.15,
+   "z": 45.799,
+   "y": 11.0,
+   "w": 11.3,
+   "d": 11.875,
+   "h": 0.2,
+   "color": "#cc0099"
+  },
+  {
+   "x": 53.04,
+   "z": 38.9,
+   "y": 11.0,
+   "w": 5.12,
+   "d": 9.4,
+   "h": 0.2,
+   "color": "#cc0099"
+  },
+  {
+   "x": 44.6,
+   "z": 38.6,
+   "y": 11.0,
+   "w": 12.0,
+   "d": 8.8,
+   "h": 0.2,
+   "color": "#cc0099"
+  },
+  {
+   "x": 41.6,
+   "z": 30.25,
+   "y": 11.0,
+   "w": 6.0,
+   "d": 8.3,
+   "h": 0.2,
+   "color": "#cc0099"
+  },
+  {
+   "x": 46.55,
+   "z": 26.75,
+   "y": 11.0,
+   "w": 5.9,
+   "d": 13.7,
+   "h": 0.2,
+   "color": "#cc0099"
+  },
+  {
+   "x": 116.736,
+   "z": 27.361,
+   "y": 10.2,
+   "w": 0.1,
+   "d": 7.0,
+   "h": 0.8,
+   "color": "#cc0099"
+  },
+  {
+   "x": 33.924,
+   "z": 17.361,
+   "y": 0.0,
+   "w": 0.625,
+   "d": 1.25,
+   "h": 2.5,
+   "color": "#990066"
+  },
+  {
+   "x": 34.25,
+   "z": 12.36,
+   "y": 0.0,
+   "w": 4.9,
+   "d": 14.9,
+   "h": 0.6,
+   "rise": 4.2,
+   "color": "#9966ff",
+   "yaw": 90,
+   "thick": 0.6
+  },
+  {
+   "x": 84.24,
+   "z": 33.23,
+   "y": 6.2,
+   "w": 5.0,
+   "d": 3.26,
+   "h": 0.3,
+   "rise": 1.1,
+   "color": "#9966ff",
+   "thick": 0.3
+  },
+  {
+   "x": 77.3,
+   "z": 45.4,
+   "y": 7.8,
+   "w": 4.8,
+   "d": 12.4,
+   "h": 0.3,
+   "rise": 3.4,
+   "color": "#cc0099",
+   "yaw": 270,
+   "thick": 0.3
+  },
+  {
+   "x": 89.3,
+   "z": 23.7,
+   "y": 6.1,
+   "w": 5.4,
+   "d": 3.6,
+   "h": 0.2,
+   "color": "#9966ff"
+  },
+  {
+   "x": 97.2,
+   "z": 27.36,
+   "y": 6.3,
+   "w": 5.0,
+   "d": 9.0,
+   "h": 0.3,
+   "rise": 4.3,
+   "color": "#cc0099",
+   "yaw": 90,
+   "thick": 0.3
+  }
+ ],
+ "objects": [
+  {
+   "type": "spawn",
+   "x": 14.236,
+   "z": 17.361,
+   "y": 0.0,
+   "angle": 90
+  },
+  {
+   "type": "timer",
+   "input": "enterLift1",
+   "wait": 0.32,
+   "output": "lp:open1"
+  },
+  {
+   "type": "timer",
+   "input": "enterLift1",
+   "wait": 6.4,
+   "output": "lp:close2"
+  },
+  {
+   "type": "door",
+   "x": 24.236,
+   "z": 17.361,
+   "y": 0.0,
+   "w": 5.0,
+   "d": 5.0,
+   "h": 0.2,
+   "dx": 0.0,
+   "dy": 4.0,
+   "dz": 0.0,
+   "time": 1.6,
+   "open": "lp:open1",
+   "close": "lp:close2",
+   "color": "#000000"
+  },
+  {
+   "type": "area",
+   "x": 24.271,
+   "z": 17.396,
+   "y": 0.0,
+   "r": 5.097,
+   "h": 5.1,
+   "enter": "enterLift1"
+  },
+  {
+   "type": "counter",
+   "input": "start",
+   "n": 1,
+   "output": "lp:in3"
+  },
+  {
+   "type": "counter",
+   "input": "openSwing",
+   "n": 1,
+   "output": "lp:in3"
+  },
+  {
+   "type": "timer",
+   "input": "lp:in3",
+   "wait": 6.4,
+   "output": "openSwing"
+  },
+  {
+   "type": "timer",
+   "input": "openSwing",
+   "wait": 3.2,
+   "output": "lp:close4"
+  },
+  {
+   "type": "door",
+   "x": 64.236,
+   "z": 12.361,
+   "y": 4.0,
+   "w": 15.0,
+   "d": 12.0,
+   "h": 0.2,
+   "dx": 0.0,
+   "dy": 0.0,
+   "dz": 10.0,
+   "time": 3.2,
+   "open": "openSwing",
+   "close": "lp:close4",
+   "color": "#9966ff"
+  },
+  {
+   "type": "timer",
+   "input": "dropFloor",
+   "wait": 6.4,
+   "output": "lp:close5"
+  },
+  {
+   "type": "door",
+   "x": 88.611,
+   "z": 27.361,
+   "y": 6.1,
+   "w": 3.75,
+   "d": 5.0,
+   "h": 0.2,
+   "dx": 0.0,
+   "dy": -4.0,
+   "dz": 0.0,
+   "time": 1.6,
+   "open": "dropFloor",
+   "close": "lp:close5",
+   "color": "#9966ff"
+  },
+  {
+   "type": "area",
+   "x": 88.611,
+   "z": 27.361,
+   "y": 6.3,
+   "r": 2.5,
+   "h": 1.5,
+   "enter": "dropFloor"
+  },
+  {
+   "type": "timer",
+   "input": "operateRoundLift",
+   "wait": 4.48,
+   "output": "lp:close6"
+  },
+  {
+   "type": "door",
+   "x": 104.235,
+   "z": 27.358,
+   "y": 6.178,
+   "w": 6.649,
+   "d": 6.649,
+   "h": 0.408,
+   "dx": 0.0,
+   "dy": 4.0,
+   "dz": 0.0,
+   "time": 3.2,
+   "open": "operateRoundLift",
+   "close": "lp:close6",
+   "color": "#cc0099"
+  },
+  {
+   "type": "timer",
+   "input": "operateRoundLift",
+   "wait": 7.68,
+   "output": "operateRoundLift"
+  },
+  {
+   "type": "teleporter",
+   "x": 104.236,
+   "z": 27.361,
+   "y": 10.6,
+   "r": 3.5,
+   "angle": 135,
+   "goal": true,
+   "on": false,
+   "start": "operateRoundLift"
+  },
+  {
+   "type": "door",
+   "x": 72.674,
+   "z": 51.736,
+   "y": 7.9,
+   "w": 3.125,
+   "d": 7.5,
+   "h": 0.2,
+   "dx": 0.0,
+   "dy": 2.6,
+   "dz": 0.0,
+   "time": 3.2,
+   "open": "lift2Step",
+   "close": "lowerLift2",
+   "color": "#cc0099"
+  },
+  {
+   "type": "area",
+   "x": 72.674,
+   "z": 51.736,
+   "y": 8.1,
+   "r": 3.75,
+   "h": 1.5,
+   "enter": "lift2Step"
+  },
+  {
+   "type": "timer",
+   "input": "lift2Step",
+   "wait": 4.224,
+   "output": "lowerLift2"
+  },
+  {
+   "type": "and",
+   "inputs": [
+    "lowerPlatform"
+   ],
+   "output": "lowerLift2"
+  },
+  {
+   "type": "door",
+   "x": 47.985,
+   "z": 16.733,
+   "y": 10.578,
+   "w": 6.649,
+   "d": 6.649,
+   "h": 0.408,
+   "dx": 0.0,
+   "dy": 5.0,
+   "dz": 0.0,
+   "time": 6.4,
+   "open": "timeOut",
+   "close": "lowerPlatform",
+   "opened": true,
+   "color": "#cc0099"
+  },
+  {
+   "type": "area",
+   "x": 47.984,
+   "z": 16.733,
+   "y": 11.0,
+   "r": 3.325,
+   "h": 1.5,
+   "enter": "sayYeah"
+  },
+  {
+   "type": "timer",
+   "input": "lowerPlatform",
+   "wait": 60.0,
+   "output": "timeOut"
+  },
+  {
+   "type": "and",
+   "inputs": [
+    "sayYeah"
+   ],
+   "output": "operateRoundLift"
+  },
+  {
+   "type": "door",
+   "x": 33.49,
+   "z": 17.361,
+   "y": 1.384,
+   "w": 0.5,
+   "d": 0.707,
+   "h": 0.832,
+   "hit": "lp:switch7",
+   "color": "#cc0099"
+  },
+  {
+   "type": "switch",
+   "input": "lp:switch7",
+   "state": true,
+   "sendOn": "timeOut",
+   "sendOff": "lowerPlatform",
+   "setOn": "timeOut"
+  },
+  {
+   "type": "zone",
+   "x": 27.674,
+   "z": 17.361,
+   "y": 0.0,
+   "w": 4.375,
+   "d": 1.25,
+   "h": 2.5,
+   "push": [
+    -36.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "type": "structure",
+   "x": 33.92,
+   "z": 17.36,
+   "y": 2.5,
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.8,
+   "shield": 2,
+   "kill": "lowerPlatform",
+   "color": "#e8c547"
+  },
+  {
+   "type": "text",
+   "input": "lowerPlatform",
+   "text": "The round platform is down. You have a minute to step onto it, up the ramps past the swinging bridge.",
+   "once": true
+  },
+  {
+   "type": "text",
+   "input": "sayYeah",
+   "text": "Now the exit: back down and over the plank beside the trap floor, then up to the round lift.",
+   "once": true
+  }
+ ],
+ "arena": {
+  "min": [
+   -27.0,
+   -30.1
+  ],
+  "max": [
+   156.8,
+   95.5
+  ]
+ },
+ "source": {
+  "tool": "levelport",
+  "file": "Avara 1.0.1",
+  "level": "TrC2",
+  "pict": {
+   "id": 144,
+   "name": "Training2",
+   "sha256": "b7dd4a83595e1a944c32fbc7bc8dd5592391a5cb6d8d55cebd9f2f49b5f89b99"
+  },
+  "seed": 1,
+  "note": "Juri Munkki's level from the single-player set of the original Avara 1.0.1 application (Ambrosia Software, 1996); see NOTICES.md. Shipped with the game."
+ },
+ "route": [
+  [
+   27,
+   0,
+   12.36
+  ],
+  [
+   40,
+   4.2,
+   12.4
+  ],
+  [
+   50,
+   4.2,
+   17.36
+  ],
+  [
+   64,
+   4.2,
+   17.36
+  ],
+  [
+   74,
+   4.9,
+   17.36
+  ],
+  [
+   79,
+   5.6,
+   22
+  ],
+  [
+   84,
+   6.3,
+   27
+  ],
+  [
+   84,
+   7.3,
+   38
+  ],
+  [
+   84,
+   7.3,
+   43
+  ],
+  [
+   84.5,
+   7.9,
+   46.4
+  ],
+  [
+   80,
+   9.1,
+   45
+  ],
+  [
+   74,
+   10.8,
+   44.6
+  ],
+  [
+   68,
+   11.2,
+   46
+  ],
+  [
+   66,
+   11.2,
+   47
+  ],
+  [
+   58.3,
+   11.2,
+   46
+  ],
+  [
+   52.7,
+   11.2,
+   40
+  ],
+  [
+   45.5,
+   11.2,
+   36.7
+  ],
+  [
+   41.5,
+   11.2,
+   37
+  ],
+  [
+   40.8,
+   11.2,
+   33
+  ],
+  [
+   40.8,
+   11.2,
+   30
+  ],
+  [
+   45.8,
+   11.2,
+   24
+  ],
+  [
+   48,
+   11,
+   16.7
+  ],
+  [
+   45.8,
+   11.2,
+   21
+  ],
+  [
+   45.8,
+   11.2,
+   28
+  ],
+  [
+   42,
+   11.2,
+   31
+  ],
+  [
+   40.8,
+   11.2,
+   33
+  ],
+  [
+   41.5,
+   11.2,
+   37
+  ],
+  [
+   45.5,
+   11.2,
+   36.7
+  ],
+  [
+   50,
+   11.2,
+   37.6
+  ],
+  [
+   52.7,
+   11.2,
+   40
+  ],
+  [
+   58.3,
+   11.2,
+   46
+  ],
+  [
+   66,
+   11.2,
+   47
+  ],
+  [
+   68,
+   11.2,
+   46
+  ],
+  [
+   74,
+   10.8,
+   44.6
+  ],
+  [
+   80,
+   9.1,
+   45
+  ],
+  [
+   85,
+   7.9,
+   46
+  ],
+  [
+   84,
+   7.3,
+   40
+  ],
+  [
+   84,
+   6.3,
+   32
+  ],
+  [
+   84,
+   6.3,
+   23.7
+  ],
+  [
+   92,
+   6.3,
+   23.7
+  ],
+  [
+   95,
+   6.3,
+   25.8
+  ],
+  [
+   96,
+   6.6,
+   27.36
+  ],
+  [
+   100,
+   9.8,
+   27.36
+  ],
+  [
+   104.24,
+   10.6,
+   27.36
+  ]
+ ]
+}

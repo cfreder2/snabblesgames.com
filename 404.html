@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found · Snabbles Games</title>
+<meta name="robots" content="noindex">
+<script>
+// GitHub Pages has one 404 page for the whole site. An Avara Next game link
+// (/arcade/avara-next/<name>, the room key after #) goes to the game's own link page.
+(function () {
+  var m = location.pathname.match(/^\/arcade\/avara-next\/([A-Za-z0-9-]+)\/?$/);
+  if (m) location.replace("/arcade/avara-next/404.html?l=" + encodeURIComponent(m[1]) + location.hash);
+})();
+</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#100f18">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Snabbles Games, home"><img class="px" src="/img/brand/snabbles-compact-2x.png" width="466" height="64" alt="Snabbles Games"></a>
+    <nav><a href="/#games">Games</a><a class="wide" href="/devlog/">Dev log</a><a class="wide" href="/#contact">Contact</a></nav>
+  </div>
+</header>
+
+<main class="wrap doc" style="padding:48px 24px 72px">
+  <h1>Page not found</h1>
+  <p class="lead">There's nothing at this address. Try the <a href="/">home page</a> or the <a href="/games/">games</a>.</p>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://avara-next-relay.avara-next-relay.workers.dev; media-src 'self' data: blob: https://avara-next-relay.avara-next-relay.workers.dev; connect-src 'self' data: blob: https://avara-next-relay.avara-next-relay.workers.dev wss://avara-next-relay.avara-next-relay.workers.dev; worker-src 'self' blob:; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; manifest-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avara Next: levels</title>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<style>
+  /* The start screen's look (look/menu.css): dark glass, sodium amber for focus and the main action. */
+  :root { --amber: #ffe9a6; --ink: #070a0e; --text: #efece4; --muted: #a8b2b6; --dim: #66727a; --line: #d6dfe03d; --fill: #0b131acc; --glass: #070b10e0; --c: 12px; --cut: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c)); --bad: #ff8f7a; --good: #9be3a8; }
+  * { box-sizing: border-box; }
+  html { background: #050608; }
+  body { margin: 0; min-height: 100vh; background: radial-gradient(120% 70vh at 70% 0%, #1d2228 0%, #0b0e12 60%, #050608 100%) no-repeat; color: var(--text); font: 400 17px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 72rem; margin: 0 auto; padding: 2.2rem clamp(1rem, 4vw, 3rem) 5rem; }
+  header { display: flex; align-items: flex-end; gap: 1.5rem; flex-wrap: wrap; }
+  h1 { margin: 0; font-size: clamp(40px, 4.4vw, 72px); line-height: 0.92; font-weight: 800; letter-spacing: -0.035em; text-transform: uppercase; color: #f5f2ea; }
+  h1::after { content: ""; display: block; width: 56px; height: 5px; margin-top: 0.2em; background: var(--amber); clip-path: polygon(0 0, 100% 0, calc(100% - 5px) 100%, 0 100%); }
+  h2 { margin: 0 0 0.4em; font-size: 1.25em; }
+  h3 { margin: 1.6em 0 0.4em; font: 600 0.78em/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.18em; text-transform: uppercase; color: var(--amber); }
+  a { color: var(--amber); }
+  p { margin: 0.5em 0; }
+  .muted { color: var(--muted); }
+  .small { font-size: 0.88em; }
+  .who { margin-left: auto; display: flex; gap: 0.6em; align-items: center; color: var(--muted); }
+  .back { color: var(--muted); text-decoration: none; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.85em; }
+  .back:hover, .back:focus { color: var(--amber); }
+  /* Chamfered controls. */
+  button, .btn { position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 0.5em; min-height: 2.4em; margin: 0; border: 0; padding: 0 1em; font: 700 0.82em/1 system-ui, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text); background: var(--line); clip-path: var(--cut); cursor: pointer; text-decoration: none; --c: 8px; }
+  button::before, .btn::before { content: ""; position: absolute; inset: 1px; z-index: -1; background: var(--fill); clip-path: var(--cut); }
+  button:is(:hover, :focus-visible), .btn:is(:hover, :focus-visible) { background: var(--amber); outline: none; }
+  button.primary, .btn.primary { background: var(--amber); color: var(--ink); }
+  button.primary::before, .btn.primary::before { background: var(--amber); }
+  button.bad { color: var(--bad); }
+  button:disabled { opacity: 0.45; cursor: default; background: var(--line); }
+  input, select { font: inherit; color: var(--text); background: #0b131a; border: 1px solid #d6dfe055; padding: 0.45em 0.6em; min-height: 2.4em; }
+  input:focus, select:focus { outline: 2px solid var(--amber); outline-offset: -1px; }
+  /* Tabs. */
+  nav.tabs { display: flex; gap: 0.4em; margin: 2rem 0 1.2rem; border-bottom: 1px solid var(--line); }
+  nav.tabs button { --c: 0px; background: none; min-height: 2.8em; font-size: 0.86em; color: var(--muted); border-bottom: 3px solid transparent; }
+  nav.tabs button::before { display: none; }
+  nav.tabs button[aria-selected="true"] { color: var(--amber); border-bottom-color: var(--amber); }
+  nav.tabs button:is(:hover, :focus-visible) { color: var(--text); background: none; }
+  /* Panels and rows. */
+  .panel { --c: 16px; position: relative; isolation: isolate; padding: 1.1em 1.3em; background: #d6dfe030; clip-path: var(--cut); }
+  .panel::before { content: ""; position: absolute; inset: 1px; z-index: -1; background: var(--glass); clip-path: var(--cut); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1rem; }
+  .card { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+  .card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #0b131a; }
+  .card .body { padding: 0.8em 1em 1em; display: flex; flex-direction: column; gap: 0.35em; flex: 1; }
+  .card .title { font-weight: 700; font-size: 1.08em; }
+  .card .line { color: var(--muted); font-size: 0.92em; flex: 1; }
+  .card .meta { font: 600 0.72em/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); }
+  .card .acts { display: flex; gap: 0.5em; margin-top: 0.5em; align-items: center; }
+  .card .acts .report { margin-left: auto; background: none; color: var(--dim); font-size: 0.72em; padding: 0 0.3em; }
+  .card .acts .report::before { display: none; }
+  .card .acts .report:is(:hover, :focus-visible) { color: var(--bad); background: none; }
+  .card.hi { outline: 2px solid var(--amber); }
+  table { width: 100%; border-collapse: collapse; }
+  td, th { text-align: left; padding: 0.7em 0.6em; border-bottom: 1px solid #d6dfe022; vertical-align: middle; }
+  th { font: 600 0.72em/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); font-weight: 600; }
+  td .name { font-weight: 700; }
+  td .file { color: var(--dim); font-size: 0.8em; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  td.acts > div { display: flex; flex-wrap: wrap; gap: 0.4em; justify-content: flex-end; }
+  .chip { display: inline-block; padding: 0.1em 0.55em; font: 600 0.72em/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.1em; text-transform: uppercase; border: 1px solid currentColor; color: var(--dim); white-space: nowrap; }
+  .chip.pub { color: var(--good); }
+  .chip.changed { color: var(--amber); }
+  .row { display: flex; gap: 0.6em; flex-wrap: wrap; align-items: center; }
+  .msg { min-height: 1.4em; margin: 0.8em 0 0; color: var(--muted); }
+  .msg.bad { color: var(--bad); }
+  .box { position: relative; background: #0b131a; border: 1px solid #d6dfe033; padding: 0.9em 1em; margin: 0.6em 0 1em; }
+  .box pre { margin: 0; white-space: pre-wrap; word-break: break-word; font: 14px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--text); }
+  .box { padding-right: 6.5em; } /* room for Copy: it never covers the text */
+  .box button { position: absolute; top: 0.5em; right: 0.5em; }
+  .card .meta.ai { color: var(--muted); letter-spacing: 0.08em; }
+  footer.made { margin: 3rem 0 1rem; color: var(--dim); font-size: 0.82em; }
+  code { background: #0b131a; border: 1px solid #d6dfe033; padding: 0.05em 0.35em; font-size: 0.9em; }
+  ul { padding-left: 1.2em; }
+  li { margin: 0.3em 0; }
+  /* The clip of the whole loop (media/agent-loop.*, tools/promo/record.mjs): muted and looping;
+     with reduced motion it waits on its poster behind a play button. */
+  .promo { position: relative; max-width: 48rem; margin: 0 0 1.4rem; --c: 16px; clip-path: var(--cut); background: #0b131a; aspect-ratio: 16 / 9; }
+  .promo video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .promo .toggle { position: absolute; right: 0.8em; bottom: 0.8em; }
+  .promo .toggle.big { right: 50%; bottom: 50%; transform: translate(50%, 50%); min-height: 3.2em; padding: 0 1.6em; font-size: 0.95em; background: var(--amber); color: var(--ink); }
+  .promo .toggle.big::before { background: var(--amber); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div><a class="back" href="look/">← Back to the game</a><h1>Levels</h1></div>
+    <div class="who" id="who"></div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="community" aria-selected="true">Community</button>
+    <button role="tab" data-tab="mine" aria-selected="false">Your levels</button>
+    <button role="tab" data-tab="agent" aria-selected="false">Connect your agent</button>
+  </nav>
+
+  <section id="tab-community" role="tabpanel">
+    <p class="muted">Levels other players built and published. Play one alone with bots, or host it and send friends the invite. See something that breaks the <a href="rules.html">rules</a>? Report it (sign in first).</p>
+    <div class="cards" id="community"><p class="muted">Loading…</p></div>
+  </section>
+
+  <section id="tab-mine" role="tabpanel" hidden>
+    <div id="mine-out" hidden>
+      <p>Sign in to see and manage your levels. Levels are built by your AI agent with the level tools (see Connect your agent), or by hand in the editor.</p>
+      <p><label class="small"><input type="checkbox" id="agree"> I agree to the <a href="terms.html">terms</a> and the <a href="rules.html">community rules</a>.</label></p>
+      <p><button class="primary" data-act="sign-in">Sign in with Google</button></p>
+      <p class="muted small">Only your first name is kept, not your email, and nobody else sees it. <a href="https://snabblesgames.com/privacy/">Privacy policy</a></p>
+    </div>
+    <div id="mine-elsewhere" hidden>
+      <p>This copy of the game is for playing. To build and publish levels, sign in on the game's own site: use <strong>Sign in on the game's site</strong> at the top.</p>
+    </div>
+    <div id="mine-in" hidden>
+      <div class="panel">
+        <h2>New level</h2>
+        <div class="row">
+          <input id="new-title" maxlength="40" placeholder="Name" aria-label="Name of the new level">
+          <select id="new-from" aria-label="Start from">
+            <option value="">An empty arena</option>
+            <option value="coldstorage">A copy of Cold Storage</option>
+            <option value="gullet">A copy of The Gullet</option>
+          </select>
+          <button class="primary" data-act="new">Make it and open the editor</button>
+        </div>
+      </div>
+      <h3>Your levels</h3>
+      <table>
+        <thead><tr><th>Level</th><th>Mode</th><th>Size</th><th>Changed</th><th>Published</th><th></th></tr></thead>
+        <tbody id="mine"></tbody>
+      </table>
+      <p class="muted small" id="mine-empty" hidden>No levels yet. Make one above, or ask your agent to build one.</p>
+    </div>
+    <p class="msg" id="msg" role="status"></p>
+  </section>
+
+  <section id="tab-agent" role="tabpanel" hidden>
+    <figure class="promo" id="promo">
+      <video muted loop playsinline preload="metadata" poster="media/agent-loop-poster.png" aria-label="A 30-second clip: the text below pasted into an agent, the agent building a level live in the editor, bots playtesting it, then playing it">
+        <source src="media/agent-loop.webm" type="video/webm">
+        <source src="media/agent-loop.mp4" type="video/mp4">
+      </video>
+      <button class="toggle" type="button" hidden>Pause</button>
+    </figure>
+    <p>One way to build a level is with an AI agent. Give your agent the text below, followed by a description of the level you want. It connects to the Avara Next level tools, builds the level in your account, plays it in its browser to check it, and can host it for friends or publish it when you say so.</p>
+    <h3>Give this to your agent</h3>
+    <div class="box"><pre id="brief"></pre><button data-copy="brief">Copy</button></div>
+    <h3>If your agent can't connect by itself</h3>
+    <p>The level tools are an MCP server at:</p>
+    <div class="box"><pre id="url"></pre><button data-copy="url">Copy</button></div>
+    <ul>
+      <li><strong>Claude</strong> (claude.ai or the desktop app): Settings → Connectors → Add custom connector. Name it Avara Next levels and paste the address.</li>
+      <li><strong>Claude Code:</strong> <code id="cc"></code>, then <code>/mcp</code> to sign in.</li>
+      <li><strong>Other agents:</strong> any agent that can add a remote MCP server with sign-in.</li>
+    </ul>
+    <p>The first time, you sign in with Google and allow your agent to build levels for you. Levels your agent makes show up under Your levels.</p>
+    <h3>Rules</h3>
+    <ul>
+      <li>A level holds at most 2 MB in all, its picture included. An account keeps up to 25 levels.</li>
+      <li>Shaders are formulas, never code. make_sound makes new sounds; textures, meshes and recorded sounds are the built-in ones.</li>
+      <li>Nothing hateful, sexual or cruel, nothing that flashes or strobes, and nothing that copies someone else's work. Your first published levels are checked by a person before they appear; published levels are checked every day and taken down if they break the <a href="rules.html">community rules</a>.</li>
+      <li>You keep the rights to what you build. Publishing gives us a licence to host it and let people play it: see the <a href="terms.html">terms</a>.</li>
+    </ul>
+  </section>
+  <footer class="made">Avara Next's code and levels are built with AI agents (Claude) directed by Snabbles Games; the HECTOR models and sounds are Juri Munkki's originals from Avara (MIT). Community levels are made by players, with their own AI agents or by hand in the editor.</footer>
+</main>
+<footer class="muted small" style="max-width:72rem;margin:0 auto;padding:0 clamp(1rem,4vw,3rem) 2rem"><a href="terms.html">Terms</a> · <a href="rules.html">Community rules</a> · <a href="terms.html#copyright">Copyright and takedown</a> · <a href="https://snabblesgames.com/privacy/">Privacy policy</a></footer>
+<script type="module" src="./levels.js"></script>
+</body>
+</html>

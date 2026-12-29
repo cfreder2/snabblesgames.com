@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://avara-next-relay.avara-next-relay.workers.dev; media-src 'self' data: blob: https://avara-next-relay.avara-next-relay.workers.dev; connect-src 'self' data: blob: https://avara-next-relay.avara-next-relay.workers.dev wss://avara-next-relay.avara-next-relay.workers.dev; worker-src 'self' blob:; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; manifest-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level check · Avara Next</title>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<style>
+  body { font: 15px/1.5 system-ui, sans-serif; background: #0d1117; color: #e6edf3; max-width: 52rem; margin: 2rem auto; padding: 0 1.2rem; }
+  h1 { font-size: 1.3rem; margin: 0 0 .3rem; }
+  h2 { font-size: 1.05rem; margin: 1.4rem 0 .4rem; }
+  #state { color: #9fb3c8; margin: 0 0 1rem; }
+  #state.on { color: #7ee2a8; }
+  #state.off { color: #ffb3a7; }
+  button { font: inherit; background: #1f6feb; color: #fff; border: 0; border-radius: 6px; padding: .4rem .9rem; cursor: pointer; }
+  button:disabled { background: #30363d; color: #8b949e; cursor: default; }
+  ul { margin: .2rem 0; padding-left: 1.3rem; }
+  li.error { color: #ffb3a7; }
+  li.warning { color: #f2cc60; }
+  pre { background: #161b22; padding: .8rem; border-radius: 6px; overflow-x: auto; white-space: pre-wrap; font-size: 13px; }
+  .dim { color: #8b949e; }
+</style>
+</head>
+<body>
+<h1 id="title">Level check</h1>
+<p id="state">Connecting…</p>
+<p><button id="run" disabled>Run a check now</button> <span class="dim" id="busy"></span></p>
+<div id="out"><p class="dim">No result yet.</p></div>
+<script type="module" src="./check.js"></script>
+</body>
+</html>

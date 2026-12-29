@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-RrJYv1mWhbak870VYdHDAD96NLJQD9TEJE5tx3F+atM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://avara-next-relay.avara-next-relay.workers.dev; media-src 'self' data: blob: https://avara-next-relay.avara-next-relay.workers.dev; connect-src 'self' data: blob: https://avara-next-relay.avara-next-relay.workers.dev wss://avara-next-relay.avara-next-relay.workers.dev; worker-src 'self' blob:; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; manifest-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avara Next level editor</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": {
+  "three": "./vendor/three/three.module.js",
+  "three/addons/": "./vendor/three/addons/"
+} }</script>
+</head>
+<body>
+<header id="bar">
+  <select id="level-pick" title="Level"></select>
+  <button id="new-level" title="New level">New</button>
+  <span class="sep"></span>
+  <div class="seg" id="modes">
+    <button data-mode="select" class="on" title="Select (1)">Select</button>
+    <button data-mode="translate" title="Move (2)">Move</button>
+    <button data-mode="rotate" title="Turn (3)">Turn</button>
+    <button data-mode="scale" title="Size (4)">Size</button>
+  </div>
+  <label class="snap" title="Snap moves to this step (metres)">Snap <input id="snap" type="number" value="0.5" min="0" step="0.25"></label>
+  <span class="sep"></span>
+  <button id="undo" title="Undo (Cmd/Ctrl+Z)">Undo</button>
+  <button id="redo" title="Redo (Shift+Cmd/Ctrl+Z)">Redo</button>
+  <span class="sep"></span>
+  <div class="seg" id="views">
+    <button data-view="persp" class="on" title="Fly (P)">Fly</button>
+    <button data-view="top" title="Top (T)">Top</button>
+  </div>
+  <button id="frame" title="Frame selection (F)">Frame</button>
+  <button id="measure" title="Measure distance and line of sight between two points (M)">Measure</button>
+  <span class="grow"></span>
+  <button id="check" title="Run the harness: loads it as the game does, bots play it">Check</button>
+  <button id="look" title="The game's renderer from this camera">Game look</button>
+  <button id="play" class="primary" title="Play this level in the game (god mode)">Play</button>
+</header>
+
+<aside id="left">
+  <div class="tabs"><button data-tab="outline" class="on">Things</button><button data-tab="add">Add</button><button data-tab="library">Library</button></div>
+  <section id="outline" class="tab on">
+    <input id="search" type="search" placeholder="Search by id, type, name, signal…">
+    <div id="tree"></div>
+  </section>
+  <section id="add" class="tab">
+    <h4>Boxes and meshes</h4><div class="palette" id="pal-basic"></div>
+    <h4>Objects</h4><div class="palette" id="pal-objects"></div>
+    <h4>Logic (no position)</h4><div class="palette" id="pal-logic"></div>
+    <h4>Set pieces</h4><div class="palette" id="pal-patterns"></div>
+    <h4>Stairs and ramps</h4>
+    <div id="builders">
+      <div class="row"><label class="inline">up toward <select id="b-toward"><option>+x</option><option>-x</option><option>+z</option><option selected>-z</option></select></label><label class="inline">width <input id="b-width" type="number" value="4" step="0.5"></label></div>
+      <div class="row"><label class="inline">steps <input id="b-count" type="number" value="6" min="1" max="100" step="1"></label><label class="inline">rise <input id="b-rise" type="number" value="0.5" step="0.1" title="2.0 or less: every hull climbs it"></label><label class="inline">depth <input id="b-run" type="number" value="1" step="0.25"></label></div>
+      <div class="row"><button data-build="stairs">Stairs here</button></div>
+      <div class="row"><label class="inline">length <input id="b-length" type="number" value="10" step="0.5"></label><label class="inline">height <input id="b-height" type="number" value="3" step="0.5"></label><label class="inline">step <input id="b-step" type="number" value="0.5" step="0.1" title="0.5 is walked without jumping"></label></div>
+      <div class="row"><button data-build="ramp">Ramp here</button></div>
+      <p class="dim">Built where the middle of the view meets the ground.</p>
+    </div>
+  </section>
+  <section id="library" class="tab"></section>
+</aside>
+
+<main id="view">
+  <div id="canvas-wrap"></div>
+  <div id="hud">
+    <div id="hint">WASD/QE fly (Shift fast), right-drag looks · 1–4 pick the tool · Alt-drag orbits · wheel dollies · middle-drag pans · click picks, Shift adds · F frames</div>
+    <div id="coords"></div>
+  </div>
+  <div id="measure-out" hidden></div>
+  <div id="toast"></div>
+</main>
+
+<aside id="right">
+  <div class="tabs"><button data-tab="inspect" class="on">Properties</button><button data-tab="logic">Logic</button><button data-tab="notes">Notes <span id="note-count"></span></button><button data-tab="checks">Check</button></div>
+  <section id="inspect" class="tab on"></section>
+  <section id="logic" class="tab"></section>
+  <section id="notes" class="tab">
+    <div class="row"><button id="add-note">Pin a note</button><label><input type="checkbox" id="show-resolved"> resolved</label></div>
+    <div id="note-list"></div>
+  </section>
+  <section id="checks" class="tab"><div id="check-out"><p class="dim">Check runs the game's own loader and a bot playtest.</p></div></section>
+</aside>
+
+<footer id="status"><span id="st-level"></span><span id="st-sel"></span><span class="grow"></span><span id="st-sync"></span></footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-zGLm/micKgBSzgngHNtcll6Cx98lEIonaNe4VdGwAzQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://avara-next-relay.avara-next-relay.workers.dev; media-src 'self' data: blob: https://avara-next-relay.avara-next-relay.workers.dev; connect-src 'self' data: blob: https://avara-next-relay.avara-next-relay.workers.dev wss://avara-next-relay.avara-next-relay.workers.dev; worker-src 'self' blob:; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; manifest-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avara Next</title>
+<style>
+  /* The game's own look (web/look/menu.css): dark glass, chamfered corners, sodium amber. */
+  html, body { margin: 0; min-height: 100%; color: #efece4; font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  body { background: radial-gradient(120% 90% at 70% 60%, #1d2228 0%, #0b0e12 55%, #050608 100%) fixed; }
+  body::before { content: ""; position: fixed; inset: 0; background: repeating-linear-gradient(115deg, transparent 0 46px, #ffffff05 46px 47px); pointer-events: none; }
+  main { position: relative; max-width: 30rem; margin: 0 auto; padding: 14vh 1.5rem 3rem; }
+  .logo { margin: 0 0 1.4rem; font-size: clamp(40px, 8vw, 64px); line-height: 0.92; font-weight: 800; letter-spacing: -0.035em; text-transform: uppercase; color: #f5f2ea; }
+  .logo a { color: inherit; text-decoration: none; }
+  .logo::after { content: ""; display: block; width: 56px; height: 5px; margin-top: 0.2em; background: #ffe9a6; clip-path: polygon(0 0, 100% 0, calc(100% - 5px) 100%, 0 100%); }
+  .panel { --c: 16px; position: relative; isolation: isolate; padding: 1.3rem 1.5rem 1.5rem; background: #d6dfe030; clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c)); }
+  .panel::before { content: ""; position: absolute; inset: 1px; z-index: -1; background: #070b10e0; clip-path: inherit; }
+  .panel::after { content: ""; position: absolute; top: 0; left: var(--c); right: 0; height: 1px; background: #ffe9a680; }
+  h1 { font-size: 1.35rem; margin: 0 0 0.4rem; font-weight: 700; }
+  p { margin: 0 0 1rem; color: #a8b2b6; }
+  a { color: #ffe9a6; }
+  form { display: none; margin-top: 1.2rem; }
+  .lbl, legend { display: block; font: 600 0.72rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.18em; text-transform: uppercase; color: #a8b2b6; margin: 0 0 0.5rem; padding: 0; }
+  input[type=text] { box-sizing: border-box; width: 100%; font: inherit; font-size: 1.15rem; font-weight: 700; color: inherit; background: #0b131a; border: 1px solid #d6dfe03d; padding: 0.5rem 0.7rem; outline: none; }
+  input[type=text]:focus { border-color: #ffe9a6; box-shadow: 0 0 0 1px #ffe9a6; }
+  fieldset { border: 0; padding: 0; margin: 1.2rem 0 0; display: none; }
+  .teams { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .teams label { flex: 1 1 8rem; display: flex; align-items: center; gap: 0.5rem; background: #0b131a; border: 1px solid #d6dfe03d; padding: 0.5rem 0.7rem; cursor: pointer; }
+  .teams label:has(input:checked) { border-color: #ffe9a6; }
+  .teams input { accent-color: #ffe9a6; }
+  .dot { width: 0.8rem; height: 0.8rem; flex: none; }
+  button { --c: 10px; width: 100%; margin-top: 1.4rem; min-height: 3rem; font: inherit; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #070a0e; background: #ffe9a6; border: 0; cursor: pointer;
+    clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c)); }
+  button:disabled { opacity: 0.6; cursor: default; }
+  footer { margin-top: 2rem; color: #66727a; font-size: 0.8rem; }
+</style>
+</head>
+<body>
+<main>
+  <div class="logo"><a id="home" href="./">Avara Next</a></div>
+  <section class="panel">
+  <h1 id="head">Finding the game…</h1>
+  <p id="note"></p>
+  <form id="join" autocomplete="off">
+    <label class="lbl" for="callsign">Your callsign</label>
+    <input id="callsign" type="text" maxlength="16" spellcheck="false">
+    <fieldset id="team">
+      <legend>Team</legend>
+      <div class="teams">
+        <label><input type="radio" name="team" value="" checked> Fewer people</label>
+        <label><input type="radio" name="team" value="1"><span class="dot" style="background:#5fb4ff"></span> Cobalt</label>
+        <label><input type="radio" name="team" value="2"><span class="dot" style="background:#ff6a4d"></span> Ember</label>
+      </div>
+    </fieldset>
+    <button id="go" type="submit">Join</button>
+  </form>
+  </section>
+  <footer>Code and levels built with AI agents (Claude) directed by Snabbles Games; the HECTOR models and sounds are Juri Munkki's originals from Avara (MIT).</footer>
+</main>
+<script type="module">
+// A game's link (cfreder2.github.io/avara-next/<name>; the site's 404 page, and the dev
+// server's answer to /<name>): asks the lobby (relay/lobby.js) where the game is, asks for
+// a callsign and, in a team mode, a team, and goes there.
+// A host whose 404 page is one for its whole site (GitHub Pages on snabblesgames.com) sends
+// <path>/<name> here as <path>/404.html?l=<name>, the hash kept.
+const parts = location.pathname.split("/").filter(Boolean);
+const last = parts.pop() ?? "";
+const name = ((last === "404.html" && new URLSearchParams(location.search).get("l")) || last).toLowerCase().replace(/[^a-z0-9-]/g, "");
+const base = "/" + parts.map((p) => p + "/").join("");
+const $ = (id) => document.getElementById(id);
+const head = $("head"), note = $("note"), form = $("join"), box = $("callsign");
+const game = `${base}web/look/`;
+// This page is also the site's 404 page, at any depth: its links and icon go from the site's root.
+$("home").href = game;
+document.head.insertAdjacentHTML("beforeend", `<link rel="icon" href="${base}web/favicon.svg" type="image/svg+xml">`);
+const { lobby } = await import(`${base}web/net.js`);
+const gone = (why) => {
+  head.textContent = why;
+  note.innerHTML = `<a href="${game}">Play Avara Next</a>`;
+};
+// The game's own key for it (web/look/menu.js); the start screen won't ask again.
+const CALLSIGN = "avaraNext.callsign";
+const clean = (s) => String(s ?? "").replace(/[\u0000-\u001f<>]/g, "").replace(/\s+/g, " ").trim().slice(0, 16);
+let saved = "";
+try { saved = clean(localStorage.getItem(CALLSIGN)); } catch { /* private mode */ }
+
+if (!name) gone("No game named here.");
+else {
+  try {
+    const { game: g } = await lobby(`/lobby/game/${encodeURIComponent(name)}`);
+    if (!g || !g.room || !g.level) gone(`Nobody is playing in ${name}'s game right now.`);
+    else if (!withSecret(g)) gone(`${name}'s game is on a level shared with friends: ask them for the whole invite link.`);
+    else ask(g);
+  } catch {
+    gone("Couldn't reach the game server. Try again in a moment.");
+  }
+}
+
+// A level hosted for friends: the lobby gives it without its secret (s-<id>), and the
+// host's invite link carries the secret after #. Puts it back; false if it's missing.
+function withSecret(g) {
+  if (!/^s-[0-9a-f]{64}$/.test(g.level)) return true;
+  const key = decodeURIComponent(location.hash.slice(1));
+  if (!/^[\w-]{16,64}$/.test(key)) return false;
+  g.level = `${g.level}-${key}`;
+  return true;
+}
+
+function ask(g) {
+  head.textContent = `Join ${name}'s game`;
+  // The lobby counts the people seated; a host still loading in isn't one yet.
+  const people = g.people > 0 ? `${g.people} ${g.people === 1 ? "person" : "people"} playing` : "just starting";
+  note.textContent = [g.title, g.mode, people].filter(Boolean).join(" · ");
+  box.value = saved;
+  box.placeholder = `Pilot ${10 + Math.floor(Math.random() * 90)}`;
+  if (g.teams > 0) $("team").style.display = "block";
+  form.style.display = "block";
+  box.focus();
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    $("go").disabled = true;
+    const callsign = clean(box.value) || box.placeholder;
+    try { localStorage.setItem(CALLSIGN, callsign); } catch { /* private mode */ }
+    const team = g.teams > 0 ? form.elements.team.value : "";
+    try {
+      // The game may have moved on since this page opened: ask where it is now.
+      const { game: now } = await lobby(`/lobby/game/${encodeURIComponent(name)}`);
+      const at = now?.room && withSecret(now) ? now : g;
+      // Over: the next match under the same name.
+      const room = at.done ? (await lobby("/lobby/next", { name })).room : at.room;
+      location.replace(`${game}?level=${encodeURIComponent(at.level)}&match=${encodeURIComponent(room)}&game=${encodeURIComponent(name)}${at.shown ? "" : "&private"}${team ? `&team=${team}` : ""}&play`);
+    } catch {
+      $("go").disabled = false;
+      note.textContent = "Couldn't reach the game server. Try again in a moment.";
+    }
+  });
+}
+</script>
+</body>
+</html>

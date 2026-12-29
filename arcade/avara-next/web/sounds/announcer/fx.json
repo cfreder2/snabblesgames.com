@@ -1,0 +1,13 @@
+{
+ "pitch": 1.5,
+ "stutter": 0,
+ "glitch": 0.12,
+ "jump": 2,
+ "robot": 0.18,
+ "robotHz": 140,
+ "metal": 0.5,
+ "tv": 0.25,
+ "echo": 0.12,
+ "room": 0.4,
+ "crunch": 0.1
+}

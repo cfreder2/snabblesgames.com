@@ -1,0 +1,1466 @@
+{
+ "name": "Training Grounds",
+ "kind": "mission",
+ "designer": "Juri Munkki",
+ "message": "This training mission introduces you to the HECTOR.\n\nCollect at least 5 ‘A’ markers along the course and enter the exit teleporter to complete the mission.",
+ "sky": "#2a4a63",
+ "horizon": "#c9d6c4",
+ "ground": "#3b4234",
+ "accent": "#ff6fb0",
+ "lights": {
+  "ambient": {
+   "i": 0.4,
+   "c": "#ffffff"
+  },
+  "dir": [
+   {
+    "i": 0.4,
+    "a": 20.0,
+    "b": 240.0,
+    "c": "#ffffff"
+   },
+   {
+    "i": 0.4,
+    "a": 40.0,
+    "b": 320.0,
+    "c": "#ffffff"
+   }
+  ]
+ },
+ "mission": {
+  "lives": 3,
+  "team": 1
+ },
+ "solids": [
+  {
+   "x": 85.208,
+   "z": 71.597,
+   "y": 0.0,
+   "w": 15.0,
+   "d": 5.0,
+   "h": 3.0,
+   "color": "#dddddd"
+  },
+  {
+   "x": 93.208,
+   "z": 65.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 2.5,
+   "color": "#dddddd"
+  },
+  {
+   "x": 93.208,
+   "z": 74.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 2.5,
+   "color": "#dddddd"
+  },
+  {
+   "x": 94.208,
+   "z": 65.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 1.667,
+   "color": "#dddddd"
+  },
+  {
+   "x": 94.208,
+   "z": 74.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 1.667,
+   "color": "#dddddd"
+  },
+  {
+   "x": 93.208,
+   "z": 66.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 3.75,
+   "color": "#dddddd"
+  },
+  {
+   "x": 93.208,
+   "z": 73.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 3.75,
+   "color": "#dddddd"
+  },
+  {
+   "x": 94.208,
+   "z": 66.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 3.333,
+   "color": "#dddddd"
+  },
+  {
+   "x": 94.208,
+   "z": 73.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 3.333,
+   "color": "#dddddd"
+  },
+  {
+   "x": 95.208,
+   "z": 66.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 2.917,
+   "color": "#dddddd"
+  },
+  {
+   "x": 95.208,
+   "z": 73.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 2.917,
+   "color": "#dddddd"
+  },
+  {
+   "x": 96.208,
+   "z": 66.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 0.833,
+   "color": "#dddddd"
+  },
+  {
+   "x": 96.208,
+   "z": 73.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 0.833,
+   "color": "#dddddd"
+  },
+  {
+   "x": 93.208,
+   "z": 67.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 4.583,
+   "color": "#dddddd"
+  },
+  {
+   "x": 93.208,
+   "z": 72.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 4.583,
+   "color": "#dddddd"
+  },
+  {
+   "x": 94.208,
+   "z": 67.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 4.167,
+   "color": "#dddddd"
+  },
+  {
+   "x": 94.208,
+   "z": 72.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 4.167,
+   "color": "#dddddd"
+  },
+  {
+   "x": 95.208,
+   "z": 67.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 3.75,
+   "color": "#dddddd"
+  },
+  {
+   "x": 95.208,
+   "z": 72.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 3.75,
+   "color": "#dddddd"
+  },
+  {
+   "x": 96.208,
+   "z": 67.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 2.917,
+   "color": "#dddddd"
+  },
+  {
+   "x": 96.208,
+   "z": 72.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 2.917,
+   "color": "#dddddd"
+  },
+  {
+   "x": 93.208,
+   "z": 68.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 5.0,
+   "color": "#dddddd"
+  },
+  {
+   "x": 93.208,
+   "z": 71.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 5.0,
+   "color": "#dddddd"
+  },
+  {
+   "x": 94.208,
+   "z": 68.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 4.583,
+   "color": "#dddddd"
+  },
+  {
+   "x": 94.208,
+   "z": 71.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 4.583,
+   "color": "#dddddd"
+  },
+  {
+   "x": 95.208,
+   "z": 68.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 4.167,
+   "color": "#dddddd"
+  },
+  {
+   "x": 95.208,
+   "z": 71.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 4.167,
+   "color": "#dddddd"
+  },
+  {
+   "x": 96.208,
+   "z": 68.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 3.333,
+   "color": "#dddddd"
+  },
+  {
+   "x": 96.208,
+   "z": 71.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 3.333,
+   "color": "#dddddd"
+  },
+  {
+   "x": 97.208,
+   "z": 68.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 1.667,
+   "color": "#dddddd"
+  },
+  {
+   "x": 97.208,
+   "z": 71.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 1.667,
+   "color": "#dddddd"
+  },
+  {
+   "x": 93.708,
+   "z": 70.347,
+   "y": 0.0,
+   "w": 2.0,
+   "d": 2.0,
+   "h": 5.0,
+   "color": "#dddddd"
+  },
+  {
+   "x": 95.208,
+   "z": 70.347,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 2.0,
+   "h": 4.583,
+   "color": "#dddddd"
+  },
+  {
+   "x": 96.208,
+   "z": 70.347,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 2.0,
+   "h": 3.75,
+   "color": "#dddddd"
+  },
+  {
+   "x": 97.208,
+   "z": 70.347,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 2.0,
+   "h": 2.5,
+   "color": "#dddddd"
+  },
+  {
+   "x": 75.208,
+   "z": 81.597,
+   "y": 0.0,
+   "w": 15.0,
+   "d": 15.0,
+   "h": 3.0,
+   "color": "#dddddd"
+  },
+  {
+   "x": 65.208,
+   "z": 71.597,
+   "y": 0.0,
+   "w": 15.0,
+   "d": 5.0,
+   "h": 3.0,
+   "color": "#dddddd"
+  },
+  {
+   "x": 56.208,
+   "z": 65.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 1.667,
+   "color": "#dddddd"
+  },
+  {
+   "x": 56.208,
+   "z": 74.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 1.667,
+   "color": "#dddddd"
+  },
+  {
+   "x": 57.208,
+   "z": 65.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 2.5,
+   "color": "#dddddd"
+  },
+  {
+   "x": 57.208,
+   "z": 74.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 2.5,
+   "color": "#dddddd"
+  },
+  {
+   "x": 54.208,
+   "z": 66.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 0.833,
+   "color": "#dddddd"
+  },
+  {
+   "x": 54.208,
+   "z": 73.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 0.833,
+   "color": "#dddddd"
+  },
+  {
+   "x": 55.208,
+   "z": 66.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 2.917,
+   "color": "#dddddd"
+  },
+  {
+   "x": 55.208,
+   "z": 73.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 2.917,
+   "color": "#dddddd"
+  },
+  {
+   "x": 56.208,
+   "z": 66.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 3.333,
+   "color": "#dddddd"
+  },
+  {
+   "x": 56.208,
+   "z": 73.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 3.333,
+   "color": "#dddddd"
+  },
+  {
+   "x": 57.208,
+   "z": 66.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 3.75,
+   "color": "#dddddd"
+  },
+  {
+   "x": 57.208,
+   "z": 73.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 3.75,
+   "color": "#dddddd"
+  },
+  {
+   "x": 54.208,
+   "z": 67.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 2.917,
+   "color": "#dddddd"
+  },
+  {
+   "x": 54.208,
+   "z": 72.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 2.917,
+   "color": "#dddddd"
+  },
+  {
+   "x": 55.208,
+   "z": 67.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 3.75,
+   "color": "#dddddd"
+  },
+  {
+   "x": 55.208,
+   "z": 72.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 3.75,
+   "color": "#dddddd"
+  },
+  {
+   "x": 56.208,
+   "z": 67.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 4.167,
+   "color": "#dddddd"
+  },
+  {
+   "x": 56.208,
+   "z": 72.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 4.167,
+   "color": "#dddddd"
+  },
+  {
+   "x": 57.208,
+   "z": 67.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 4.583,
+   "color": "#dddddd"
+  },
+  {
+   "x": 57.208,
+   "z": 72.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 4.583,
+   "color": "#dddddd"
+  },
+  {
+   "x": 53.208,
+   "z": 68.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 1.667,
+   "color": "#dddddd"
+  },
+  {
+   "x": 53.208,
+   "z": 71.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 1.667,
+   "color": "#dddddd"
+  },
+  {
+   "x": 54.208,
+   "z": 68.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 3.333,
+   "color": "#dddddd"
+  },
+  {
+   "x": 54.208,
+   "z": 71.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 3.333,
+   "color": "#dddddd"
+  },
+  {
+   "x": 55.208,
+   "z": 68.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 4.167,
+   "color": "#dddddd"
+  },
+  {
+   "x": 55.208,
+   "z": 71.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 4.167,
+   "color": "#dddddd"
+  },
+  {
+   "x": 56.208,
+   "z": 68.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 4.583,
+   "color": "#dddddd"
+  },
+  {
+   "x": 56.208,
+   "z": 71.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 4.583,
+   "color": "#dddddd"
+  },
+  {
+   "x": 57.208,
+   "z": 68.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 5.0,
+   "color": "#dddddd"
+  },
+  {
+   "x": 57.208,
+   "z": 71.847,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 1.0,
+   "h": 5.0,
+   "color": "#dddddd"
+  },
+  {
+   "x": 53.208,
+   "z": 70.347,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 2.0,
+   "h": 2.5,
+   "color": "#dddddd"
+  },
+  {
+   "x": 54.208,
+   "z": 70.347,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 2.0,
+   "h": 3.75,
+   "color": "#dddddd"
+  },
+  {
+   "x": 55.208,
+   "z": 70.347,
+   "y": 0.0,
+   "w": 1.0,
+   "d": 2.0,
+   "h": 4.583,
+   "color": "#dddddd"
+  },
+  {
+   "x": 56.708,
+   "z": 70.347,
+   "y": 0.0,
+   "w": 2.0,
+   "d": 2.0,
+   "h": 5.0,
+   "color": "#dddddd"
+  },
+  {
+   "x": 62.708,
+   "z": 99.097,
+   "y": 0.0,
+   "w": 2.5,
+   "d": 2.5,
+   "h": 1.5,
+   "color": "#dddddd"
+  },
+  {
+   "x": 87.708,
+   "z": 99.097,
+   "y": 0.0,
+   "w": 2.5,
+   "d": 2.5,
+   "h": 1.5,
+   "color": "#dddddd"
+  },
+  {
+   "x": 67.708,
+   "z": 94.097,
+   "y": 1.5,
+   "w": 10.0,
+   "d": 10.0,
+   "h": 1.0,
+   "color": "#dddddd"
+  },
+  {
+   "x": 82.708,
+   "z": 94.097,
+   "y": 1.5,
+   "w": 10.0,
+   "d": 10.0,
+   "h": 1.0,
+   "color": "#dddddd"
+  },
+  {
+   "x": 63.958,
+   "z": 100.347,
+   "y": 1.5,
+   "w": 7.5,
+   "d": 2.5,
+   "h": 1.0,
+   "color": "#dddddd"
+  },
+  {
+   "x": 61.458,
+   "z": 97.847,
+   "y": 1.5,
+   "w": 2.5,
+   "d": 2.5,
+   "h": 1.0,
+   "color": "#dddddd"
+  },
+  {
+   "x": 86.458,
+   "z": 100.347,
+   "y": 1.5,
+   "w": 7.5,
+   "d": 2.5,
+   "h": 1.0,
+   "color": "#dddddd"
+  },
+  {
+   "x": 88.958,
+   "z": 97.847,
+   "y": 1.5,
+   "w": 2.5,
+   "d": 2.5,
+   "h": 1.0,
+   "color": "#dddddd"
+  },
+  {
+   "x": 98.646,
+   "z": 153.16,
+   "y": 2.4,
+   "w": 3.125,
+   "d": 3.125,
+   "h": 0.1,
+   "color": "#aaaaaa"
+  },
+  {
+   "x": 109.271,
+   "z": 153.16,
+   "y": 4.9,
+   "w": 3.125,
+   "d": 3.125,
+   "h": 0.1,
+   "color": "#aaaaaa"
+  },
+  {
+   "x": 109.271,
+   "z": 145.66,
+   "y": 7.4,
+   "w": 3.125,
+   "d": 3.125,
+   "h": 0.1,
+   "color": "#aaaaaa"
+  },
+  {
+   "x": 43.958,
+   "z": 145.347,
+   "y": 0.0,
+   "w": 1.25,
+   "d": 1.25,
+   "h": 7.5,
+   "color": "#aaaaaa"
+  },
+  {
+   "x": 51.458,
+   "z": 152.847,
+   "y": 0.0,
+   "w": 1.25,
+   "d": 1.25,
+   "h": 7.5,
+   "color": "#aaaaaa"
+  },
+  {
+   "x": 77.708,
+   "z": 174.167,
+   "y": 0.0,
+   "w": 2.5,
+   "d": 2.639,
+   "h": 7.5,
+   "color": "#aaaaaa"
+  },
+  {
+   "x": 42.107,
+   "z": 264.061,
+   "y": 5.216,
+   "w": 18.65,
+   "d": 7.979,
+   "h": 9.481,
+   "color": "#aaaaaa"
+  },
+  {
+   "x": 34.583,
+   "z": 264.097,
+   "y": 0.0,
+   "w": 2.5,
+   "d": 2.5,
+   "h": 5.12,
+   "color": "#aaaaaa"
+  },
+  {
+   "x": 49.583,
+   "z": 264.097,
+   "y": 0.0,
+   "w": 2.5,
+   "d": 2.5,
+   "h": 5.12,
+   "color": "#aaaaaa"
+  },
+  {
+   "x": 102.708,
+   "z": 149.097,
+   "y": 0.0,
+   "w": 5.0,
+   "d": 5.0,
+   "h": 7.5,
+   "color": "#dddddd"
+  },
+  {
+   "x": 102.708,
+   "z": 149.097,
+   "y": 7.5,
+   "w": 10.0,
+   "d": 10.0,
+   "h": 0.5,
+   "color": "#dddddd"
+  },
+  {
+   "x": 51.458,
+   "z": 150.347,
+   "y": 7.5,
+   "w": 2.5,
+   "d": 7.5,
+   "h": 0.5,
+   "color": "#dddddd"
+  },
+  {
+   "x": 46.458,
+   "z": 149.097,
+   "y": 7.5,
+   "w": 7.5,
+   "d": 10.0,
+   "h": 0.5,
+   "color": "#dddddd"
+  },
+  {
+   "x": 75.208,
+   "z": 176.597,
+   "y": 7.5,
+   "w": 10.0,
+   "d": 10.0,
+   "h": 0.5,
+   "color": "#dddddd"
+  },
+  {
+   "x": 95.208,
+   "z": 213.16,
+   "y": 7.5,
+   "w": 10.0,
+   "d": 3.125,
+   "h": 0.5,
+   "color": "#dddddd"
+  },
+  {
+   "x": 95.208,
+   "z": 220.035,
+   "y": 7.5,
+   "w": 10.0,
+   "d": 3.125,
+   "h": 0.5,
+   "color": "#dddddd"
+  },
+  {
+   "x": 91.771,
+   "z": 216.597,
+   "y": 7.5,
+   "w": 3.125,
+   "d": 3.75,
+   "h": 0.5,
+   "color": "#dddddd"
+  },
+  {
+   "x": 98.646,
+   "z": 216.597,
+   "y": 7.5,
+   "w": 3.125,
+   "d": 3.75,
+   "h": 0.5,
+   "color": "#dddddd"
+  },
+  {
+   "x": 75.208,
+   "z": 71.597,
+   "y": 0.0,
+   "w": 5.0,
+   "d": 5.0,
+   "h": 0.0,
+   "rise": 3,
+   "thick": 0.675,
+   "color": "#dddddd"
+  },
+  {
+   "x": 63.958,
+   "z": 105.383,
+   "y": 0.0,
+   "w": 7.5,
+   "d": 7.567,
+   "h": 0.0,
+   "rise": 2.5,
+   "thick": 0.657,
+   "yaw": 180,
+   "color": "#dddddd"
+  },
+  {
+   "x": 86.458,
+   "z": 105.383,
+   "y": 0.0,
+   "w": 7.5,
+   "d": 7.567,
+   "h": 0.0,
+   "rise": 2.5,
+   "thick": 0.657,
+   "yaw": 180,
+   "color": "#dddddd"
+  },
+  {
+   "x": 98.646,
+   "z": 147.846,
+   "y": 0.0,
+   "w": 3.125,
+   "d": 7.497,
+   "h": 0.0,
+   "rise": 2.5,
+   "thick": 0.657,
+   "color": "#dddddd"
+  },
+  {
+   "x": 103.957,
+   "z": 153.16,
+   "y": 1.843,
+   "w": 3.125,
+   "d": 7.497,
+   "h": 0.657,
+   "rise": 2.5,
+   "thick": 0.657,
+   "yaw": 90,
+   "color": "#dddddd"
+  },
+  {
+   "x": 109.271,
+   "z": 149.41,
+   "y": 4.343,
+   "w": 3.125,
+   "d": 4.375,
+   "h": 0.657,
+   "rise": 2.5,
+   "thick": 0.657,
+   "yaw": 180,
+   "color": "#aaaaaa"
+  }
+ ],
+ "objects": [
+  {
+   "type": "timer",
+   "input": "liftStep",
+   "wait": 0.256,
+   "output": "lp:open1"
+  },
+  {
+   "type": "timer",
+   "input": "liftStep",
+   "wait": 12.8,
+   "output": "lp:close2"
+  },
+  {
+   "type": "door",
+   "x": 52.708,
+   "z": 144.097,
+   "y": 0.0,
+   "w": 5.0,
+   "d": 5.0,
+   "h": 0.25,
+   "dx": 0.0,
+   "dy": 7.5,
+   "dz": 0.0,
+   "time": 3.2,
+   "open": "lp:open1",
+   "close": "lp:close2",
+   "color": "#aaaaaa"
+  },
+  {
+   "type": "area",
+   "x": 52.708,
+   "z": 144.097,
+   "y": 0.25,
+   "r": 2.5,
+   "h": 1.5,
+   "enter": "liftStep"
+  },
+  {
+   "type": "zone",
+   "x": 95.208,
+   "z": 216.597,
+   "y": 0.0,
+   "w": 3.75,
+   "d": 3.75,
+   "h": 7.5,
+   "push": [
+    0.0,
+    18.0,
+    0.0
+   ]
+  },
+  {
+   "type": "area",
+   "x": 95.208,
+   "z": 216.597,
+   "y": 0.0,
+   "r": 16.0,
+   "h": 16.0,
+   "enter": "lp:text3"
+  },
+  {
+   "type": "text",
+   "input": "lp:text3",
+   "text": "Force field detected."
+  },
+  {
+   "type": "counter",
+   "input": "pathGoody",
+   "n": 5,
+   "output": "enoughGoodies"
+  },
+  {
+   "type": "teleporter",
+   "x": 42.083,
+   "z": 272.222,
+   "y": 0.0,
+   "r": 3.5,
+   "angle": 45,
+   "goal": true,
+   "on": false,
+   "start": "enoughGoodies"
+  },
+  {
+   "type": "spawn",
+   "x": 75.312,
+   "z": 47.917,
+   "y": 2.0,
+   "angle": 0
+  },
+  {
+   "type": "spawn",
+   "x": 75.312,
+   "z": 47.917,
+   "y": 5.0,
+   "angle": 0,
+   "stop": "start"
+  },
+  {
+   "type": "spawn",
+   "x": 75.312,
+   "z": 47.917,
+   "y": 8.0,
+   "angle": 0,
+   "stop": "start"
+  },
+  {
+   "type": "goody",
+   "x": 74.583,
+   "z": 82.222,
+   "y": 4.5,
+   "item": "marker",
+   "signal": "pathGoody"
+  },
+  {
+   "type": "text",
+   "input": "start",
+   "text": "Training Grounds. W walks, the mouse looks. Walk up the ramp ahead to your first 'A' marker: walk through it to take it.",
+   "once": true
+  },
+  {
+   "type": "goody",
+   "x": 67.708,
+   "z": 95.347,
+   "y": 4.0,
+   "item": "marker",
+   "signal": "mTopTaken"
+  },
+  {
+   "type": "and",
+   "inputs": [
+    "mTopTaken"
+   ],
+   "output": "pathGoody"
+  },
+  {
+   "type": "goody",
+   "x": 67.708,
+   "z": 95.347,
+   "y": 1.0,
+   "item": "marker",
+   "signal": "pathGoody",
+   "on": false,
+   "start": "mTopTaken"
+  },
+  {
+   "type": "goody",
+   "x": 82.708,
+   "z": 95.347,
+   "y": 4.0,
+   "item": "marker",
+   "signal": "mTopTaken"
+  },
+  {
+   "type": "and",
+   "inputs": [
+    "mTopTaken"
+   ],
+   "output": "pathGoody"
+  },
+  {
+   "type": "goody",
+   "x": 82.708,
+   "z": 95.347,
+   "y": 1.0,
+   "item": "marker",
+   "signal": "pathGoody",
+   "on": false,
+   "start": "mTopTaken"
+  },
+  {
+   "type": "goody",
+   "x": 102.708,
+   "z": 149.097,
+   "y": 9.5,
+   "item": "marker",
+   "signal": "pathGoody"
+  },
+  {
+   "type": "counter",
+   "input": "start",
+   "n": 1,
+   "output": "lp:in4"
+  },
+  {
+   "type": "counter",
+   "input": "birdyCall",
+   "n": 1,
+   "output": "lp:in4"
+  },
+  {
+   "type": "timer",
+   "input": "lp:in4",
+   "wait": 9.6,
+   "output": "birdyCall"
+  },
+  {
+   "type": "goody",
+   "x": 47.708,
+   "z": 149.097,
+   "y": 9.5,
+   "item": "marker",
+   "signal": "pathGoody"
+  },
+  {
+   "type": "teleporter",
+   "x": 72.708,
+   "z": 179.097,
+   "y": 0.0,
+   "r": 3.5,
+   "angle": 315,
+   "group": "teleGroup"
+  },
+  {
+   "type": "teleporter",
+   "x": 72.708,
+   "z": 179.097,
+   "y": 8.0,
+   "r": 3.5,
+   "angle": 315,
+   "group": "teleGroup"
+  },
+  {
+   "type": "goody",
+   "x": 77.708,
+   "z": 174.097,
+   "y": 9.5,
+   "item": "marker",
+   "signal": "pathGoody"
+  },
+  {
+   "type": "goody",
+   "x": 95.208,
+   "z": 216.597,
+   "y": 9.5,
+   "item": "marker",
+   "signal": "pathGoody"
+  },
+  {
+   "type": "spawn",
+   "x": 75.312,
+   "z": 36.042,
+   "y": 2.0,
+   "angle": 0,
+   "stop": "start"
+  },
+  {
+   "type": "spawn",
+   "x": 75.312,
+   "z": 36.042,
+   "y": 5.0,
+   "angle": 0,
+   "stop": "start"
+  },
+  {
+   "type": "spawn",
+   "x": 75.312,
+   "z": 36.042,
+   "y": 8.0,
+   "angle": 0,
+   "stop": "start"
+  },
+  {
+   "type": "counter",
+   "input": "pathGoody",
+   "n": 1,
+   "output": "t1_have1"
+  },
+  {
+   "type": "text",
+   "input": "t1_have1",
+   "text": "Marker 1 of 5.",
+   "once": true
+  },
+  {
+   "type": "counter",
+   "input": "pathGoody",
+   "n": 2,
+   "output": "t1_have2"
+  },
+  {
+   "type": "text",
+   "input": "t1_have2",
+   "text": "Marker 2 of 5.",
+   "once": true
+  },
+  {
+   "type": "counter",
+   "input": "pathGoody",
+   "n": 3,
+   "output": "t1_have3"
+  },
+  {
+   "type": "text",
+   "input": "t1_have3",
+   "text": "Marker 3 of 5.",
+   "once": true
+  },
+  {
+   "type": "counter",
+   "input": "pathGoody",
+   "n": 4,
+   "output": "t1_have4"
+  },
+  {
+   "type": "text",
+   "input": "t1_have4",
+   "text": "Marker 4 of 5.",
+   "once": true
+  },
+  {
+   "type": "text",
+   "input": "enoughGoodies",
+   "text": "Five markers: the exit teleporter at the far end is open. Walk onto it to finish.",
+   "once": true
+  },
+  {
+   "type": "area",
+   "x": 75.2,
+   "z": 86,
+   "y": 3.0,
+   "r": 5.0,
+   "h": 4.0,
+   "enter": "t1_tops"
+  },
+  {
+   "type": "text",
+   "input": "t1_tops",
+   "text": "Two more markers stand on the platforms ahead. A ledge too high to walk up: hold Space to gather a jump, let go to leap.",
+   "once": true
+  },
+  {
+   "type": "area",
+   "x": 52.7,
+   "z": 144.1,
+   "y": 0.25,
+   "r": 2.5,
+   "h": 1.5,
+   "enter": "t1_lift"
+  },
+  {
+   "type": "text",
+   "input": "t1_lift",
+   "text": "A lift: stand still on the plate and it carries you up.",
+   "once": true
+  },
+  {
+   "type": "area",
+   "x": 102.7,
+   "z": 145,
+   "y": 0.0,
+   "r": 6.0,
+   "h": 4.0,
+   "enter": "t1_tower"
+  },
+  {
+   "type": "text",
+   "input": "t1_tower",
+   "text": "Ramps wind up this tower to a marker on top.",
+   "once": true
+  },
+  {
+   "type": "area",
+   "x": 72.7,
+   "z": 179.1,
+   "y": 0.0,
+   "r": 6.0,
+   "h": 4.0,
+   "enter": "t1_tele"
+  },
+  {
+   "type": "text",
+   "input": "t1_tele",
+   "text": "A teleporter: step on the pad and it puts you on the deck above.",
+   "once": true
+  },
+  {
+   "type": "area",
+   "x": 75,
+   "z": 120,
+   "y": 0.0,
+   "r": 8.0,
+   "h": 4.0,
+   "enter": "t1_boost"
+  },
+  {
+   "type": "text",
+   "input": "t1_boost",
+   "text": "Hurt? B boosts your shields and energy (you carry a few). T flies your scout up for a look round.",
+   "once": true
+  }
+ ],
+ "arena": {
+  "min": [
+   -7.2,
+   -4.0
+  ],
+  "max": [
+   150.8,
+   312.2
+  ]
+ },
+ "source": {
+  "tool": "levelport",
+  "file": "Avara 1.0.1",
+  "level": "TrC1",
+  "pict": {
+   "id": 146,
+   "name": "Tutorial1.pict",
+   "sha256": "bc8fb52556185d34825a71a3e8c7d189f1bff4e2f83aa994b72d02f8323980c3"
+  },
+  "seed": 1,
+  "note": "Juri Munkki's level from the single-player set of the original Avara 1.0.1 application (Ambrosia Software, 1996); see NOTICES.md. Shipped with the game."
+ },
+ "route": [
+  [
+   75.3,
+   0,
+   62
+  ],
+  [
+   75,
+   3,
+   76
+  ],
+  [
+   74.6,
+   3,
+   87
+  ],
+  [
+   70,
+   2.5,
+   91
+  ],
+  [
+   66.5,
+   2.5,
+   98.5
+  ],
+  [
+   80,
+   3,
+   86
+  ],
+  [
+   84,
+   2.5,
+   98.5
+  ],
+  [
+   75,
+   0,
+   112
+  ],
+  [
+   60,
+   0,
+   135
+  ],
+  [
+   60,
+   0,
+   200
+  ],
+  [
+   45,
+   0,
+   245
+  ],
+  [
+   42.08,
+   0,
+   272.22
+  ]
+ ],
+ "horizonSpan": [
+  0,
+  0.16
+ ],
+ "view": [
+  75,
+  14,
+  30,
+  180,
+  -14
+ ]
+}

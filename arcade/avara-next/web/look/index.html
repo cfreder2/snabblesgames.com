@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-jNY667sn8U2npqg+NJaHg2rLRLLheuwPXp0P2IV+LQg=' 'sha256-L6heCUN/VTrQGVjQkixN+9GCWlqK2lWxYvvVny3xMs8=' 'unsafe-hashes' 'sha256-EdABtH3xjYcQrxqfW7icFMpDFH6ch65IwFfhfvzS5sg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://avara-next-relay.avara-next-relay.workers.dev; media-src 'self' data: blob: https://avara-next-relay.avara-next-relay.workers.dev; connect-src 'self' data: blob: https://avara-next-relay.avara-next-relay.workers.dev wss://avara-next-relay.avara-next-relay.workers.dev; worker-src 'self' blob:; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; manifest-src 'self'">
+<title>Avara Next</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  canvas { display: block; }
+  body.photo > *:not(#view) { display: none !important; }
+  /* The loading screen: in the page itself, so it is up the moment the page is (main.js
+     moves its bar through window.avaraLoading and lifts it after the first frame). */
+  /* The level's accent: the logo's neon (shared.js sets it from the level, levelAccent; the script below sets it first,
+     from the level being loaded). Registered, so a change eases. */
+  @property --level-accent { syntax: "<color>"; inherits: true; initial-value: #ffc23a; }
+  :root { transition: --level-accent 0.6s ease; }
+  #loading { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 6vw; background: radial-gradient(120% 90% at 70% 60%, #1d2228 0%, #0b0e12 55%, #050608 100%); color: #f5f2ea; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; transition: opacity 0.5s ease, visibility 0s linear 0.5s; }
+  #loading.done { opacity: 0; visibility: hidden; }
+  #loading::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(115deg, transparent 0 46px, #ffffff05 46px 47px); pointer-events: none; }
+  /* The logo, flat (the 3D one is titlelogo.js's, from the same letterforms): gunmetal AVARA, and NEXT, the A's
+     keystones and the plate's line in neon. When the screen lifts, titlelogo.js carries it from here to the title
+     and swaps it for the 3D one piece by piece as those land (with reduced motion it fades with the screen). */
+  #loading h1 { position: relative; margin: 0; width: min(620px, 76vw); aspect-ratio: 49.52 / 17.26; }
+  #loading h1 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #loading-logo { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0.6vw 1.6vw #000c); }
+  #loading-logo .side { fill: #3d5a6e; }
+  #loading-logo .face { fill: url(#ll-metal); stroke: #b7bfca; stroke-width: 0.5; stroke-linejoin: round; paint-order: stroke; }
+  #loading-logo .plate { fill: #1b1e24; stroke: #2e323a; stroke-width: 0.14; }
+  #loading-logo .neon { fill: color-mix(in srgb, var(--level-accent) 52%, #fff); stroke: var(--level-accent); stroke-width: 0.42; stroke-linejoin: miter; stroke-miterlimit: 3; paint-order: stroke; opacity: 0.22; transition: opacity 0.2s ease; }
+  #loading-logo.lit .neon { opacity: 1; }
+  #loading-logo .neon.thin { stroke-width: 0.14; } /* NEXT's thin letters: a wide outline rounds them */
+  #loading-logo [data-piece] { transition: opacity 0.12s linear; }
+  #loading-logo [data-piece].gone { opacity: 0; }
+  #loading .bar { position: relative; width: min(420px, 60vw); height: 5px; margin-top: 2.6em; background: #ffffff14; clip-path: polygon(0 0, 100% 0, calc(100% - 5px) 100%, 0 100%); overflow: hidden; }
+  #loading .bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 4%; background: #ffe9a6; transition: width 0.35s ease; }
+  #loading .bar i::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, #fff8 50%, transparent); animation: loading-shine 1.2s linear infinite; }
+  @keyframes loading-shine { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+  #loading .what { margin-top: 0.9em; text-align: center; font: 600 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.18em; text-transform: uppercase; color: #a8b2b6; min-height: 1.4em; }
+  #loading .what.bad { color: #ff9a7a; text-transform: none; letter-spacing: 0.02em; }
+  @media (prefers-reduced-motion: reduce) { #loading .bar i::after { animation: none; } }
+  /* When the game can't go on (guard.js): a card over everything, styled here so it shows even if nothing else loads. */
+  #fatal { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: #050608e6; color: #efece4; font: 16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  #fatal section { width: min(34em, 90vw); padding: 1.4em 1.6em; background: #0b131a; border: 1px solid #d6dfe03d; }
+  #fatal h2 { margin: 0 0 0.4em; font-size: 1.4em; color: #ffe9a6; }
+  #fatal p { margin: 0 0 0.8em; color: #cfd6d8; }
+  #fatal details { margin: 0 0 1em; color: #a8b2b6; }
+  #fatal pre { max-height: 12em; overflow: auto; white-space: pre-wrap; font: 12px/1.4 ui-monospace, Menlo, monospace; user-select: text; }
+  #fatal nav { display: flex; gap: 0.6em; flex-wrap: wrap; }
+  #fatal button { padding: 0.7em 1.2em; border: 1px solid #d6dfe066; background: #070b10; color: #efece4; font: 700 0.9em/1 system-ui, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; }
+  #fatal button.primary { border-color: #ffe9a6; color: #ffe9a6; }
+  #fatal button:is(:focus, :hover) { background: #ffe9a6; color: #070a0e; outline: none; }
+</style>
+<link rel="stylesheet" href="./menu.css"><!-- the start screen, the Esc menu and Settings (menu.js) -->
+<script type="importmap">{ "imports": {
+  "three": "../vendor/three/three.webgpu.js",
+  "three/webgpu": "../vendor/three/three.webgpu.js",
+  "three/tsl": "../vendor/three/three.tsl.js",
+  "three/addons/": "../vendor/three/addons/"
+} }</script>
+</head>
+<body>
+<div id="loading" role="status" aria-live="polite"><h1><span class="sr">Avara Next</span><svg id="loading-logo" viewBox="-24.76 -10.36 49.52 17.26" aria-hidden="true"><defs><linearGradient id="ll-metal" x1="0" y1="-10.4" x2="0" y2="0.4" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#d4dae2"/><stop offset=".42" stop-color="#959daa"/><stop offset=".58" stop-color="#727a87"/><stop offset="1" stop-color="#a0a8b4"/></linearGradient><filter id="ll-glow" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur in="SourceGraphic" stdDeviation=".35" result="a"/><feGaussianBlur in="SourceGraphic" stdDeviation="1.3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="a"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g data-piece="0"><path class="side" d="M-24.4 0L-21.4 0L-19.9 -4.4L-18.4 0L-15.4 0L-18.7 -10L-21.1 -10Z" transform="translate(-.6 .32)"/><path class="face" d="M-24.4 0L-21.4 0L-19.9 -4.4L-18.4 0L-15.4 0L-18.7 -10L-21.1 -10Z"/><path class="neon" filter="url(#ll-glow)" d="M-20.65 0L-19.15 0L-19.9 -2.2Z"/></g><g data-piece="1"><path class="side" d="M-11.2 0L-8.8 0L-5.5 -10L-8.5 -10L-10 -5.6L-11.5 -10L-14.5 -10Z" transform="translate(-.6 .32)"/><path class="face" d="M-11.2 0L-8.8 0L-5.5 -10L-8.5 -10L-10 -5.6L-11.5 -10L-14.5 -10Z"/></g><g data-piece="2"><path class="side" d="M-4.6 0L-1.6 0L-0.1 -4.4L1.4 0L4.4 0L1.1 -10L-1.3 -10Z" transform="translate(-.6 .32)"/><path class="face" d="M-4.6 0L-1.6 0L-0.1 -4.4L1.4 0L4.4 0L1.1 -10L-1.3 -10Z"/><path class="neon" filter="url(#ll-glow)" d="M-0.85 0L0.65 0L-0.1 -2.2Z"/></g><g data-piece="3"><path class="side" d="M5.3 0L8 0L8 -3.7L9.6 -3.7L11.6 0L14.5 0L12.1 -4.3L13.7 -5.6L13.7 -8.5L12.2 -10L5.3 -10ZM8 -5.9L8 -7.9L10.7 -7.9L11.2 -7.4L11.2 -6.4L10.7 -5.9Z" transform="translate(-.6 .32)"/><path class="face" d="M5.3 0L8 0L8 -3.7L9.6 -3.7L11.6 0L14.5 0L12.1 -4.3L13.7 -5.6L13.7 -8.5L12.2 -10L5.3 -10ZM8 -5.9L8 -7.9L10.7 -7.9L11.2 -7.4L11.2 -6.4L10.7 -5.9Z"/></g><g data-piece="4"><path class="side" d="M15.4 0L18.4 0L19.9 -4.4L21.4 0L24.4 0L21.1 -10L18.7 -10Z" transform="translate(-.6 .32)"/><path class="face" d="M15.4 0L18.4 0L19.9 -4.4L21.4 0L24.4 0L21.1 -10L18.7 -10Z"/><path class="neon" filter="url(#ll-glow)" d="M19.15 0L20.65 0L19.9 -2.2Z"/></g><g data-piece="5"><rect class="plate" x="5.62" y="1.7" width="18.78" height="5.2"/><rect class="neon" filter="url(#ll-glow)" x="5.62" y="1.49" width="18.78" height=".22"/></g><g data-piece="6"><path class="neon thin" filter="url(#ll-glow)" d="M6.518 5.56L6.928 6.1L7.628 3.184L9.232 6.1L9.988 6.1L10.722 3.04L10.312 2.5L9.612 5.416L8.008 2.5L7.252 2.5Z"/></g><g data-piece="7"><path class="neon thin" filter="url(#ll-glow)" d="M11.018 5.56L11.428 6.1L13.984 6.1L13.601 5.596L11.549 5.596L11.8 4.552L13.744 4.552L13.612 4.048L11.92 4.048L12.171 3.004L14.223 3.004L14.848 2.5L11.752 2.5Z"/></g><g data-piece="8"><path class="neon thin" filter="url(#ll-glow)" d="M14.884 6.1L15.64 6.1L17.001 4.779L17.728 6.1L18.484 6.1L17.494 4.3L19.348 2.5L18.592 2.5L17.231 3.821L16.504 2.5L15.748 2.5L16.738 4.3Z"/></g><g data-piece="9"><path class="neon thin" filter="url(#ll-glow)" d="M20.936 5.56L21.346 6.1L22.089 3.004L23.007 3.004L23.632 2.5L20.248 2.5L20.631 3.004L21.549 3.004Z"/></g></svg></h1><div class="bar"><i></i></div><div class="what">Starting</div></div>
+<script>
+  // In a match with other people (?match) every page plays the same game: the switches for
+  // testing and pictures (a frozen or free camera, god mode, the exposure, features turned
+  // off...) are taken out of the address before anything reads it.
+  (() => {
+    const u = new URL(location.href), DEV = ["still", "cam", "pause", "photo", "bench", "warm", "hudfake", "chase", "god", "joinAt", "ff", "off", "exp", "env", "px", "aa", "breakshader", "status"];
+    if (!u.searchParams.has("match") || !DEV.some((k) => u.searchParams.has(k))) return;
+    for (const k of DEV) u.searchParams.delete(k);
+    history.replaceState(history.state, "", u.href.replace(/=(?=&|$)/g, ""));
+  })();
+  // window.avaraLoading(share, what): move the bar (0-1) and say what is loading;
+  // avaraLoading.done() lifts the screen; avaraLoading.fail(message) says what went wrong.
+  (() => {
+    const el = document.getElementById("loading"), bar = el.querySelector(".bar i"), what = el.querySelector(".what");
+    let at = 0.04;
+    const f = (share, text) => { if (share > at) { at = share; bar.style.width = `${Math.round(Math.min(1, share) * 100)}%`; } if (text) what.textContent = text; };
+    // Creeps on its own while a step takes long, never past the next step's share.
+    let cap = 0.1; const creep = setInterval(() => f(Math.min(cap, at + (cap - at) * 0.08)), 200);
+    f.to = (share, text, next) => { f(share, text); cap = next ?? share; };
+    f.done = () => { clearInterval(creep); f(1); setTimeout(() => { el.classList.add("done"); dispatchEvent(new Event("avara:ready")); }, 150); };
+    f.fail = (msg) => { clearInterval(creep); what.classList.add("bad"); what.textContent = msg; };
+    f.isDone = () => el.classList.contains("done");
+    window.avaraLoading = f;
+    // The logo's neon in the accent of the level being loaded (?level, as main.js reads it; Fumarole by default).
+    // The tubes stay dim until it is known, then light (shared.js sets it again, with the same value, once the level is in).
+    const logo = document.getElementById("loading-logo"), light = () => logo.classList.add("lit");
+    const level = (new URLSearchParams(location.search).get("level") || "coldstorage").replace(/[^\w-]/g, "");
+    // A community level (c-…, s-…: ../levelsrc.js) comes from the relay: shared.js lights it once it's in.
+    (/^[cs]-[0-9a-f]{64}/.test(level) ? Promise.reject() : fetch(`../../levels/${level}.json`).then((r) => r.json())).then((lv) => {
+      if (!/^#[0-9a-f]{6}$/i.test(lv.accent)) return;
+      const root = document.documentElement.style; // the first colour is set, not eased to
+      root.transition = "none"; root.setProperty("--level-accent", lv.accent);
+      requestAnimationFrame(() => requestAnimationFrame(() => { root.transition = ""; }));
+    }).catch(() => {}).finally(light);
+    setTimeout(light, 2000);
+    addEventListener("error", (e) => { if (!f.isDone()) f.fail(`Couldn't start: ${e.message || "a file failed to load"}`); });
+    addEventListener("unhandledrejection", (e) => { if (!f.isDone()) f.fail(`Couldn't start: ${e.reason?.message || e.reason || "unknown error"}`); });
+  })();
+</script>
+<div id="menu"></div>
+<!-- A file the game needs that didn't download fires no page error, only this one: say so instead of sitting on "Starting". -->
+<script type="module" src="./main.js" onerror="window.avaraLoading?.fail('Couldn\'t start: a game file failed to download. Reload the page (Shift+Reload clears old copies).')"></script>
+</body>
+</html>

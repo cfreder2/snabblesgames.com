@@ -1,0 +1,744 @@
+{
+ "name": "Basics 2: Lift and Guns",
+ "kind": "mission",
+ "designer": "Snabbles Games",
+ "message": "A drilling rig at sea. Ride the lift up, cross on the moving platform, then shoot the targets to light the exit pad. Each station tells you what to do as you reach it.",
+ "mission": {
+  "lives": 5,
+  "team": 1
+ },
+ "solids": [
+  {
+   "x": 32,
+   "z": 32,
+   "y": 8,
+   "w": 64,
+   "d": 64,
+   "h": 1,
+   "color": "#5f7f8f",
+   "material": "rigdeck"
+  },
+  {
+   "x": 32,
+   "z": 0.2,
+   "y": 9,
+   "w": 64,
+   "d": 0.4,
+   "h": 1.3,
+   "color": "#e8c547",
+   "material": "railing"
+  },
+  {
+   "x": 32,
+   "z": 63.8,
+   "y": 9,
+   "w": 64,
+   "d": 0.4,
+   "h": 1.3,
+   "color": "#e8c547",
+   "material": "railing"
+  },
+  {
+   "x": 0.2,
+   "z": 32,
+   "y": 9,
+   "w": 0.4,
+   "d": 64,
+   "h": 1.3,
+   "color": "#e8c547",
+   "material": "railing"
+  },
+  {
+   "x": 63.8,
+   "z": 32,
+   "y": 9,
+   "w": 0.4,
+   "d": 64,
+   "h": 1.3,
+   "color": "#e8c547",
+   "material": "railing"
+  },
+  {
+   "x": 12,
+   "z": 28,
+   "y": 9,
+   "w": 16,
+   "d": 16,
+   "h": 6,
+   "color": "#d9663f",
+   "material": "towerB"
+  },
+  {
+   "x": 52,
+   "z": 28,
+   "y": 9,
+   "w": 16,
+   "d": 16,
+   "h": 6,
+   "color": "#3f8fc4",
+   "material": "towerC"
+  },
+  {
+   "x": 4.2,
+   "z": 28,
+   "y": 15,
+   "w": 0.4,
+   "d": 16,
+   "h": 1.3,
+   "color": "#e8c547",
+   "material": "railing"
+  },
+  {
+   "x": 12,
+   "z": 35.8,
+   "y": 15,
+   "w": 16,
+   "d": 0.4,
+   "h": 1.3,
+   "color": "#e8c547",
+   "material": "railing"
+  },
+  {
+   "x": 6.5,
+   "z": 20.2,
+   "y": 15,
+   "w": 5,
+   "d": 0.4,
+   "h": 1.3,
+   "color": "#e8c547",
+   "material": "railing"
+  },
+  {
+   "x": 17.5,
+   "z": 20.2,
+   "y": 15,
+   "w": 5,
+   "d": 0.4,
+   "h": 1.3,
+   "color": "#e8c547",
+   "material": "railing"
+  },
+  {
+   "x": 59.8,
+   "z": 28,
+   "y": 15,
+   "w": 0.4,
+   "d": 16,
+   "h": 1.3,
+   "color": "#e8c547",
+   "material": "railing"
+  },
+  {
+   "x": 52,
+   "z": 35.8,
+   "y": 15,
+   "w": 16,
+   "d": 0.4,
+   "h": 1.3,
+   "color": "#e8c547",
+   "material": "railing"
+  },
+  {
+   "x": 52,
+   "z": 20.2,
+   "y": 15,
+   "w": 16,
+   "d": 0.4,
+   "h": 1.3,
+   "color": "#e8c547",
+   "material": "railing"
+  },
+  {
+   "x": 31.5,
+   "z": 47.5,
+   "y": 9,
+   "w": 0.5,
+   "d": 0.5,
+   "h": 22,
+   "color": "#d8d2c0",
+   "material": "railing"
+  },
+  {
+   "x": 36.5,
+   "z": 47.5,
+   "y": 9,
+   "w": 0.5,
+   "d": 0.5,
+   "h": 22,
+   "color": "#d8d2c0",
+   "material": "railing"
+  },
+  {
+   "x": 31.5,
+   "z": 52.5,
+   "y": 9,
+   "w": 0.5,
+   "d": 0.5,
+   "h": 22,
+   "color": "#d8d2c0",
+   "material": "railing"
+  },
+  {
+   "x": 36.5,
+   "z": 52.5,
+   "y": 9,
+   "w": 0.5,
+   "d": 0.5,
+   "h": 22,
+   "color": "#d8d2c0",
+   "material": "railing"
+  },
+  {
+   "x": 34,
+   "z": 50,
+   "y": 14,
+   "w": 5.5,
+   "d": 5.5,
+   "h": 0.4,
+   "color": "#d8d2c0",
+   "material": "railing"
+  },
+  {
+   "x": 34,
+   "z": 50,
+   "y": 19,
+   "w": 5.5,
+   "d": 5.5,
+   "h": 0.4,
+   "color": "#d8d2c0",
+   "material": "railing"
+  },
+  {
+   "x": 34,
+   "z": 50,
+   "y": 24,
+   "w": 5.5,
+   "d": 5.5,
+   "h": 0.4,
+   "color": "#d8d2c0",
+   "material": "railing"
+  },
+  {
+   "x": 34,
+   "z": 50,
+   "y": 30.6,
+   "w": 6,
+   "d": 6,
+   "h": 0.4,
+   "color": "#d8d2c0",
+   "material": "railing"
+  },
+  {
+   "x": 34,
+   "z": 50,
+   "y": 31,
+   "w": 1.6,
+   "d": 1.6,
+   "h": 1.2,
+   "color": "#ffb347",
+   "material": "flare"
+  },
+  {
+   "x": 30,
+   "z": 3,
+   "y": 9,
+   "w": 12,
+   "d": 2.5,
+   "h": 2.6,
+   "color": "#c44536",
+   "material": "container"
+  },
+  {
+   "x": 43,
+   "z": 3,
+   "y": 9,
+   "w": 12,
+   "d": 2.5,
+   "h": 2.6,
+   "color": "#2f6fa8",
+   "material": "container"
+  },
+  {
+   "x": 36,
+   "z": 3,
+   "y": 11.6,
+   "w": 12,
+   "d": 2.5,
+   "h": 2.6,
+   "color": "#e0a030",
+   "material": "container"
+  },
+  {
+   "x": 61,
+   "z": 12,
+   "y": 9,
+   "w": 2.5,
+   "d": 12,
+   "h": 2.6,
+   "color": "#3f8f5a",
+   "material": "container"
+  },
+  {
+   "x": 61,
+   "z": 12,
+   "y": 11.6,
+   "w": 2.5,
+   "d": 12,
+   "h": 2.6,
+   "color": "#2f6fa8",
+   "material": "container"
+  },
+  {
+   "x": 20,
+   "z": 61,
+   "y": 9,
+   "w": 12,
+   "d": 2.5,
+   "h": 2.6,
+   "color": "#e0a030",
+   "material": "container"
+  },
+  {
+   "x": 8,
+   "z": 61,
+   "y": 9,
+   "w": 12,
+   "d": 2.5,
+   "h": 2.6,
+   "color": "#3f8f5a",
+   "material": "container"
+  },
+  {
+   "x": 14,
+   "z": 61,
+   "y": 11.6,
+   "w": 12,
+   "d": 2.5,
+   "h": 2.6,
+   "color": "#c44536",
+   "material": "container"
+  },
+  {
+   "x": 52,
+   "z": 50,
+   "y": 9,
+   "w": 16,
+   "d": 12,
+   "h": 3,
+   "color": "#e9e4d6",
+   "material": "towerwall"
+  },
+  {
+   "x": 52,
+   "z": 44.2,
+   "y": 12,
+   "w": 16,
+   "d": 0.4,
+   "h": 1.5,
+   "color": "#e9e4d6",
+   "material": "towerwall"
+  },
+  {
+   "x": 52,
+   "z": 55.8,
+   "y": 12,
+   "w": 16,
+   "d": 0.4,
+   "h": 1.5,
+   "color": "#e9e4d6",
+   "material": "towerwall"
+  },
+  {
+   "x": 44.2,
+   "z": 50,
+   "y": 12,
+   "w": 0.4,
+   "d": 12,
+   "h": 1.5,
+   "color": "#e9e4d6",
+   "material": "towerwall"
+  },
+  {
+   "x": 59.8,
+   "z": 50,
+   "y": 12,
+   "w": 0.4,
+   "d": 12,
+   "h": 1.5,
+   "color": "#e9e4d6",
+   "material": "towerwall"
+  }
+ ],
+ "objects": [
+  {
+   "type": "zone",
+   "x": 32,
+   "z": 32,
+   "y": 0,
+   "w": 160,
+   "d": 160,
+   "h": 1.5,
+   "kill": true
+  },
+  {
+   "type": "mover",
+   "name": "lift",
+   "x": 12,
+   "z": 17,
+   "y": 8.6,
+   "boxes": [
+    {
+     "x": 0,
+     "z": 0,
+     "y": 0,
+     "w": 6,
+     "d": 6,
+     "h": 0.4,
+     "color": "#6fb3a0"
+    },
+    {
+     "x": 0,
+     "z": 0,
+     "y": -6,
+     "w": 5.6,
+     "d": 5.6,
+     "h": 6,
+     "color": "#8d9aa3"
+    },
+    {
+     "x": -2.8,
+     "z": 0,
+     "y": 0.4,
+     "w": 0.4,
+     "d": 6,
+     "h": 1.2,
+     "color": "#e8c547"
+    },
+    {
+     "x": 2.8,
+     "z": 0,
+     "y": 0.4,
+     "w": 0.4,
+     "d": 6,
+     "h": 1.2,
+     "color": "#e8c547"
+    }
+   ],
+   "path": [
+    [
+     12,
+     8.6,
+     17
+    ],
+    [
+     12,
+     14.85,
+     17
+    ]
+   ],
+   "time": 3,
+   "wait": 4,
+   "mode": "pingpong",
+   "ease": true
+  },
+  {
+   "type": "mover",
+   "name": "platform",
+   "x": 23,
+   "z": 28,
+   "y": 15,
+   "boxes": [
+    {
+     "x": 0,
+     "z": 0,
+     "y": -0.5,
+     "w": 6,
+     "d": 8,
+     "h": 0.5,
+     "color": "#e39a3b"
+    }
+   ],
+   "path": [
+    [
+     23,
+     15,
+     28
+    ],
+    [
+     41,
+     15,
+     28
+    ]
+   ],
+   "time": 5,
+   "wait": 5,
+   "mode": "pingpong",
+   "ease": true
+  },
+  {
+   "type": "structure",
+   "x": 47.5,
+   "z": 50,
+   "y": 9.45,
+   "w": 2,
+   "d": 1,
+   "h": 2.5,
+   "shield": 3,
+   "color": "#f2d23c",
+   "kill": "target",
+   "dy": 2.55,
+   "time": 1.5,
+   "open": "s3"
+  },
+  {
+   "type": "structure",
+   "x": 52,
+   "z": 52,
+   "y": 9.45,
+   "w": 2,
+   "d": 1,
+   "h": 2.5,
+   "shield": 3,
+   "color": "#f2d23c",
+   "kill": "target",
+   "dy": 2.55,
+   "time": 1.5,
+   "open": "s3"
+  },
+  {
+   "type": "structure",
+   "x": 56.5,
+   "z": 50,
+   "y": 9.45,
+   "w": 2,
+   "d": 1,
+   "h": 2.5,
+   "shield": 3,
+   "color": "#f2d23c",
+   "kill": "target",
+   "dy": 2.55,
+   "time": 1.5,
+   "open": "s3"
+  },
+  {
+   "type": "counter",
+   "input": "target",
+   "n": 3,
+   "output": "gate3"
+  },
+  {
+   "type": "text",
+   "input": "target",
+   "text": "Target down."
+  },
+  {
+   "type": "goody",
+   "item": "energy",
+   "x": 48,
+   "z": 23.5,
+   "y": 15.5,
+   "amount": 10,
+   "respawn": 8,
+   "on": false,
+   "start": "s3"
+  },
+  {
+   "type": "teleporter",
+   "x": 53,
+   "z": 32.5,
+   "y": 15,
+   "r": 2.5,
+   "goal": true,
+   "on": false,
+   "start": "gate3"
+  },
+  {
+   "type": "spawn",
+   "x": 8,
+   "z": 6,
+   "y": 9,
+   "angle": 20,
+   "team": 1,
+   "stop": "s2"
+  },
+  {
+   "type": "spawn",
+   "x": 9,
+   "z": 28,
+   "y": 15,
+   "angle": 90,
+   "team": 1,
+   "on": false,
+   "start": "s2"
+  },
+  {
+   "type": "area",
+   "x": 12,
+   "z": 28,
+   "y": 15,
+   "r": 6,
+   "h": 4,
+   "enter": "s2"
+  },
+  {
+   "type": "area",
+   "x": 52,
+   "z": 28,
+   "y": 15,
+   "r": 6,
+   "h": 4,
+   "enter": "s3"
+  },
+  {
+   "type": "text",
+   "input": "start",
+   "once": true,
+   "title": "The lift",
+   "text": "Walk onto the green lift at the foot of the near tower and stand still. It carries you up; step off at the top."
+  },
+  {
+   "type": "text",
+   "input": "s2",
+   "once": true,
+   "title": "Moving platform",
+   "text": "Wait at the open edge for the orange platform. Step on when it stops, stand still while it crosses, step off at the far tower. Fall, and it's back to the lift."
+  },
+  {
+   "type": "text",
+   "input": "s3",
+   "once": true,
+   "title": "Guns and energy",
+   "text": "Shoot the three targets in the pen below: {fire} fires both cannons. Each shot uses energy, which refills by itself; the pickup by the rail fills it at once."
+  },
+  {
+   "type": "text",
+   "input": "gate3",
+   "once": true,
+   "title": "The exit",
+   "text": "Targets down. The exit pad on this tower is lit: step onto it."
+  }
+ ],
+ "materials": {
+  "rigdeck": {
+   "base": "plate",
+   "color": "#5f7f8f",
+   "doc": "the rig's main deck: steel plate"
+  },
+  "towerwall": {
+   "base": "concrete",
+   "color": "#e9e4d6",
+   "doc": "the two towers: pale cast concrete"
+  },
+  "towerB": {
+   "base": "plate",
+   "color": "#d9663f",
+   "roughness": 0.5,
+   "doc": "tower B, the lift's: rig-orange painted plate"
+  },
+  "towerC": {
+   "base": "plate",
+   "color": "#3f8fc4",
+   "roughness": 0.5,
+   "doc": "tower C, the exit's: sea-blue painted plate"
+  },
+  "container": {
+   "base": "metal",
+   "color": "#c44536",
+   "doc": "shipping containers (each one's colour over it)"
+  },
+  "flare": {
+   "base": "glow",
+   "color": "#ffb347",
+   "emissive": "#ff8a2a",
+   "doc": "the derrick's flare and lamps"
+  },
+  "railing": {
+   "base": "metal",
+   "color": "#e8c547",
+   "doc": "safety rails: yellow-painted steel"
+  }
+ },
+ "scenery": "ocean",
+ "sky": "#4f86bd",
+ "horizon": "#f2dcb6",
+ "horizonSpan": [
+  0,
+  0.14
+ ],
+ "ground": "#123a52",
+ "haze": 0.0007,
+ "lights": {
+  "ambient": {
+   "i": 0.4,
+   "c": "#dce6f2"
+  },
+  "dir": [
+   {
+    "i": 0.55,
+    "a": 24,
+    "b": 15,
+    "c": "#ffe3bd"
+   },
+   {
+    "i": 0.22,
+    "a": 40,
+    "b": 200,
+    "c": "#a9c2ff"
+   }
+  ]
+ },
+ "wind": [
+  0.6,
+  0.3
+ ],
+ "accent": "#e8c547",
+ "arena": {
+  "min": [
+   -2,
+   -2
+  ],
+  "max": [
+   66,
+   66
+  ]
+ },
+ "view": [
+  6,
+  13,
+  2,
+  200,
+  -10
+ ],
+ "medals": [
+  45,
+  70,
+  100
+ ],
+ "route": [
+  [
+   8,
+   9,
+   10
+  ],
+  [
+   12,
+   15,
+   27
+  ],
+  [
+   19,
+   15,
+   28
+  ],
+  [
+   47,
+   15,
+   28
+  ],
+  [
+   53,
+   15,
+   34
+  ]
+ ]
+}

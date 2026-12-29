@@ -1,0 +1,406 @@
+{
+ "name": "Training Grounds 3",
+ "kind": "mission",
+ "designer": "Snabbles Games",
+ "message": "The weapons range. Three stations, each opening the next gate: your guns, grenades and smart missiles. Then fly your scout and take the exit pad.\n\nThe key card (H) shows every key.",
+ "mission": {
+  "lives": 3,
+  "team": 1
+ },
+ "sky": "#2a4a63",
+ "horizon": "#c9d6c4",
+ "horizonSpan": [
+  0,
+  0.16
+ ],
+ "ground": "#3b4234",
+ "scenery": "crater",
+ "accent": "#e8c547",
+ "view": [
+  30,
+  12,
+  2,
+  180,
+  -20
+ ],
+ "route": [
+  [
+   30,
+   0,
+   8
+  ],
+  [
+   30,
+   0,
+   30
+  ],
+  [
+   30,
+   0,
+   46
+  ],
+  [
+   30,
+   0,
+   54
+  ],
+  [
+   14,
+   0,
+   66
+  ],
+  [
+   14,
+   0,
+   86
+  ],
+  [
+   30,
+   0,
+   87
+  ],
+  [
+   30,
+   0,
+   95
+  ],
+  [
+   30,
+   0,
+   118
+  ],
+  [
+   30,
+   0,
+   140
+  ],
+  [
+   30,
+   0,
+   152
+  ]
+ ],
+ "solids": [
+  {
+   "x": 30,
+   "z": -0.5,
+   "w": 62,
+   "d": 1,
+   "h": 6,
+   "color": "#6d7380"
+  },
+  {
+   "x": 30,
+   "z": 160.5,
+   "w": 62,
+   "d": 1,
+   "h": 6,
+   "color": "#6d7380"
+  },
+  {
+   "x": -0.5,
+   "z": 80,
+   "w": 1,
+   "d": 160,
+   "h": 6,
+   "color": "#6d7380"
+  },
+  {
+   "x": 60.5,
+   "z": 80,
+   "w": 1,
+   "d": 160,
+   "h": 6,
+   "color": "#6d7380"
+  },
+  {
+   "x": 30,
+   "z": 24,
+   "w": 20,
+   "d": 1,
+   "h": 1.2,
+   "color": "#8a8f99"
+  },
+  {
+   "x": 13,
+   "z": 50,
+   "w": 26,
+   "d": 1.5,
+   "h": 5,
+   "color": "#7b8190"
+  },
+  {
+   "x": 47,
+   "z": 50,
+   "w": 26,
+   "d": 1.5,
+   "h": 5,
+   "color": "#7b8190"
+  },
+  {
+   "x": 30,
+   "z": 70,
+   "w": 13,
+   "d": 1,
+   "h": 3,
+   "color": "#8a8f99"
+  },
+  {
+   "x": 24,
+   "z": 76,
+   "w": 1,
+   "d": 12,
+   "h": 3,
+   "color": "#8a8f99"
+  },
+  {
+   "x": 36,
+   "z": 76,
+   "w": 1,
+   "d": 12,
+   "h": 3,
+   "color": "#8a8f99"
+  },
+  {
+   "x": 26,
+   "z": 82,
+   "w": 4,
+   "d": 1,
+   "h": 3,
+   "color": "#8a8f99"
+  },
+  {
+   "x": 34,
+   "z": 82,
+   "w": 4,
+   "d": 1,
+   "h": 3,
+   "color": "#8a8f99"
+  },
+  {
+   "x": 13,
+   "z": 92,
+   "w": 26,
+   "d": 1.5,
+   "h": 5,
+   "color": "#7b8190"
+  },
+  {
+   "x": 47,
+   "z": 92,
+   "w": 26,
+   "d": 1.5,
+   "h": 5,
+   "color": "#7b8190"
+  },
+  {
+   "x": 20,
+   "z": 112,
+   "w": 4,
+   "d": 2,
+   "h": 1.8,
+   "color": "#8a8f99"
+  },
+  {
+   "x": 40,
+   "z": 112,
+   "w": 4,
+   "d": 2,
+   "h": 1.8,
+   "color": "#8a8f99"
+  },
+  {
+   "x": 30,
+   "z": 122,
+   "w": 6,
+   "d": 2,
+   "h": 1.8,
+   "color": "#8a8f99"
+  }
+ ],
+ "objects": [
+  {
+   "type": "spawn",
+   "x": 24,
+   "z": 6,
+   "angle": 0,
+   "team": 1
+  },
+  {
+   "type": "spawn",
+   "x": 30,
+   "z": 6,
+   "angle": 0,
+   "team": 1
+  },
+  {
+   "type": "spawn",
+   "x": 36,
+   "z": 6,
+   "angle": 0,
+   "team": 1
+  },
+  {
+   "type": "spawn",
+   "x": 30,
+   "z": 11,
+   "angle": 0,
+   "team": 1
+  },
+  {
+   "type": "text",
+   "input": "start",
+   "text": "Weapons range. Station 1, guns: click to fire; hold to charge a heavier shot. Bring down the three targets.",
+   "once": true
+  },
+  {
+   "type": "structure",
+   "x": 18,
+   "z": 44,
+   "w": 2,
+   "d": 1,
+   "h": 2.5,
+   "shield": 3,
+   "color": "#e8c547",
+   "kill": "t1_down"
+  },
+  {
+   "type": "structure",
+   "x": 30,
+   "z": 44,
+   "w": 2,
+   "d": 1,
+   "h": 2.5,
+   "shield": 3,
+   "color": "#e8c547",
+   "kill": "t1_down"
+  },
+  {
+   "type": "structure",
+   "x": 42,
+   "z": 44,
+   "w": 2,
+   "d": 1,
+   "h": 2.5,
+   "shield": 3,
+   "color": "#e8c547",
+   "kill": "t1_down"
+  },
+  {
+   "type": "text",
+   "input": "t1_down",
+   "text": "Target down.",
+   "once": true
+  },
+  {
+   "type": "counter",
+   "input": "t1_down",
+   "n": 3,
+   "output": "gate1"
+  },
+  {
+   "type": "door",
+   "x": 30,
+   "z": 50,
+   "w": 8,
+   "d": 1.5,
+   "h": 5,
+   "dy": -5.2,
+   "time": 1.2,
+   "open": "gate1",
+   "color": "#c9a227"
+  },
+  {
+   "type": "text",
+   "input": "gate1",
+   "text": "Gate open. Station 2, grenades: E arms one, click throws it; hold longer to throw farther. Lob one over the wall into the pen.",
+   "once": true
+  },
+  {
+   "type": "goody",
+   "x": 30,
+   "z": 60,
+   "item": "grenades",
+   "amount": 4,
+   "respawn": 12
+  },
+  {
+   "type": "structure",
+   "x": 30,
+   "z": 76,
+   "w": 2.5,
+   "d": 2.5,
+   "h": 1.6,
+   "shield": 3,
+   "color": "#e8c547",
+   "kill": "t2_down"
+  },
+  {
+   "type": "door",
+   "x": 30,
+   "z": 92,
+   "w": 8,
+   "d": 1.5,
+   "h": 5,
+   "dy": -5.2,
+   "time": 1.2,
+   "open": "t2_down",
+   "color": "#c9a227"
+  },
+  {
+   "type": "text",
+   "input": "t2_down",
+   "text": "Gate open. Station 3, smart missiles: Q arms one. Hold your sights on the drone till they lock, then click. Duck behind the blocks when it fires.",
+   "once": true
+  },
+  {
+   "type": "goody",
+   "x": 30,
+   "z": 100,
+   "item": "missiles",
+   "amount": 3,
+   "respawn": 12
+  },
+  {
+   "type": "goody",
+   "x": 10,
+   "z": 112,
+   "item": "shields",
+   "amount": 3,
+   "respawn": 20
+  },
+  {
+   "type": "ufo",
+   "x": 30,
+   "z": 132,
+   "y": 7,
+   "shield": 4,
+   "vision": 40,
+   "motion": 8,
+   "vmin": 5,
+   "vmax": 9,
+   "power": 0.5,
+   "burst": 2,
+   "charge": 3,
+   "homesick": 2,
+   "on": false,
+   "start": "t2_down",
+   "kill": "t3_down"
+  },
+  {
+   "type": "teleporter",
+   "x": 30,
+   "z": 152,
+   "r": 2.5,
+   "goal": true,
+   "on": false,
+   "start": "t3_down"
+  },
+  {
+   "type": "text",
+   "input": "t3_down",
+   "text": "Range clear. Your scout: T flies it up for a look round, T again brings you back, Tab watches you from it. Then take the exit pad.",
+   "once": true
+  }
+ ]
+}

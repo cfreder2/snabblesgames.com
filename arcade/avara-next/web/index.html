@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-ZJViLSHTu95ulvBe8ywYmX2GuydB3yCz0YHj6gB9wBA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://avara-next-relay.avara-next-relay.workers.dev; media-src 'self' data: blob: https://avara-next-relay.avara-next-relay.workers.dev; connect-src 'self' data: blob: https://avara-next-relay.avara-next-relay.workers.dev wss://avara-next-relay.avara-next-relay.workers.dev; worker-src 'self' blob:; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; manifest-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avara Next: simulation viewer</title>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<style>
+  html, body { margin: 0; height: 100%; background: #0d1119; color: #d8dde6; font: 13px/1.4 ui-monospace, Menlo, monospace; overflow: hidden; }
+  canvas { display: block; width: 100vw; height: 100vh; cursor: crosshair; }
+  #hud { position: fixed; left: 12px; top: 10px; pointer-events: none; white-space: pre; text-shadow: 0 1px 2px #000; }
+  #log { position: fixed; left: 12px; bottom: 10px; max-width: calc(100vw - 360px); pointer-events: none; white-space: pre-wrap; text-shadow: 0 1px 2px #000; }
+  #board { position: fixed; right: 12px; top: 10px; pointer-events: none; white-space: pre; text-align: right; text-shadow: 0 1px 2px #000; }
+  #voice { position: fixed; right: 12px; bottom: 10px; text-align: right; text-shadow: 0 1px 2px #000; white-space: pre; }
+  #voice button { font: inherit; color: #d8dde6; background: #1d2633; border: 1px solid #3a4658; border-radius: 4px; padding: 3px 8px; cursor: pointer; margin-left: 4px; }
+  #voice button.on { background: #1f4a33; border-color: #3f8a5f; }
+  #banner { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; font-size: 42px; letter-spacing: 2px; pointer-events: none; text-shadow: 0 2px 8px #000; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"></div>
+<div id="board"></div>
+<div id="log"></div>
+<div id="banner"></div>
+<div id="voice"><span id="vstat"></span><div id="vpeers"></div><button id="vbtn">voice off</button><button id="vmode">push to talk</button></div>
+<script type="module">
+import { loadSim, KIND, BTN, RENDER_STRIDE, SOLID_STRIDE, EVENT_STRIDE, BLOCK_STRIDE, ANG, STANCE, stanceByte } from "./sim.js";
+import { Voice, connectRoom } from "./voice.js";
+import { CH, STATE } from "./voice-mix.js";
+
+// ?level=outpost|yard  &bots=N  &skill=0-3  &watch (bots only)  &seed=N
+// Voice: &room=NAME joins a voice room on the dev server, &voicetest[=SLOT] plays your own
+// voice back from a bot so you can walk round it, &tone uses a buzz instead of a mic,
+// &standin=SLOT makes every voice in the room speak from that slot.
+const q = new URLSearchParams(location.search);
+const levelName = q.get("level") ?? "outpost";
+const watch = q.has("watch");
+const skill = Number(q.get("skill") ?? 1);
+const seed = BigInt(q.get("seed") ?? Math.floor(Math.random() * 1e9));
+
+const json = await (await fetch(`../levels/${levelName}.json`)).text();
+const sim = await loadSim();
+const m = sim.start(json, seed);
+const coop = m.lives >= 0;
+// A mode (hold the flag, demolition) is two teams: you on team 1 (or ?team=2), bots
+// alternating so the sides come out even.
+const mode = m.game().mode;
+const myTeam = Number(q.get("team") ?? 1);
+// A mode takes two teams of at most m.maxTeam() (8 in demolition, 16 otherwise).
+const bots = Math.min(Number(q.get("bots") ?? (mode ? 9 : coop ? 1 : 5)), mode ? 2 * m.maxTeam() - (watch ? 0 : 1) : Infinity);
+const team = (i) => (mode ? (i === 0 ? myTeam : (i % 2 === 1 ? 3 - myTeam : myTeam)) : coop ? m.playerTeam : 10 + i);
+let me = -1;
+// ?hull=light|medium|heavy for you; bots take turns through the three (in a mode, each
+// team in turn, so both get the same mix).
+const HULLS = { light: 0, medium: 1, heavy: 2 };
+if (!watch) { me = m.addPlayer(team(0), -1); m.setHull(me, HULLS[q.get("hull")] ?? 1); }
+for (let i = 0; i < bots; i++) m.setHull(m.addPlayer(team(i + 1), skill), (mode ? Math.floor(i / 2) : i) % 3);
+window.match = m;
+
+const sites = m.game().sites.map((s, i) => ({ ...s, name: m.siteName(i) }));
+const solids = m.solids();
+let minX = Infinity, minZ = Infinity, maxX = -Infinity, maxZ = -Infinity;
+for (let i = 0; i < solids.length; i += SOLID_STRIDE) {
+  minX = Math.min(minX, solids[i]); minZ = Math.min(minZ, solids[i + 2]);
+  maxX = Math.max(maxX, solids[i + 3]); maxZ = Math.max(maxZ, solids[i + 5]);
+}
+
+const cv = document.getElementById("c");
+const g = cv.getContext("2d");
+let scale = 1, ox = 0, oy = 0;
+function fit() {
+  cv.width = innerWidth * devicePixelRatio;
+  cv.height = innerHeight * devicePixelRatio;
+  const pad = 30 * devicePixelRatio;
+  scale = Math.min((cv.width - 2 * pad) / (maxX - minX), (cv.height - 2 * pad) / (maxZ - minZ));
+  ox = (cv.width - (maxX - minX) * scale) / 2 - minX * scale;
+  oy = (cv.height + (maxZ - minZ) * scale) / 2 + minZ * scale;
+}
+fit();
+addEventListener("resize", fit);
+// World x is right, world z is up the screen, so heading 0 points up.
+const sx = (x) => ox + x * scale;
+const sy = (z) => oy - z * scale;
+const hex = (c) => "#" + (c >>> 0).toString(16).padStart(6, "0");
+const TEAM = { 0: "#bbbbbb", 1: "#5fb4ff", 2: "#ff6a4d" };
+const teamColor = (t) => TEAM[t] ?? `hsl(${(t * 67) % 360} 70% 62%)`;
+
+// ----- input -----
+const keys = new Set();
+let mouse = { x: 0, y: 0, down: false };
+addEventListener("keydown", (e) => { keys.add(e.code); if (e.code === "Space") e.preventDefault(); });
+addEventListener("keyup", (e) => keys.delete(e.code));
+cv.addEventListener("mousemove", (e) => { mouse.x = e.clientX * devicePixelRatio; mouse.y = e.clientY * devicePixelRatio; });
+cv.addEventListener("mousedown", () => (mouse.down = true));
+addEventListener("mouseup", () => (mouse.down = false));
+let pitchDeg = 0;
+cv.addEventListener("wheel", (e) => { pitchDeg = Math.max(-30, Math.min(30, pitchDeg - Math.sign(e.deltaY) * 3)); e.preventDefault(); }, { passive: false });
+
+const UNITS = ANG / 360;
+let ents = new Float32Array(0);
+let blocks = new Float32Array(0);
+function myHector() {
+  if (me < 0) return null;
+  const id = m.player(me).hector;
+  for (let i = 0; i < ents.length; i += RENDER_STRIDE) if (ents[i] === id) return i;
+  return null;
+}
+// Stance (the legs' height): Z lowers, X raises, held; it goes back to standing on a spawn.
+let stance = STANCE.best;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+function readInput() {
+  const i = myHector();
+  let yaw = 0, pitch = 0;
+  if (i !== null) {
+    // The head turns toward the cursor, relative to the legs and within Avara's 120 degrees.
+    const wx = (mouse.x - ox) / scale, wz = (oy - mouse.y) / scale;
+    const dx = wx - ents[i + 3], dz = wz - ents[i + 5];
+    const rel = Math.atan2(Math.sin(Math.atan2(dx, dz) - ents[i + 6]), Math.cos(Math.atan2(dx, dz) - ents[i + 6]));
+    yaw = Math.round(clamp(rel * 180 / Math.PI, -120, 120) * UNITS);
+    // Top down there is no way to look up, so pitch toward whatever hostile thing is
+    // nearest the cursor, and the wheel adds to it; Avara holds it within 30 degrees.
+    let best = null, bestD = 6;
+    for (let k = 0; k < ents.length; k += RENDER_STRIDE) {
+      const kind = KIND[ents[k + 1]];
+      if (!["hector", "ufo", "turret", "drone"].includes(kind) || k === i || ents[k + 2] === ents[i + 2]) continue;
+      const d = Math.hypot(ents[k + 3] - wx, ents[k + 5] - wz);
+      if (d < bestD) { bestD = d; best = k; }
+    }
+    let p = 0;
+    if (best !== null) {
+      const ty = ents[best + 4] + ents[best + 9], ey = ents[i + 4] + 2.0;
+      p = Math.atan2(ty - ey, Math.hypot(ents[best + 3] - ents[i + 3], ents[best + 5] - ents[i + 5])) * 180 / Math.PI;
+    }
+    pitch = Math.round(clamp(p + pitchDeg, -30, 30) * UNITS);
+  }
+  if (keys.has("KeyZ")) stance = Math.max(STANCE.min, stance - 0.6 / 60);
+  if (keys.has("KeyX")) stance = Math.min(STANCE.max, stance + 0.6 / 60);
+  let buttons = 0;
+  if (mouse.down || keys.has("KeyF")) buttons |= BTN.FIRE;
+  if (keys.has("Space")) buttons |= BTN.JUMP;
+  // The game's keys (web/look/menu.js): Q the missile, E the grenade, B boost.
+  if (keys.has("KeyE")) buttons |= BTN.ARM_GRENADE;
+  if (keys.has("KeyQ")) buttons |= BTN.ARM_MISSILE;
+  if (keys.has("KeyB")) buttons |= BTN.BOOST;
+  if (keys.has("KeyC")) buttons |= BTN.DOWN;
+  if (keys.has("KeyT")) buttons |= BTN.SCOUT;
+  const forward = (keys.has("KeyW") || keys.has("ArrowUp") ? 127 : 0) - (keys.has("KeyS") || keys.has("ArrowDown") ? 127 : 0);
+  // Top down with x to the right, + turn (toward +x) turns right on screen.
+  const turn = (keys.has("KeyD") || keys.has("ArrowRight") ? 127 : 0) - (keys.has("KeyA") || keys.has("ArrowLeft") ? 127 : 0);
+  return { forward, turn, yaw, pitch, stance: stanceByte(stance), buttons };
+}
+
+// ----- effects and messages -----
+const flashes = [];
+const lines = [];
+function say(s) { lines.push(s); if (lines.length > 6) lines.shift(); }
+say(`${m.levelName}  (seed ${seed})`);
+if (me >= 0) say("W/S walk, A/D turn, mouse aims, click fires, space jumps (hold to spring), Q arms a missile, E a grenade, T scout (C flies it down), B boost, wheel pitch, Z/X stance");
+
+function onEvents() {
+  const ev = m.events();
+  for (let i = 0; i < ev.length; i += EVENT_STRIDE) {
+    const t = ev[i], a = ev[i + 1], b = ev[i + 2], x = ev[i + 3], z = ev[i + 5];
+    if (t === 2) flashes.push({ x, z, r: a, life: 20, color: "#ffb347" });
+    if (t === 3 && a > 0) flashes.push({ x, z, r: 0.8, life: 8, color: "#ffffff" });
+    if (t === 4) flashes.push({ x, z, r: 3, life: 30, color: "#ff5533" });
+    if (t === 6) say(m.text(a));
+    if (t === 8 && a === me) { stance = STANCE.best; pitchDeg = 0; }
+    if (t === 9 && !mode) banner("MISSION COMPLETE");
+    if (t === 10) banner("MISSION FAILED");
+    if (t === 12) {
+      // Callouts: your team's, or everyone's when watching.
+      const words = m.said(heard++);
+      if (watch || b === m.player(me).team) say(`[${m.playerName(a)}] ${words}`);
+    }
+    if (t === 13) gameEvent(a, Math.floor(b / 256), b % 256);
+  }
+  heard = 0;
+}
+let heard = 0;
+function gameEvent(what, tm, slot) {
+  const gs = m.game();
+  const who = slot < 255 ? (slot === me ? "You" : m.playerName(slot)) : "";
+  const thing = mode === 1 ? "the flag" : "the bomb";
+  const site = (i) => sites[i]?.name ?? "the site";
+  const side = (t) => (me < 0 ? `Team ${t}` : t === m.player(me).team ? "Your team" : "The enemy");
+  const msg = {
+    1: `Round ${gs.round}: ${side(tm)} ${me < 0 || tm !== m.player(me).team ? "attacks" : "attack"}`,
+    2: `${who} has ${thing}`,
+    3: `${who} dropped ${thing}`,
+    4: `${mode === 1 ? "The flag" : "The bomb"} is back`,
+    5: `${who} planted the bomb at ${site(siteOf(gs.item))}`,
+    6: `${who} defused the bomb`,
+    7: "The bomb went off",
+    8: `${side(tm)} won the round (${gs.wins[1]}-${gs.wins[2]})`,
+    9: tm ? `${side(tm)} won the match` : "The match is a draw",
+    10: "Half time: sides change",
+    11: "Time is up",
+  }[what];
+  if (msg) say(msg);
+  if (what === 8 || what === 10) flashBanner(msg, 2000);
+  if (what === 9) banner(msg);
+}
+function siteOf(p) {
+  for (let i = 0; i < sites.length; i++) {
+    const s = sites[i];
+    if (p[0] >= s.min[0] - 1 && p[0] <= s.max[0] + 1 && p[2] >= s.min[2] - 1 && p[2] <= s.max[2] + 1) return i;
+  }
+  return 0;
+}
+function banner(s) { const el = document.getElementById("banner"); el.textContent = s; el.style.display = "flex"; }
+function flashBanner(s, ms) { banner(s); setTimeout(() => { if (document.getElementById("banner").textContent === s) document.getElementById("banner").style.display = "none"; }, ms); }
+
+// ----- drawing -----
+function draw() {
+  g.fillStyle = "#151a22";
+  g.fillRect(0, 0, cv.width, cv.height);
+  g.fillStyle = "#232a22";
+  g.fillRect(sx(minX), sy(maxZ), (maxX - minX) * scale, (maxZ - minZ) * scale);
+  for (let i = 0; i < solids.length; i += SOLID_STRIDE) {
+    const h = solids[i + 4];
+    g.fillStyle = hex(solids[i + 6]);
+    g.globalAlpha = 0.55 + Math.min(h, 6) / 14;
+    g.fillRect(sx(solids[i]), sy(solids[i + 5]), (solids[i + 3] - solids[i]) * scale, (solids[i + 5] - solids[i + 2]) * scale);
+  }
+  g.globalAlpha = 1;
+  const r = (v) => Math.max(1.5, v * scale);
+  // Bomb sites: a dashed outline and their name.
+  for (const s of sites) {
+    g.strokeStyle = "#ffd36a"; g.lineWidth = 2 * devicePixelRatio; g.setLineDash([8 * devicePixelRatio, 6 * devicePixelRatio]);
+    g.strokeRect(sx(s.min[0]), sy(s.max[2]), (s.max[0] - s.min[0]) * scale, (s.max[2] - s.min[2]) * scale);
+    g.setLineDash([]);
+    g.fillStyle = "#ffd36acc"; g.font = `bold ${12 * devicePixelRatio}px ui-monospace, Menlo, monospace`; g.textAlign = "left";
+    g.fillText(s.name, sx(s.min[0]) + 4 * devicePixelRatio, sy(s.max[2]) + 14 * devicePixelRatio);
+  }
+  // Zones under everything: red for deadly, sand-swirl for currents.
+  for (let i = 0; i < ents.length; i += RENDER_STRIDE) {
+    if (KIND[ents[i + 1]] !== "zone") continue;
+    const px = sx(ents[i + 3]), py = sy(ents[i + 5]), what = ents[i + 15];
+    g.fillStyle = what === 1 ? "#5a0f0fcc" : what === 2 ? "#7a3a1a88" : "#00000022";
+    g.strokeStyle = what === 1 ? "#ff4a3a" : "#c8a46a66";
+    g.lineWidth = 1.5 * devicePixelRatio;
+    g.beginPath();
+    if (ents[i + 12] > 0) g.arc(px, py, ents[i + 12] * scale, 0, 7);
+    else g.rect(sx(ents[i + 3] - ents[i + 13]), sy(ents[i + 5] + ents[i + 14]), 2 * ents[i + 13] * scale, 2 * ents[i + 14] * scale);
+    g.fill(); g.stroke();
+  }
+  // Moving blocks, lowest first, shaded by height; things up high get a shadow.
+  const order = [];
+  for (let i = 0; i < blocks.length; i += BLOCK_STRIDE) order.push(i);
+  order.sort((a, b) => blocks[a + 4] - blocks[b + 4]);
+  for (const i of order) {
+    const top = blocks[i + 4];
+    if (top <= 0.05) continue;
+    const x0 = sx(blocks[i]), y0 = sy(blocks[i + 5]), w = (blocks[i + 3] - blocks[i]) * scale, h = (blocks[i + 5] - blocks[i + 2]) * scale;
+    if (top > 4) { g.fillStyle = "#00000030"; g.fillRect(x0 + top * 0.6, y0 + top * 0.6, w, h); }
+    g.fillStyle = hex(blocks[i + 6]);
+    g.globalAlpha = 0.7 + Math.min(top, 15) / 50;
+    g.fillRect(x0, y0, w, h);
+    if (blocks[i + 7] === 2) { g.strokeStyle = "#2a1e10"; g.lineWidth = 1; g.strokeRect(x0, y0, w, h); }
+  }
+  g.globalAlpha = 1;
+  for (let i = 0; i < ents.length; i += RENDER_STRIDE) {
+    const kind = KIND[ents[i + 1]], tm = ents[i + 2], x = ents[i + 3], y = ents[i + 4], z = ents[i + 5];
+    const hd = ents[i + 6], rad = ents[i + 8];
+    const px = sx(x), py = sy(z);
+    const dir = (a, len) => [px + Math.sin(a) * len * scale, py - Math.cos(a) * len * scale];
+    if (kind === "door" || kind === "zone") {
+      continue;
+    } else if (kind === "hector") {
+      g.fillStyle = teamColor(tm);
+      g.beginPath(); g.arc(px, py, r(0.8), 0, 7); g.fill();
+      g.strokeStyle = "#0d1119"; g.lineWidth = 2 * devicePixelRatio;
+      g.beginPath(); g.moveTo(px, py); g.lineTo(...dir(hd, 1.2)); g.stroke();
+      g.strokeStyle = "#ffffff"; g.lineWidth = 1.5 * devicePixelRatio;
+      g.beginPath(); g.moveTo(px, py); g.lineTo(...dir(ents[i + 12], 2.6)); g.stroke();
+      shieldBar(px, py - r(1.4), ents[i + 10], ents[i + 11]);
+      if (y > 0.3) label(px, py + r(1.8), `↑${y.toFixed(1)}`);
+      if (ents[i + 14] === me) { g.strokeStyle = "#ffffff"; g.beginPath(); g.arc(px, py, r(1.3), 0, 7); g.stroke(); }
+    } else if (kind === "ufo") {
+      g.fillStyle = teamColor(tm);
+      g.beginPath(); g.ellipse(px, py, r(1.4), r(0.9), hd, 0, 7); g.fill();
+      g.strokeStyle = "#ffe08a"; g.lineWidth = 1.5 * devicePixelRatio;
+      g.beginPath(); g.moveTo(px, py); g.lineTo(...dir(hd, 1.8)); g.stroke();
+      shieldBar(px, py - r(1.6), ents[i + 10], ents[i + 11]);
+      label(px, py + r(1.9), `↑${y.toFixed(0)}`);
+    } else if (kind === "turret") {
+      g.fillStyle = teamColor(tm);
+      g.fillRect(px - r(0.9), py - r(0.9), r(1.8), r(1.8));
+      g.strokeStyle = "#ffe08a"; g.lineWidth = 2.5 * devicePixelRatio;
+      g.beginPath(); g.moveTo(px, py); g.lineTo(...dir(hd, 2)); g.stroke();
+      shieldBar(px, py - r(1.5), ents[i + 10], ents[i + 11]);
+    } else if (kind === "drone") {
+      g.fillStyle = teamColor(tm);
+      g.beginPath(); g.moveTo(...dir(hd, 0.9)); g.lineTo(...dir(hd + 2.4, 0.7)); g.lineTo(...dir(hd - 2.4, 0.7)); g.fill();
+    } else if (kind === "plasma") {
+      g.fillStyle = tm === 2 ? "#ff9a7a" : "#a8e1ff";
+      g.beginPath(); g.arc(px, py, Math.max(2, 0.25 * scale), 0, 7); g.fill();
+    } else if (kind === "grenade" || kind === "missile") {
+      g.fillStyle = kind === "grenade" ? "#c6ff6a" : "#ffd24d";
+      g.beginPath(); g.arc(px, py, Math.max(2.5, 0.35 * scale), 0, 7); g.fill();
+    } else if (kind === "goody") {
+      g.fillStyle = ["#6fd3ff", "#ffe26f", "#c6ff6a", "#ffb04d", "#ff7ad9", "#b48cff"][ents[i + 12]] ?? "#fff";
+      g.save(); g.translate(px, py); g.rotate(Math.PI / 4); g.fillRect(-r(0.5), -r(0.5), r(1), r(1)); g.restore();
+    } else if (kind === "teleporter") {
+      g.strokeStyle = ents[i + 12] ? (ents[i + 14] ? "#7dffb0" : "#9fb8ff") : "#555b66";
+      g.lineWidth = 2 * devicePixelRatio;
+      g.beginPath(); g.arc(px, py, r(ents[i + 13]), 0, 7); g.stroke();
+    } else if (kind === "scout") {
+      g.fillStyle = teamColor(tm); g.strokeStyle = "#0d1119"; g.lineWidth = 1.5 * devicePixelRatio;
+      g.save(); g.translate(px, py); g.rotate(Math.PI / 4);
+      g.fillRect(-r(1.1), -r(0.25), r(2.2), r(0.5)); g.fillRect(-r(0.25), -r(1.1), r(0.5), r(2.2));
+      g.restore();
+      g.beginPath(); g.arc(px, py, r(0.45), 0, 7); g.fill(); g.stroke();
+      label(px, py + r(1.8), `↑${y.toFixed(0)}`);
+    } else if (kind === "spawn") {
+      g.strokeStyle = "#39404c"; g.lineWidth = 1;
+      g.beginPath(); g.arc(px, py, r(0.6), 0, 7); g.stroke();
+    }
+  }
+  // The flag or the bomb.
+  if (mode) {
+    const gs = m.game();
+    const px = sx(gs.item[0]), py = sy(gs.item[2]);
+    if (mode === 1) {
+      const c = gs.carrier < 255 ? teamColor(m.player(gs.carrier).team) : "#ffffff";
+      g.strokeStyle = "#e8e8e8"; g.lineWidth = 2 * devicePixelRatio;
+      g.beginPath(); g.moveTo(px, py); g.lineTo(px, py - r(3)); g.stroke();
+      g.fillStyle = c; g.beginPath(); g.moveTo(px, py - r(3)); g.lineTo(px + r(2), py - r(2.4)); g.lineTo(px, py - r(1.8)); g.fill();
+    } else {
+      const blink = gs.planted && Math.floor(m.tick / (gs.left < 10 ? 8 : 20)) % 2 === 0;
+      g.fillStyle = blink ? "#ff3b2f" : "#3a2a1a"; g.strokeStyle = "#ffd36a"; g.lineWidth = 1.5 * devicePixelRatio;
+      g.fillRect(px - r(0.6), py - r(0.45), r(1.2), r(0.9)); g.strokeRect(px - r(0.6), py - r(0.45), r(1.2), r(0.9));
+      if (gs.defuse > 0) { g.strokeStyle = "#7dffb0"; g.beginPath(); g.arc(px, py, r(2.2), -Math.PI / 2, -Math.PI / 2 + gs.defuse * Math.PI * 2); g.stroke(); }
+      if (gs.plant > 0) { g.strokeStyle = "#ff6a4d"; g.beginPath(); g.arc(px, py, r(2.2), -Math.PI / 2, -Math.PI / 2 + gs.plant * Math.PI * 2); g.stroke(); }
+    }
+  }
+  // Who is talking: a pulsing ring, solid in the air, dashed on the radio.
+  if (voice.on && view) {
+    const pulse = 1 + 0.25 * Math.sin(performance.now() / 90);
+    for (const { slot, ch } of voice.speaking()) {
+      const p = view.players[slot];
+      if (!p || p.state < STATE.ALIVE) continue;
+      g.strokeStyle = ch === CH.RADIO ? teamColor(p.team) : "#7dffb0"; g.lineWidth = 2 * devicePixelRatio;
+      if (ch === CH.RADIO) g.setLineDash([4 * devicePixelRatio, 4 * devicePixelRatio]);
+      g.beginPath(); g.arc(sx(p.x), sy(p.z), r(2 * pulse), 0, 7); g.stroke();
+      g.setLineDash([]);
+    }
+  }
+  for (const f of flashes) {
+    g.globalAlpha = f.life / 30;
+    g.strokeStyle = f.color; g.lineWidth = 2 * devicePixelRatio;
+    g.beginPath(); g.arc(sx(f.x), sy(f.z), r(f.r * (1.2 - f.life / 40)), 0, 7); g.stroke();
+  }
+  g.globalAlpha = 1;
+}
+function shieldBar(x, y, s, max) {
+  if (max <= 0) return;
+  const w = 26 * devicePixelRatio;
+  g.fillStyle = "#00000099"; g.fillRect(x - w / 2, y, w, 3 * devicePixelRatio);
+  g.fillStyle = s / max > 0.35 ? "#7dffb0" : "#ff6a4d"; g.fillRect(x - w / 2, y, w * Math.max(0, s / max), 3 * devicePixelRatio);
+}
+function label(x, y, s) {
+  g.fillStyle = "#c8cfdacc"; g.font = `${10 * devicePixelRatio}px ui-monospace, Menlo, monospace`; g.textAlign = "center";
+  g.fillText(s, x, y);
+}
+
+function hud() {
+  let s = "";
+  if (me >= 0) {
+    const p = m.player(me);
+    s = p.hector
+      ? `shields ${p.shields.toFixed(1)}  energy ${p.energy.toFixed(1)}  guns ${p.guns.map((v) => Math.round(v * 100)).join("/")}\n` +
+        `grenades ${p.grenades}  missiles ${p.missiles}  boosters ${p.boosters}  drones ${p.drones}  pitch +${pitchDeg}°`
+      : p.lives === 0 ? "out of lives" : `respawning in ${(p.respawnIn / 60).toFixed(1)} s`;
+    if (m.lives >= 0) s += `\nlives ${p.lives}`;
+  } else s = "watching";
+  if (mode) {
+    const gs = m.game();
+    const mm = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
+    if (mode === 1) {
+      s += `\nHOLD THE FLAG  blue ${gs.held[1].toFixed(0)}s  red ${gs.held[2].toFixed(0)}s  of ${gs.target.toFixed(0)}s` + (gs.left > 0 ? `   ${mm(gs.left)} left` : "");
+      if (gs.carrier < 255) s += `\n${gs.carrier === me ? "You have" : m.playerName(gs.carrier) + " has"} the flag`;
+    } else {
+      const atk = gs.attack === 1 ? "blue" : "red";
+      s += `\nROUND ${gs.round}  blue ${gs.wins[1]} - ${gs.wins[2]} red (first to ${gs.toWin})  ${atk} attacks`;
+      s += gs.planted ? `\nBOMB PLANTED  ${gs.left.toFixed(0)}s` + (gs.defuse > 0 ? `  defusing ${Math.round(gs.defuse * 100)}%` : "") : `\n${mm(gs.left)} left`;
+      if (!gs.planted && gs.carrier < 255) s += `   ${gs.carrier === me ? "you have" : m.playerName(gs.carrier) + " has"} the bomb`;
+      if (gs.plant > 0) s += `   planting ${Math.round(gs.plant * 100)}%`;
+    }
+  }
+  document.getElementById("hud").textContent = s + `\ntick ${m.tick}`;
+  let b = "";
+  for (let k = 0; k < m.playerCount; k++) {
+    const p = m.player(k);
+    const name = k === me ? "you" : m.playerName(k);
+    b += `${mode ? (p.team === 1 ? "●" : "○") + " " : ""}${name.padEnd(8)}  ${p.score.toString().padStart(5)}  ${p.kills}/${p.deaths}\n`;
+  }
+  document.getElementById("board").textContent = b;
+  document.getElementById("log").textContent = lines.join("\n");
+}
+
+// ----- proximity voice -----
+// Until the netcode is in the browser each tab runs its own match, so a voice in the room
+// speaks from a stand-in: the first bot not already taken, in the order they joined.
+const standIns = new Map();
+const firstBot = me >= 0 ? 1 : 0;
+const voice = new Voice({
+  slotOf: (id) => {
+    if (q.has("standin")) return Number(q.get("standin"));
+    if (!standIns.has(id)) standIns.set(id, firstBot + standIns.size);
+    return standIns.get(id);
+  },
+});
+window.voice = voice;
+let view = null, lastEars = { x: (minX + maxX) / 2, y: 2, z: (minZ + maxZ) / 2 };
+const vbtn = document.getElementById("vbtn"), vmode = document.getElementById("vmode");
+async function voiceOn() {
+  try {
+    await voice.start({ tone: q.has("tone") });
+  } catch (e) {
+    say(`voice: no microphone (${e.name}); try &tone`);
+    return;
+  }
+  vbtn.textContent = "voice on"; vbtn.classList.add("on");
+  if (q.has("voicetest")) {
+    const slot = Number(q.get("voicetest")) || firstBot;
+    voice.loopback(slot);
+    say(`voice test: you are speaking from ${m.playerName(slot)}; headphones, then hold V (air) or B (radio)`);
+  }
+  const room = q.get("room");
+  if (room) {
+    try {
+      voice.join(await connectRoom(`ws://${location.host}/room/${encodeURIComponent(room)}`));
+      say(`voice: in room ${room}`);
+    } catch {
+      say("voice: the room needs tools/serve.mjs");
+    }
+  }
+}
+vbtn.onclick = () => (voice.on ? (voice.stop(), (vbtn.textContent = "voice off"), vbtn.classList.remove("on")) : voiceOn());
+vmode.onclick = () => { voice.mode = voice.mode === "push" ? "open" : "push"; vmode.textContent = voice.mode === "push" ? "push to talk" : "open mic"; };
+addEventListener("keydown", (e) => {
+  if (e.code === "KeyN") vmode.onclick();
+  if (e.code === "KeyM" && voice.on) { voice.deafened = !voice.deafened; say(voice.deafened ? "voice: deafened (M)" : "voice: listening"); }
+});
+if (q.has("voiceauto")) voiceOn();
+
+function voiceFrame() {
+  if (!voice.on) { document.getElementById("vstat").textContent = ""; return; }
+  const v = m.voice(me);
+  let state = STATE.WATCH;
+  if (me >= 0) state = v.ears.state === 2 ? STATE.SCOUTING : v.ears.state === 1 ? STATE.ALIVE : STATE.DEAD;
+  if (state >= STATE.ALIVE) lastEars = { x: v.ears.x, y: v.ears.y, z: v.ears.z };
+  // Top down, north is up the screen, so the ears face north whatever the HECTOR does.
+  view = { me: { slot: me, team: me >= 0 ? m.player(me).team : 0, state, ...lastEars, yaw: 0 }, players: v.players };
+  voice.setKeys(keys.has("KeyV"), keys.has("KeyB"));
+  voice.update(view);
+  const st = voice.stats();
+  const talk = ["", "  talking", "  on the radio"][st.talking];
+  const bar = "▮".repeat(Math.min(10, Math.round(st.level * 200))).padEnd(10, "▯");
+  document.getElementById("vstat").textContent = `mic ${bar}${talk}${voice.deafened ? "  deafened" : ""}\nV talk  B radio  N open mic  M deafen\n`;
+  const box = document.getElementById("vpeers");
+  const rows = st.voices.filter((x) => x.id !== "loop");
+  if (box.dataset.n !== String(rows.length)) {
+    box.dataset.n = String(rows.length);
+    box.replaceChildren(...rows.map((x) => {
+      const b = document.createElement("button");
+      b.onclick = () => { voice.mute(x.id, !voice.voices.get(x.id).muted); };
+      b.dataset.id = x.id;
+      return b;
+    }));
+  }
+  for (const b of box.children) {
+    const x = rows.find((r) => String(r.id) === b.dataset.id);
+    if (x) b.textContent = `${x.muted ? "✕" : x.talk && x.heard ? "◉" : "○"} ${m.playerName(x.slot)}${x.muted ? " (muted)" : ""}`;
+  }
+}
+
+// ----- the loop: the simulation runs at exactly 60 ticks a second -----
+let last = performance.now(), acc = 0;
+function frame(now) {
+  acc = Math.min(acc + (now - last), 250);
+  last = now;
+  while (acc >= 1000 / 60) {
+    if (me >= 0) m.setInput(me, readInput());
+    m.step(1);
+    onEvents();
+    acc -= 1000 / 60;
+    ents = m.render();
+    blocks = m.blocks();
+    for (const f of flashes) f.life--;
+    while (flashes.length && flashes[0].life <= 0) flashes.shift();
+  }
+  voiceFrame();
+  draw();
+  hud();
+  requestAnimationFrame(frame);
+}
+ents = m.render();
+blocks = m.blocks();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

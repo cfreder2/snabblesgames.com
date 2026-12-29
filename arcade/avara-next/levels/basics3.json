@@ -1,0 +1,828 @@
+{
+ "name": "Basics 3: Live Fire",
+ "kind": "mission",
+ "designer": "Snabbles Games",
+ "message": "A firing range at sunset. Grenades, missiles and your scout, then shields and pick-ups under fire, then all of it at once. Head for the pink tower; each station tells you what to do as you reach it.",
+ "mission": {
+  "lives": 5,
+  "team": 1
+ },
+ "solids": [
+  {
+   "x": 20,
+   "z": 15,
+   "y": 0,
+   "w": 40,
+   "d": 30,
+   "h": 2,
+   "color": "#6c63b5",
+   "material": "range-deck"
+  },
+  {
+   "x": 20,
+   "z": 97,
+   "y": 0,
+   "w": 40,
+   "d": 106,
+   "h": 2,
+   "color": "#6c63b5",
+   "material": "range-deck"
+  },
+  {
+   "x": 20,
+   "z": 37,
+   "y": 0,
+   "w": 40,
+   "d": 14,
+   "h": 0.05,
+   "color": "#2a2156",
+   "material": "pit-floor"
+  },
+  {
+   "x": -0.5,
+   "z": 75,
+   "y": 0,
+   "w": 1,
+   "d": 152,
+   "h": 8,
+   "color": "#3b2d78",
+   "material": "night-wall",
+   "shader": "wall-neon"
+  },
+  {
+   "x": 40.5,
+   "z": 75,
+   "y": 0,
+   "w": 1,
+   "d": 152,
+   "h": 8,
+   "color": "#3b2d78",
+   "material": "night-wall",
+   "shader": "wall-neon"
+  },
+  {
+   "x": 20,
+   "z": -0.5,
+   "y": 0,
+   "w": 42,
+   "d": 1,
+   "h": 8,
+   "color": "#3b2d78",
+   "material": "night-wall",
+   "shader": "wall-neon"
+  },
+  {
+   "x": 20,
+   "z": 150.5,
+   "y": 0,
+   "w": 42,
+   "d": 1,
+   "h": 8,
+   "color": "#3b2d78",
+   "material": "night-wall",
+   "shader": "wall-neon"
+  },
+  {
+   "x": 8.5,
+   "z": 30.2,
+   "y": 2,
+   "w": 17,
+   "d": 0.4,
+   "h": 1.2,
+   "color": "#ffd23f",
+   "material": "range-rail"
+  },
+  {
+   "x": 31.5,
+   "z": 30.2,
+   "y": 2,
+   "w": 17,
+   "d": 0.4,
+   "h": 1.2,
+   "color": "#ffd23f",
+   "material": "range-rail"
+  },
+  {
+   "x": 8.5,
+   "z": 43.8,
+   "y": 2,
+   "w": 17,
+   "d": 0.4,
+   "h": 1.2,
+   "color": "#ffd23f",
+   "material": "range-rail"
+  },
+  {
+   "x": 31.5,
+   "z": 43.8,
+   "y": 2,
+   "w": 17,
+   "d": 0.4,
+   "h": 1.2,
+   "color": "#ffd23f",
+   "material": "range-rail"
+  },
+  {
+   "x": 9,
+   "z": 62,
+   "y": 2,
+   "w": 4,
+   "d": 2,
+   "h": 2,
+   "color": "#2ec4b6",
+   "material": "cover"
+  },
+  {
+   "x": 31,
+   "z": 62,
+   "y": 2,
+   "w": 4,
+   "d": 2,
+   "h": 2,
+   "color": "#2ec4b6",
+   "material": "cover"
+  },
+  {
+   "x": 14,
+   "z": 74,
+   "y": 2,
+   "w": 3,
+   "d": 2,
+   "h": 2,
+   "color": "#2ec4b6",
+   "material": "cover"
+  },
+  {
+   "x": 27,
+   "z": 76,
+   "y": 2,
+   "w": 3,
+   "d": 2,
+   "h": 2,
+   "color": "#2ec4b6",
+   "material": "cover"
+  },
+  {
+   "x": 8,
+   "z": 90,
+   "y": 2,
+   "w": 16,
+   "d": 1,
+   "h": 6,
+   "color": "#3b2d78",
+   "material": "night-wall",
+   "shader": "wall-neon"
+  },
+  {
+   "x": 32,
+   "z": 90,
+   "y": 2,
+   "w": 16,
+   "d": 1,
+   "h": 6,
+   "color": "#3b2d78",
+   "material": "night-wall",
+   "shader": "wall-neon"
+  },
+  {
+   "x": 15,
+   "z": 105,
+   "y": 2,
+   "w": 0.4,
+   "d": 26,
+   "h": 1.2,
+   "color": "#ffd23f",
+   "material": "range-rail"
+  },
+  {
+   "x": 25,
+   "z": 105,
+   "y": 2,
+   "w": 0.4,
+   "d": 26,
+   "h": 1.2,
+   "color": "#ffd23f",
+   "material": "range-rail"
+  },
+  {
+   "x": 5,
+   "z": 106,
+   "y": 2,
+   "w": 4,
+   "d": 4,
+   "h": 3,
+   "color": "#3b2d78",
+   "material": "night-wall"
+  },
+  {
+   "x": 35,
+   "z": 106,
+   "y": 2,
+   "w": 4,
+   "d": 4,
+   "h": 3,
+   "color": "#3b2d78",
+   "material": "night-wall"
+  },
+  {
+   "x": 8,
+   "z": 120,
+   "y": 2,
+   "w": 16,
+   "d": 1,
+   "h": 6,
+   "color": "#3b2d78",
+   "material": "night-wall",
+   "shader": "wall-neon"
+  },
+  {
+   "x": 32,
+   "z": 120,
+   "y": 2,
+   "w": 16,
+   "d": 1,
+   "h": 6,
+   "color": "#3b2d78",
+   "material": "night-wall",
+   "shader": "wall-neon"
+  },
+  {
+   "x": 7,
+   "z": 138,
+   "y": 2,
+   "w": 4,
+   "d": 4,
+   "h": 2,
+   "color": "#3b2d78",
+   "material": "night-wall"
+  },
+  {
+   "x": 33,
+   "z": 138,
+   "y": 2,
+   "w": 4,
+   "d": 4,
+   "h": 2,
+   "color": "#3b2d78",
+   "material": "night-wall"
+  },
+  {
+   "x": 14,
+   "z": 130,
+   "y": 2,
+   "w": 3,
+   "d": 2,
+   "h": 2,
+   "color": "#2ec4b6",
+   "material": "cover"
+  },
+  {
+   "x": 26,
+   "z": 130,
+   "y": 2,
+   "w": 3,
+   "d": 2,
+   "h": 2,
+   "color": "#2ec4b6",
+   "material": "cover"
+  },
+  {
+   "x": 20,
+   "z": 148.5,
+   "y": 2,
+   "w": 4,
+   "d": 3,
+   "h": 16,
+   "color": "#3b2d78",
+   "material": "night-wall"
+  },
+  {
+   "x": 20,
+   "z": 148.5,
+   "y": 7,
+   "w": 4.3,
+   "d": 3.3,
+   "h": 0.4,
+   "color": "#ff2bd6",
+   "material": "neon-pink"
+  },
+  {
+   "x": 20,
+   "z": 148.5,
+   "y": 12,
+   "w": 4.3,
+   "d": 3.3,
+   "h": 0.4,
+   "color": "#ff2bd6",
+   "material": "neon-pink"
+  },
+  {
+   "x": 20,
+   "z": 148.5,
+   "y": 18,
+   "w": 4.6,
+   "d": 3.6,
+   "h": 1,
+   "color": "#ff2bd6",
+   "material": "neon-pink"
+  }
+ ],
+ "objects": [
+  {
+   "type": "door",
+   "x": 20,
+   "z": 30.2,
+   "y": 2,
+   "w": 6,
+   "d": 0.4,
+   "h": 1.2,
+   "dy": -1.25,
+   "time": 0.6,
+   "open": "gate1",
+   "color": "#ffd23f",
+   "material": "range-rail"
+  },
+  {
+   "type": "door",
+   "x": 20,
+   "z": 43.8,
+   "y": 2,
+   "w": 6,
+   "d": 0.4,
+   "h": 1.2,
+   "dy": -1.25,
+   "time": 0.6,
+   "open": "gate1",
+   "color": "#ffd23f",
+   "material": "range-rail"
+  },
+  {
+   "type": "structure",
+   "x": 13,
+   "z": 40,
+   "y": 0.05,
+   "w": 2,
+   "d": 1,
+   "h": 2.5,
+   "shield": 2,
+   "color": "#f2d23c",
+   "kill": "pit"
+  },
+  {
+   "type": "structure",
+   "x": 20,
+   "z": 41,
+   "y": 0.05,
+   "w": 2,
+   "d": 1,
+   "h": 2.5,
+   "shield": 2,
+   "color": "#f2d23c",
+   "kill": "pit"
+  },
+  {
+   "type": "structure",
+   "x": 27,
+   "z": 40,
+   "y": 0.05,
+   "w": 2,
+   "d": 1,
+   "h": 2.5,
+   "shield": 2,
+   "color": "#f2d23c",
+   "kill": "pit"
+  },
+  {
+   "type": "counter",
+   "input": "pit",
+   "n": 3,
+   "output": "gate1"
+  },
+  {
+   "type": "text",
+   "input": "pit",
+   "text": "Target down."
+  },
+  {
+   "type": "goody",
+   "item": "grenades",
+   "x": 20,
+   "z": 22,
+   "y": 2,
+   "amount": 6,
+   "respawn": 10
+  },
+  {
+   "type": "goody",
+   "item": "missiles",
+   "x": 20,
+   "z": 52,
+   "y": 2,
+   "amount": 3,
+   "respawn": 10
+  },
+  {
+   "type": "ufo",
+   "x": 20,
+   "z": 80,
+   "y": 8,
+   "shield": 2,
+   "vision": 40,
+   "motion": 8,
+   "vmin": 5,
+   "vmax": 9,
+   "power": 0.4,
+   "burst": 2,
+   "charge": 3,
+   "homesick": 2,
+   "on": false,
+   "start": "gate1",
+   "kill": "gate2"
+  },
+  {
+   "type": "door",
+   "x": 20,
+   "z": 90,
+   "y": 2,
+   "w": 8,
+   "d": 1,
+   "h": 6,
+   "dy": -5.9,
+   "time": 1.2,
+   "open": "gate2",
+   "color": "#ff2bd6",
+   "material": "gate",
+   "shader": "gate-bands"
+  },
+  {
+   "type": "turret",
+   "x": 5,
+   "z": 106,
+   "y": 5,
+   "angle": 90,
+   "shield": 2,
+   "power": 0.5,
+   "period": 1.4,
+   "range": 30,
+   "on": false,
+   "start": "gate2"
+  },
+  {
+   "type": "turret",
+   "x": 35,
+   "z": 106,
+   "y": 5,
+   "angle": 270,
+   "shield": 2,
+   "power": 0.5,
+   "period": 1.4,
+   "range": 30,
+   "on": false,
+   "start": "gate2"
+  },
+  {
+   "type": "goody",
+   "item": "shields",
+   "x": 20,
+   "z": 101,
+   "y": 2,
+   "amount": 4,
+   "respawn": 10
+  },
+  {
+   "type": "goody",
+   "item": "shields",
+   "x": 20,
+   "z": 115,
+   "y": 2,
+   "amount": 4,
+   "respawn": 10,
+   "signal": "gate3"
+  },
+  {
+   "type": "door",
+   "x": 20,
+   "z": 120,
+   "y": 2,
+   "w": 8,
+   "d": 1,
+   "h": 6,
+   "dy": -5.9,
+   "time": 1.2,
+   "open": "gate3",
+   "color": "#ff2bd6",
+   "material": "gate",
+   "shader": "gate-bands"
+  },
+  {
+   "type": "turret",
+   "x": 7,
+   "z": 138,
+   "y": 4,
+   "angle": 150,
+   "shield": 2,
+   "power": 0.5,
+   "period": 1.6,
+   "range": 30,
+   "on": false,
+   "start": "gate3",
+   "kill": "foe"
+  },
+  {
+   "type": "turret",
+   "x": 33,
+   "z": 138,
+   "y": 4,
+   "angle": 210,
+   "shield": 2,
+   "power": 0.5,
+   "period": 1.6,
+   "range": 30,
+   "on": false,
+   "start": "gate3",
+   "kill": "foe"
+  },
+  {
+   "type": "ufo",
+   "x": 20,
+   "z": 140,
+   "y": 8,
+   "shield": 2,
+   "vision": 40,
+   "motion": 6,
+   "vmin": 5,
+   "vmax": 9,
+   "power": 0.4,
+   "burst": 2,
+   "charge": 3,
+   "homesick": 2,
+   "on": false,
+   "start": "gate3",
+   "kill": "foe"
+  },
+  {
+   "type": "counter",
+   "input": "foe",
+   "n": 3,
+   "output": "gate4"
+  },
+  {
+   "type": "teleporter",
+   "x": 20,
+   "z": 144,
+   "y": 2,
+   "r": 2.5,
+   "goal": true,
+   "on": false,
+   "start": "gate4"
+  },
+  {
+   "type": "spawn",
+   "x": 20,
+   "z": 6,
+   "y": 2,
+   "angle": 0,
+   "team": 1,
+   "stop": "gate1"
+  },
+  {
+   "type": "spawn",
+   "x": 20,
+   "z": 48,
+   "y": 2,
+   "angle": 0,
+   "team": 1,
+   "on": false,
+   "start": "gate1",
+   "stop": "gate2"
+  },
+  {
+   "type": "spawn",
+   "x": 20,
+   "z": 94,
+   "y": 2,
+   "angle": 0,
+   "team": 1,
+   "on": false,
+   "start": "gate2",
+   "stop": "gate3"
+  },
+  {
+   "type": "spawn",
+   "x": 20,
+   "z": 124,
+   "y": 2,
+   "angle": 0,
+   "team": 1,
+   "on": false,
+   "start": "gate3"
+  },
+  {
+   "type": "text",
+   "input": "start",
+   "once": true,
+   "title": "Grenades",
+   "text": "Three targets sit in the pit past the rail. A grenade arcs down where a shot can't reach: hold {grenade} to arm one, then {fire} to throw. Look higher to throw farther."
+  },
+  {
+   "type": "text",
+   "input": "gate1",
+   "once": true,
+   "title": "Missiles and the scout",
+   "text": "A drone is coming. Press {missile} to arm a missile, keep your sights on the drone until they lock, then {fire}. Press {scout} to send your scout up for a look round; press it again to call it back."
+  },
+  {
+   "type": "text",
+   "input": "gate2",
+   "once": true,
+   "title": "Shields and pick-ups",
+   "text": "Two guns cover this walk. Your shields take the hits and come back slowly. Walk over the blue pickups to top them up; the far one opens the gate."
+  },
+  {
+   "type": "text",
+   "input": "gate3",
+   "once": true,
+   "title": "Put it together",
+   "text": "Last one: two guns and a drone. Use cover, and everything you've learned. Bring all three down to light the exit."
+  },
+  {
+   "type": "text",
+   "input": "gate4",
+   "once": true,
+   "title": "The exit",
+   "text": "All clear. The exit pad under the pink tower is lit: step onto it."
+  }
+ ],
+ "shaders": {
+  "wall-neon": {
+   "params": {
+    "tube": "#ffd23f",
+    "cyan": "#2de2e6"
+   },
+   "color": "base",
+   "emissive": "tube * (smoothstep(0.035, 0, abs(height - 0.42)) * 1.6) + cyan * (smoothstep(0.02, 0, abs(height - 0.5)) * 0.9) + cyan * 0.05",
+   "doc": "a yellow neon tube along the wall, a thin cyan one above it, and a faint cyan wash"
+  },
+  "gate-bands": {
+   "params": {
+    "dark": "#3b0a36",
+    "glow": "#ff8ae8"
+   },
+   "color": "mix(base, dark, step(0.5, fract((u + v) * 0.5)))",
+   "emissive": "glow * (smoothstep(0.06, 0, abs(height - 0.92)) * 1.4 + smoothstep(0.06, 0, abs(height - 0.08)) * 1.4)",
+   "doc": "a gate: diagonal bands, a glowing line near its top and its foot"
+  }
+ },
+ "materials": {
+  "night-wall": {
+   "base": "panel",
+   "color": "#2b1d5e",
+   "doc": "dark indigo walls"
+  },
+  "neon-pink": {
+   "base": "glow",
+   "color": "#ff2bd6"
+  },
+  "neon-cyan": {
+   "base": "glow",
+   "color": "#2de2e6"
+  },
+  "neon-yellow": {
+   "base": "glow",
+   "color": "#ffe14d"
+  },
+  "range-deck": {
+   "base": "plate",
+   "color": "#6c63b5",
+   "roughness": 0.45,
+   "doc": "the range's deck: lavender steel plate"
+  },
+  "range-rail": {
+   "base": "metal",
+   "color": "#ffd23f",
+   "doc": "rails: yellow-painted steel"
+  },
+  "pit-floor": {
+   "base": "plate",
+   "color": "#2a2156",
+   "roughness": 0.6,
+   "doc": "the grenade pit's floor: dark violet plate"
+  },
+  "gate": {
+   "base": "metal",
+   "color": "#ff2bd6",
+   "emissive": "#4a0d40",
+   "doc": "gates: magenta steel with a glow, so a way on reads as one"
+  },
+  "cover": {
+   "base": "plate",
+   "color": "#2ec4b6",
+   "roughness": 0.3,
+   "doc": "cover blocks: glossy teal"
+  }
+ },
+ "scenery": "synthwave",
+ "sky": "#3a2878",
+ "horizon": "#ff9a6a",
+ "horizonSpan": [
+  0,
+  0.5
+ ],
+ "ground": "#1d1440",
+ "haze": 0.0008,
+ "lights": {
+  "ambient": {
+   "i": 0.46,
+   "c": "#efe6ff"
+  },
+  "dir": [
+   {
+    "i": 0.45,
+    "a": 12,
+    "b": 200,
+    "c": "#ffd6c4"
+   },
+   {
+    "i": 0.4,
+    "a": 42,
+    "b": 25,
+    "c": "#e0ecff"
+   }
+  ]
+ },
+ "accent": "#ff2bd6",
+ "arena": {
+  "min": [
+   -2,
+   -2
+  ],
+  "max": [
+   42,
+   152
+  ]
+ },
+ "view": [
+  20,
+  6,
+  2,
+  180,
+  -8
+ ],
+ "medals": [
+  60,
+  90,
+  130
+ ],
+ "route": [
+  [
+   20,
+   2,
+   10
+  ],
+  [
+   20,
+   2,
+   28
+  ],
+  [
+   20,
+   0,
+   37
+  ],
+  [
+   20,
+   2,
+   48
+  ],
+  [
+   20,
+   2,
+   70
+  ],
+  [
+   20,
+   2,
+   94
+  ],
+  [
+   20,
+   2,
+   115
+  ],
+  [
+   20,
+   2,
+   124
+  ],
+  [
+   20,
+   2,
+   135
+  ],
+  [
+   20,
+   2,
+   144
+  ]
+ ]
+}

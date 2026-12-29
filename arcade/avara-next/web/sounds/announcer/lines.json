@@ -1,0 +1,236 @@
+{
+ "about": "The announcer's lines. Record them with tools/voice (node tools/voice/record.mjs). Each event plays one of its lines at random; <id>.wav is the voiced take, tools/voice/raw/<id>.wav the raw one.",
+ "lines": [
+  {
+   "id": "match-start-1",
+   "event": "match-start",
+   "when": "A match starts",
+   "how": "showman, warming up",
+   "text": "Welcome to the grid. Try not to explode."
+  },
+  {
+   "id": "match-start-2",
+   "event": "match-start",
+   "when": "A match starts",
+   "how": "showman, warming up",
+   "text": "Power up, players. It's showtime."
+  },
+  {
+   "id": "flag-taken-you-1",
+   "event": "flag-taken-you",
+   "when": "You pick up the enemy flag",
+   "how": "thrilled, fast",
+   "text": "You've got the flag! Don't blow it."
+  },
+  {
+   "id": "flag-taken-you-2",
+   "event": "flag-taken-you",
+   "when": "You pick up the enemy flag",
+   "how": "thrilled, fast",
+   "text": "Flag acquired. Run, you magnificent machine!"
+  },
+  {
+   "id": "flag-taken-team-1",
+   "event": "flag-taken-team",
+   "when": "A teammate picks up the enemy flag",
+   "how": "pumped",
+   "text": "We have their flag!"
+  },
+  {
+   "id": "flag-taken-team-2",
+   "event": "flag-taken-team",
+   "when": "A teammate picks up the enemy flag",
+   "how": "pumped",
+   "text": "Our team has the flag. Radical!"
+  },
+  {
+   "id": "flag-taken-them-1",
+   "event": "flag-taken-them",
+   "when": "The enemy picks up your flag",
+   "how": "outraged",
+   "text": "Our flag has been stolen! Not cool!"
+  },
+  {
+   "id": "flag-taken-them-2",
+   "event": "flag-taken-them",
+   "when": "The enemy picks up your flag",
+   "how": "outraged",
+   "text": "Hey! Drop the flag!"
+  },
+  {
+   "id": "flag-dropped-ours-1",
+   "event": "flag-dropped-ours",
+   "when": "The enemy drops your flag",
+   "how": "urgent",
+   "text": "They dropped our flag. Go get it!"
+  },
+  {
+   "id": "flag-dropped-ours-2",
+   "event": "flag-dropped-ours",
+   "when": "The enemy drops your flag",
+   "how": "urgent",
+   "text": "Flag on the floor! Grab it!"
+  },
+  {
+   "id": "flag-dropped-theirs-1",
+   "event": "flag-dropped-theirs",
+   "when": "Your team drops the enemy flag",
+   "how": "disappointed",
+   "text": "Flag dropped! Bogus!"
+  },
+  {
+   "id": "flag-dropped-theirs-2",
+   "event": "flag-dropped-theirs",
+   "when": "Your team drops the enemy flag",
+   "how": "disappointed",
+   "text": "You dropped the flag? Gnarly. Not in a good way."
+  },
+  {
+   "id": "flag-thrown-1",
+   "event": "flag-thrown",
+   "when": "Someone throws a flag",
+   "how": "sports caster",
+   "text": "Incoming flag!"
+  },
+  {
+   "id": "flag-thrown-2",
+   "event": "flag-thrown",
+   "when": "Someone throws a flag",
+   "how": "sports caster",
+   "text": "Go long!"
+  },
+  {
+   "id": "flag-returned-ours-1",
+   "event": "flag-returned-ours",
+   "when": "Your flag goes home",
+   "how": "relieved, smug",
+   "text": "Our flag is home. Excellent."
+  },
+  {
+   "id": "flag-returned-ours-2",
+   "event": "flag-returned-ours",
+   "when": "Your flag goes home",
+   "how": "relieved, smug",
+   "text": "Flag returned. Crisis averted."
+  },
+  {
+   "id": "flag-returned-theirs-1",
+   "event": "flag-returned-theirs",
+   "when": "The enemy flag goes home",
+   "how": "mild letdown",
+   "text": "Their flag went home. Bummer."
+  },
+  {
+   "id": "captured-us-1",
+   "event": "captured-us",
+   "when": "Your team captures",
+   "how": "over the top, celebrating",
+   "text": "Capture! Totally tubular!"
+  },
+  {
+   "id": "captured-us-2",
+   "event": "captured-us",
+   "when": "Your team captures",
+   "how": "over the top, celebrating",
+   "text": "Score! Crank up the synthesizers!"
+  },
+  {
+   "id": "captured-us-3",
+   "event": "captured-us",
+   "when": "Your team captures",
+   "how": "over the top, celebrating",
+   "text": "Flag captured. You are the future!"
+  },
+  {
+   "id": "captured-them-1",
+   "event": "captured-them",
+   "when": "The enemy captures",
+   "how": "deadpan disgust",
+   "text": "They scored. Gag me with a spoon."
+  },
+  {
+   "id": "captured-them-2",
+   "event": "captured-them",
+   "when": "The enemy captures",
+   "how": "deadpan disgust",
+   "text": "Enemy capture. Bummer, dude."
+  },
+  {
+   "id": "one-minute-1",
+   "event": "one-minute",
+   "when": "One minute left",
+   "how": "dramatic",
+   "text": "One minute left. Make it count."
+  },
+  {
+   "id": "overtime-1",
+   "event": "overtime",
+   "when": "Overtime starts",
+   "how": "hyped",
+   "text": "Overtime! Sudden death, baby!"
+  },
+  {
+   "id": "match-won-1",
+   "event": "match-won",
+   "when": "Your team wins",
+   "how": "biggest moment",
+   "text": "Victory! Cue the laser show!"
+  },
+  {
+   "id": "match-won-2",
+   "event": "match-won",
+   "when": "Your team wins",
+   "how": "biggest moment",
+   "text": "You win! Totally excellent!"
+  },
+  {
+   "id": "match-lost-1",
+   "event": "match-lost",
+   "when": "Your team loses",
+   "how": "sad game show host",
+   "text": "Defeat. Insert more courage."
+  },
+  {
+   "id": "match-lost-2",
+   "event": "match-lost",
+   "when": "Your team loses",
+   "how": "sad game show host",
+   "text": "You lose. Rewind and try again."
+  },
+  {
+   "id": "match-draw-1",
+   "event": "match-draw",
+   "when": "The match is a draw",
+   "how": "unimpressed",
+   "text": "It's a tie. How totally lame."
+  },
+  {
+   "id": "kill-1",
+   "event": "kill",
+   "when": "You destroy someone",
+   "how": "short, punchy",
+   "text": "Zapped!"
+  },
+  {
+   "id": "kill-2",
+   "event": "kill",
+   "when": "You destroy someone",
+   "how": "short, punchy",
+   "text": "Deleted!"
+  },
+  {
+   "id": "kill-3",
+   "event": "kill",
+   "when": "You destroy someone",
+   "how": "short, punchy",
+   "text": "Pixelated!"
+  },
+  {
+   "id": "double-kill-1",
+   "event": "double-kill",
+   "when": "You destroy two within a few seconds",
+   "how": "shouting",
+   "text": "Double zap!"
+  }
+ ]
+}

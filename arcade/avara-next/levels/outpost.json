@@ -1,0 +1,172 @@
+{
+  "name": "Kestrel Outpost",
+  "kind": "mission",
+  "designer": "Snabbles Games",
+  "message": "Take down the tower guns to open the keep. Clear the keep, then reach the pad.",
+  "sky": "#1b2440",
+  "ground": "#3b4234",
+  "accent": "#ffbe2e",
+  "mission": { "lives": 3, "team": 1 },
+  "solids": [
+    { "x": 60, "z": -1, "w": 124, "d": 2, "h": 6, "color": "#6d7380" },
+    { "x": 60, "z": 121, "w": 124, "d": 2, "h": 6, "color": "#6d7380" },
+    { "x": -1, "z": 60, "w": 2, "d": 124, "h": 6, "color": "#6d7380" },
+    { "x": 121, "z": 60, "w": 2, "d": 124, "h": 6, "color": "#6d7380" },
+
+    { "x": 27.5, "z": 40, "w": 55, "d": 2, "h": 5, "color": "#7b8190" },
+    { "x": 92.5, "z": 40, "w": 55, "d": 2, "h": 5, "color": "#7b8190" },
+
+    { "x": 30, "z": 63, "w": 5, "d": 5, "h": 6, "color": "#5f6675" },
+    { "x": 90, "z": 63, "w": 5, "d": 5, "h": 6, "color": "#5f6675" },
+    { "x": 34, "z": 59, "w": 3, "d": 1, "h": 2, "color": "#8a8f99" },
+    { "x": 86, "z": 59, "w": 3, "d": 1, "h": 2, "color": "#8a8f99" },
+
+    { "x": 45, "z": 50, "w": 4, "d": 1.5, "h": 2.2, "color": "#8a8f99" },
+    { "x": 75, "z": 50, "w": 4, "d": 1.5, "h": 2.2, "color": "#8a8f99" },
+    { "x": 60, "z": 70, "w": 6, "d": 1.5, "h": 2.2, "color": "#8a8f99" },
+    { "x": 20, "z": 76, "w": 3, "d": 3, "h": 3, "color": "#8a8f99" },
+    { "x": 100, "z": 76, "w": 3, "d": 3, "h": 3, "color": "#8a8f99" },
+    { "x": 24, "z": 20, "w": 4, "d": 4, "h": 1.5, "color": "#8a8f99" },
+    { "x": 96, "z": 24, "w": 4, "d": 4, "h": 1.5, "color": "#8a8f99" },
+
+    { "x": 44, "z": 86, "w": 22, "d": 2, "h": 6, "color": "#5f6675" },
+    { "x": 76, "z": 86, "w": 22, "d": 2, "h": 6, "color": "#5f6675" },
+    { "x": 60, "z": 112, "w": 56, "d": 2, "h": 6, "color": "#5f6675" },
+    { "x": 33, "z": 99, "w": 2, "d": 28, "h": 6, "color": "#5f6675" },
+    { "x": 87, "z": 99, "w": 2, "d": 28, "h": 6, "color": "#5f6675" },
+    { "x": 48, "z": 100, "w": 2, "d": 6, "h": 3, "color": "#8a8f99" },
+    { "x": 72, "z": 100, "w": 2, "d": 6, "h": 3, "color": "#8a8f99" },
+
+    { "x": 9, "z": 108, "w": 16, "d": 2, "h": 6, "color": "#6b5a3e" },
+    { "x": 16, "z": 100, "w": 2, "d": 18, "h": 6, "color": "#6b5a3e" },
+    { "x": 2.5, "z": 92, "w": 5, "d": 2, "h": 6, "color": "#6b5a3e" },
+    { "x": 14.5, "z": 92, "w": 3, "d": 2, "h": 6, "color": "#6b5a3e" }
+  ],
+  "objects": [
+    { "type": "spawn", "x": 60, "z": 8, "team": 1,
+      "angle": 0
+    },
+    { "type": "spawn", "x": 52, "z": 10, "team": 1,
+      "angle": 15
+    },
+    { "type": "spawn", "x": 68, "z": 10, "team": 1,
+      "angle": 345
+    },
+    { "type": "spawn", "x": 44, "z": 13, "team": 1,
+      "angle": 30
+    },
+    { "type": "spawn", "x": 76, "z": 13, "team": 1,
+      "angle": 330
+    },
+
+    { "type": "text", "input": "start", "text": "Kestrel Outpost. Two tower guns guard the keep." },
+
+    { "type": "area", "x": 60, "z": 34, "r": 5, "enter": "gate_open" },
+    { "type": "door", "x": 60, "z": 40, "w": 10, "d": 1.5, "h": 5, "dy": -5.2, "time": 1.5, "open": "gate_open", "color": "#a0704a" },
+    { "type": "text", "input": "gate_open", "text": "Gate open.", "once": true },
+
+    { "type": "turret", "x": 30, "z": 63, "y": 6, "angle": 180, "shield": 4, "speed": 70, "period": 1.0, "power": 1.4, "range": 45, "kill": "tower_down" },
+    { "type": "turret", "x": 90, "z": 63, "y": 6, "angle": 180, "shield": 4, "speed": 70, "period": 1.0, "power": 1.4, "range": 45, "kill": "tower_down" },
+    { "type": "text", "input": "tower_down", "text": "Tower gun down." },
+
+    { "type": "ufo", "x": 60, "z": 62, "y": 6, "shield": 4, "vision": 45, "motion": 18, "power": 1.0, "burst": 3, "charge": 2.4, "homesick": 1.0, "kill": "ufo_down" },
+
+    { "type": "goody", "x": 10, "z": 60, "item": "shields", "amount": 4, "respawn": 30 },
+    { "type": "goody", "x": 110, "z": 60, "item": "grenades", "amount": 2, "respawn": 30 },
+
+    { "type": "counter", "input": "tower_down", "n": 2, "output": "keep_open" },
+    { "type": "door", "x": 60, "z": 86, "w": 10, "d": 1.5, "h": 6, "dy": -6.2, "time": 2, "open": "keep_open", "color": "#a0704a" },
+    { "type": "text", "input": "keep_open", "text": "The keep is open." },
+
+    { "type": "ufo", "x": 60, "z": 100, "y": 4, "shield": 5, "vision": 40, "motion": 10, "vmax": 5, "power": 1.2, "burst": 3, "charge": 2.0, "homesick": 2.0, "on": false, "start": "keep_open", "kill": "ufo_down" },
+    { "type": "turret", "x": 60, "z": 109, "angle": 180, "shield": 5, "speed": 60, "period": 0.9, "power": 1.5, "range": 40, "on": false, "start": "keep_open", "kill": "keep_gun_down" },
+    { "type": "goody", "x": 38, "z": 108, "item": "shields", "amount": 5, "respawn": 20 },
+
+    { "type": "counter", "input": "ufo_down", "n": 2, "output": "ufos_clear" },
+    { "type": "and", "inputs": ["keep_open", "ufos_clear", "keep_gun_down"], "output": "all_clear" },
+    { "type": "text", "input": "all_clear", "text": "All clear. Get to the pad." },
+    { "type": "teleporter", "x": 80, "z": 106, "r": 2.5, "goal": true, "on": false, "start": "all_clear" },
+
+    { "type": "door", "x": 9, "z": 92, "w": 8, "d": 1.5, "h": 6, "dy": -6.2, "time": 1, "hit": "vault_open", "open": "vault_open", "color": "#c9a227" },
+    { "type": "text", "input": "vault_open", "text": "Vault open." },
+    { "type": "goody", "x": 6, "z": 100, "item": "booster", "amount": 1 },
+    { "type": "goody", "x": 11, "z": 103, "item": "missiles", "amount": 2 }
+  ],
+  "route": [
+    [60, 0, 22], [60, 0, 34], [60, 0, 46],
+    [40, 0, 55], [80, 0, 55],
+    [60, 0, 78], [60, 0, 92], [60, 0, 104], [80, 0, 106]
+  ],
+  "scenery": "crater",
+  "view": [
+    60,
+    16,
+    22,
+    180,
+    -15
+  ],
+  "haze": 0.0015,
+  "trim": "#ffbe2e",
+  "lamps": [
+    {
+      "at": [
+        30,
+        9.5,
+        63
+      ],
+      "to": [
+        34,
+        0,
+        52
+      ],
+      "angle": 0.6,
+      "c": "#ffcf70",
+      "i": 0.5
+    },
+    {
+      "at": [
+        90,
+        9.5,
+        63
+      ],
+      "to": [
+        86,
+        0,
+        52
+      ],
+      "angle": 0.6,
+      "c": "#ffcf70",
+      "i": 0.5
+    },
+    {
+      "at": [
+        60,
+        8,
+        88
+      ],
+      "to": [
+        60,
+        0,
+        100
+      ],
+      "angle": 0.7,
+      "c": "#ffe2a0",
+      "i": 0.45
+    },
+    {
+      "at": [
+        60,
+        7,
+        42
+      ],
+      "to": [
+        60,
+        0,
+        30
+      ],
+      "angle": 0.6,
+      "c": "#ffe2a0",
+      "i": 0.4
+    }
+  ]
+}

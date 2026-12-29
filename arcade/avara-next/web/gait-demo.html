@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-iWqtNkiF/947gnvndMqZ/+Cvffdnen+fTYjrSrLUdVs=' 'sha256-LjNW/qDuOJQBhf+0QJU5JtaQ71EpyzxmLzURoq0KVmA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://avara-next-relay.avara-next-relay.workers.dev; media-src 'self' data: blob: https://avara-next-relay.avara-next-relay.workers.dev; connect-src 'self' data: blob: https://avara-next-relay.avara-next-relay.workers.dev wss://avara-next-relay.avara-next-relay.workers.dev; worker-src 'self' blob:; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; manifest-src 'self'">
+<title>Avara Next: walker legs</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #1a1e26; overflow: hidden; color: #d8dde6; font: 13px/1.4 ui-monospace, Menlo, monospace; }
+  #help { position: fixed; left: 12px; top: 10px; text-shadow: 0 1px 2px #000; white-space: pre; pointer-events: none; }
+</style>
+<!-- The leg system (web/gait.js) on Juri Munkki's original walker meshes (MIT). Drive it:
+     W/S walk, A/D turn, C crouch, space toggles the autopilot. Each foot feels for its own
+     ground, so the walker stands across steps and turns on the spot by stepping. -->
+<script type="importmap">{ "imports": { "three": "../brand/logo/vendor/three.module.min.js" } }</script>
+</head>
+<body>
+<div id="help">W/S walk   A/D turn   C crouch   space: autopilot on/off   drag: orbit</div>
+<script type="module">
+import * as THREE from "three";
+import { Gait, WALKER } from "./gait.js";
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x1f2633);
+scene.fog = new THREE.Fog(0x1f2633, 25, 70);
+const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.05, 200);
+addEventListener("resize", () => { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); });
+scene.add(new THREE.HemisphereLight(0xcfe0ff, 0x30281e, 1.1));
+const sun = new THREE.DirectionalLight(0xffffff, 2.4);
+sun.position.set(8, 14, 6);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -20, right: 20, top: 20, bottom: -20 });
+scene.add(sun);
+
+// The ground and some steps: boxes, so feet can stand on different heights.
+const boxes = [];
+function box(x, z, w, d, h, color = 0x56606f) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshStandardMaterial({ color, roughness: 0.8 }));
+  m.position.set(x, h / 2, z);
+  m.castShadow = m.receiveShadow = true;
+  scene.add(m);
+  const b = { x0: x - w / 2, x1: x + w / 2, z0: z - d / 2, z1: z + d / 2, top: h, mesh: m };
+  boxes.push(b);
+  return b;
+}
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshStandardMaterial({ color: 0x2d3440, roughness: 0.9 }));
+floor.rotation.x = -Math.PI / 2;
+floor.receiveShadow = true;
+scene.add(floor);
+scene.add(new THREE.GridHelper(80, 80, 0x3c4656, 0x323a47));
+for (let i = 0; i < 5; i++) box(4 + i * 1.2, 0, 1.2, 6, 0.3 * (i + 1));
+box(10.6, 0, 2, 6, 1.5);
+box(-6, 5, 3, 3, 0.6, 0x6a5a48);
+box(-3, -6, 8, 0.8, 0.5, 0x6a5a48);
+const lift = box(-9, -3, 3, 3, 0.2, 0x4a6a8a);
+
+/** The first solid surface at or below `top` within `reach` at (x, z). */
+function ground(x, z, top, reach) {
+  let best = 0;
+  for (const b of boxes) if (x >= b.x0 && x <= b.x1 && z >= b.z0 && z <= b.z1 && b.top <= top + 1e-6) best = Math.max(best, b.top);
+  return top - best <= reach ? best : null;
+}
+
+// Juri's walker meshes.
+const names = ["Walker-Head", "Walker-Leg-High", "Walker-Leg-Low"];
+const meshes = {};
+await Promise.all(names.map(async (n) => (meshes[n] = await (await fetch(`../brand/look/models/json/${n}.json`)).json())));
+function geometry(name) {
+  const pos = [];
+  for (const f of meshes[name].faces) for (let i = 1; i + 1 < f.length; i++) pos.push(...f[0], ...f[i], ...f[i + 1]);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.computeVertexNormals();
+  return g;
+}
+const mat = (c) => new THREE.MeshStandardMaterial({ color: c, flatShading: true, roughness: 0.5, metalness: 0.15, side: THREE.DoubleSide });
+const head = new THREE.Mesh(geometry("Walker-Head"), mat(0x2f6fe0));
+head.castShadow = true;
+scene.add(head);
+const legMeshes = [0, 1].map((i) => ["Walker-Leg-High", "Walker-Leg-Low"].map((n) => {
+  const m = new THREE.Mesh(geometry(n), mat(0x3a3f48));
+  m.castShadow = true;
+  m.matrixAutoUpdate = false;
+  scene.add(m);
+  return m;
+}));
+// A ring under each planted foot, fading, so you can see each leg choose its footing.
+const prints = [];
+function footprint(p) {
+  const m = new THREE.Mesh(new THREE.RingGeometry(0.08, 0.14, 16), new THREE.MeshBasicMaterial({ color: 0x7fdcff, transparent: true, opacity: 0.8 }));
+  m.rotation.x = -Math.PI / 2;
+  m.position.set(p[0], p[1] + 0.01, p[2]);
+  scene.add(m);
+  prints.push({ m, life: 3 });
+}
+
+/** Points a leg mesh (pointing down its -Y from the joint) from `a` to `b`. */
+function place(m, a, b, heading, mirror) {
+  const down = new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]).normalize();
+  const y = down.clone().negate();
+  let x = new THREE.Vector3(Math.cos(heading), 0, -Math.sin(heading));
+  x.addScaledVector(y, -x.dot(y)).normalize();
+  const z = new THREE.Vector3().crossVectors(x, y);
+  // The right leg is the left one mirrored: a flipped x axis.
+  m.matrix.makeBasis(mirror ? x.clone().negate() : x, y, z).setPosition(a[0], a[1], a[2]);
+}
+
+// The body: what the simulation would give us.
+const body = { x: -2, y: 0, z: 0, heading: Math.PI / 2, stance: 1.7, pitch: 0, speed: 0 };
+const gait = new Gait(WALKER);
+const keys = new Set();
+let auto = true;
+addEventListener("keydown", (e) => { keys.add(e.code); if (e.code === "Space") auto = !auto; });
+addEventListener("keyup", (e) => keys.delete(e.code));
+let orbit = 0.8, tilt = 0.35, dragging = false;
+addEventListener("mousedown", () => (dragging = true));
+addEventListener("mouseup", () => (dragging = false));
+addEventListener("mousemove", (e) => { if (dragging) { orbit -= e.movementX * 0.005; tilt = Math.min(1.3, Math.max(0.05, tilt + e.movementY * 0.004)); } });
+
+let last = performance.now(), t = 0, wasPlanted = [true, true];
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000);
+  last = now;
+  t += dt;
+  // Drive: the autopilot walks a loop over the steps, stops to turn on the spot, crouches.
+  let fwd = 0, turn = 0, crouch = false;
+  if (auto) {
+    const c = t % 16;
+    if (c < 6) { fwd = 1; turn = 0.15; }
+    else if (c < 8) { turn = 1.2; }
+    else if (c < 12) { fwd = 1; turn = -0.25; }
+    else if (c < 13.5) { crouch = true; fwd = 0.5; }
+    else { turn = -1.2; }
+  } else {
+    fwd = (keys.has("KeyW") ? 1 : 0) - (keys.has("KeyS") ? 0.6 : 0);
+    turn = (keys.has("KeyA") ? 1 : 0) - (keys.has("KeyD") ? 1 : 0);
+    crouch = keys.has("KeyC");
+  }
+  body.speed += (fwd * 3.2 - body.speed) * Math.min(1, dt * 4);
+  body.heading += turn * 1.6 * dt;
+  body.x += Math.sin(body.heading) * body.speed * dt;
+  body.z += Math.cos(body.heading) * body.speed * dt;
+  body.stance += ((crouch ? 1.0 : 1.7) - body.stance) * Math.min(1, dt * 5);
+  lift.top = 0.2 + (Math.sin(t * 0.7) * 0.5 + 0.5) * 1.6;
+  lift.mesh.scale.y = lift.top / 0.2;
+  lift.mesh.position.y = lift.top / 2;
+  // Wrap back to the middle if it wanders off.
+  if (Math.hypot(body.x, body.z) > 22) { body.x *= -0.9; body.z *= -0.9; }
+
+  const g = gait.step({ ...body, dt }, ground);
+  // The body stands on the highest footing its legs found (the sim does this in game).
+  body.y += (Math.max(0, g.groundY) - body.y) * Math.min(1, dt * 10);
+
+  head.position.set(...g.head);
+  head.rotation.set(0, body.heading, 0);
+  for (let i = 0; i < 2; i++) {
+    const mirror = i === 1;
+    place(legMeshes[i][0], g.hips[i], g.knees[i], body.heading, mirror);
+    place(legMeshes[i][1], g.knees[i], g.feet[i], body.heading, mirror);
+    if (g.planted[i] && !wasPlanted[i]) footprint(g.feet[i]);
+    wasPlanted[i] = g.planted[i];
+  }
+  for (const p of prints) { p.life -= dt; p.m.material.opacity = Math.max(0, p.life / 3) * 0.8; }
+  while (prints.length && prints[0].life <= 0) { scene.remove(prints[0].m); prints.shift(); }
+
+  const target = new THREE.Vector3(body.x, body.y + 1.4, body.z);
+  camera.position.set(target.x + Math.sin(orbit) * Math.cos(tilt) * 9, target.y + Math.sin(tilt) * 9, target.z + Math.cos(orbit) * Math.cos(tilt) * 9);
+  camera.lookAt(target);
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
