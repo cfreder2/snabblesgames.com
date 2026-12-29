@@ -9,9 +9,10 @@ come from tools/games.py (GAMES and games/<slug>/itch.json): build games.py firs
 
 A game is played here one of three ways (`how` below):
   - "hosted": its itch.io build is copied into arcade/<slug>/play/ and served from this site;
-  - "itch": itch.io's own player in a frame (https://itch.io/embed-upload/<upload>), for a build too big to keep in
-    this repository (Sorry, the Museum is Closed is 274 MB, and every new build would add as much to the history);
-    it shows each new build the moment it's pushed to itch.io;
+  - "frame": a copy of our own served elsewhere, in a frame (`src`), for a build too big to keep in this repository:
+    Sorry, the Museum is Closed is 274 MB, and every new build would add as much to the history. Its copy on GitHub
+    Pages (its own repository's deploy) is always the newest. Not itch.io's player: that loads Google Analytics,
+    and this site promises no third-party tracking;
   - "own": a game that keeps its own copy under arcade/<slug>/ and is built elsewhere (Avara Next: its repository's
     tools/build-site.mjs --host snabbles); while it's coming soon it has no Play link here.
 """
@@ -32,7 +33,7 @@ esc = devlog.esc
 
 # How each game plays here. `aspect` is the frame's width over height (each game scales to its frame).
 ARCADE = {
-    "sorry-the-museum-is-closed": dict(how="itch", upload=20696199, aspect="16 / 9"),
+    "sorry-the-museum-is-closed": dict(how="frame", src="https://cfreder2.github.io/sorry-the-museum-is-closed/", aspect="16 / 9"),
     "avara-next": dict(how="own", aspect="16 / 9"),
     "far-gate-rising": dict(how="hosted", aspect="16 / 9"),
     "mantis": dict(how="hosted", aspect="16 / 9"),
@@ -54,7 +55,7 @@ def entries():
 
 
 def playable(g, a):
-    return not g.get("soon") and a["how"] in ("hosted", "itch")
+    return not g.get("soon") and a["how"] in ("hosted", "frame")
 
 
 # ---- fetching ------------------------------------------------------------------------
@@ -141,7 +142,7 @@ document.querySelector('.arcade-full').addEventListener('click', () => {
 
 def player_page(g, d, a):
     slug = g["slug"]
-    src = f"/arcade/{slug}/play/" if a["how"] == "hosted" else f"https://itch.io/embed-upload/{a['upload']}?color=100f18"
+    src = f"/arcade/{slug}/play/" if a["how"] == "hosted" else a["src"]
     poster = d["shots"][0] if d.get("shots") else None
     poster_html = f'<img src="/games/{slug}/{esc(poster)}" alt="">' if poster else ""
     itch = g.get("itch_url") or (games.ITCH + g["itch"] if g.get("itch") else None)

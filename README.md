@@ -12,6 +12,6 @@ python3 tools/arcade.py fetch <slug>   # butler fetch snabbles/<itch>:html into 
 python3 tools/arcade.py build
 ```
 
-Sorry, the Museum is Closed is too big to keep here (274 MB a build), so its arcade page runs itch.io's own player
-and is always the newest build. Avara Next keeps its own copy at `arcade/avara-next/`, built by its repository
+Sorry, the Museum is Closed is too big to keep here (274 MB a build), so its arcade page frames its own GitHub
+Pages copy (https://cfreder2.github.io/sorry-the-museum-is-closed/), which is always the newest build. Avara Next keeps its own copy at `arcade/avara-next/`, built by its repository
 (`tools/build-site.mjs --host snabbles`).
