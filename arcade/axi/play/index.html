@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AXI — A Magical Axolotl Adventure</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="A sneak preview of AXI: three stages of a magical axolotl adventure. Maisie is looking for her sister Junie. Plays on a phone or a keyboard.">
+<meta property="og:title" content="AXI — A Magical Axolotl Adventure">
+<meta property="og:description" content="A sneak preview: three stages, a pond, a cave and a frog king.">
+<meta property="og:type" content="website">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#2b1e5e">
+<style>
+  :root {
+    /* safe-area insets, read back by the game for control placement */
+    --sal: env(safe-area-inset-left, 0px);
+    --sar: env(safe-area-inset-right, 0px);
+    --sat: env(safe-area-inset-top, 0px);
+    --sab: env(safe-area-inset-bottom, 0px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: #2b1e5e;
+    /* the page must never scroll, zoom, or select under a thumb */
+    touch-action: none;
+    overscroll-behavior: none;
+    -webkit-user-select: none; user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #game, canvas {
+    display: block; width: 100%; height: 100%;
+    touch-action: none;
+    /* iOS puts up a selection loupe and a magnifier on long press unless every
+       one of these is off, and it ignores user-scalable=no in the viewport tag. */
+    -webkit-user-select: none; user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-drag: none;
+    -webkit-text-size-adjust: 100%;
+    caret-color: transparent;
+  }
+  #boot {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    color: #fff; font: 500 15px/1.5 system-ui, sans-serif; text-align: center;
+    padding: 24px;
+  }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="boot">Loading&hellip;</div>
+<script type="module" src="game.js?v=7ce8ad8feb"></script>
+</body>
+</html>

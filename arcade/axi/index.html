@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play axi · Snabbles Games Arcade</title>
+<meta name="description" content="A magical axolotl adventure. Help Maisie find her sister.">
+<meta property="og:title" content="Play axi · Snabbles Games Arcade">
+<meta property="og:description" content="A magical axolotl adventure. Help Maisie find her sister.">
+<meta property="og:image" content="https://snabblesgames.com/games/axi/og.jpg">
+<meta property="og:url" content="https://snabblesgames.com/arcade/axi/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#100f18">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Snabbles Games dev log" href="/devlog/feed.xml">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/arcade.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Snabbles Games, home"><img class="px" src="/img/brand/snabbles-compact-2x.png" width="466" height="64" alt="Snabbles Games"></a>
+    <nav><a href="/games/">Games</a><a href="/arcade/">Arcade</a><a class="wide" href="/devlog/">Dev log</a><a class="wide" href="/#contact">Contact</a></nav>
+  </div>
+</header>
+
+<main class="wrap arcade-player">
+  <p class="kicker"><a href="/arcade/">Arcade</a></p>
+  <h1>axi</h1>
+  <div class="arcade-stage" style="aspect-ratio: 16 / 9" data-src="/arcade/axi/play/" data-title="axi">
+    <button class="arcade-start" type="button" aria-label="Play axi"><img src="/games/axi/shot-01.webp" alt=""><span class="btn">Play</span></button>
+  </div>
+  <p class="arcade-actions"><button class="btn arcade-full" type="button">Full screen</button> <a class="btn ghost" href="/games/axi/">About the game</a> <a class="btn ghost" href="https://snabbles.itch.io/axi">On itch.io</a></p>
+  <p class="lead">A magical axolotl adventure. Help Maisie find her sister.</p>
+</main>
+<script>
+// The game loads when it's asked for, so the page costs nothing until then, and the click gives the game the
+// keyboard and lets it play sound.
+const stage = document.querySelector('.arcade-stage'), start = stage.querySelector('.arcade-start');
+function run() {
+  if (stage.querySelector('iframe')) return;
+  const f = document.createElement('iframe');
+  f.src = stage.dataset.src; f.title = stage.dataset.title;
+  f.allow = 'autoplay; fullscreen; gamepad; xr-spatial-tracking; clipboard-write';
+  f.setAttribute('allowfullscreen', '');
+  stage.appendChild(f); start.remove(); f.focus();
+  f.addEventListener('load', () => f.focus());
+}
+start.addEventListener('click', run);
+document.querySelector('.arcade-full').addEventListener('click', () => {
+  run();
+  const f = stage.querySelector('iframe'), go = stage.requestFullscreen || stage.webkitRequestFullscreen;
+  if (go) go.call(stage);
+  f.focus();
+});
+</script>
+<footer>
+  <div class="wrap">
+    <img class="px" src="/img/brand/snabbles-mark-small-32.png" width="32" height="32" alt="">
+    <span>© 2026 Snabbles Games, LLC</span> · <a href="/">Home</a> · <a href="/devlog/feed.xml">RSS</a> · <a href="/press/">Press kit</a> · <a href="/privacy/">Privacy</a>
+  </div>
+</footer>
+
+</body>
+</html>
