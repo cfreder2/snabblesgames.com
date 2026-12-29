@@ -87,6 +87,7 @@ export function buildMarsh() {
     [[13770, 30], [13800, 0], [14230, -4], [14260, 30]],
     [[15190, 30], [15220, -2], [15400, 0], [15430, 30]],
     [[16370, 30], [16400, 0], [16880, -4], [16910, 30]],
+    [[18930, 30], [18960, 0], [19160, -2], [19190, 30]],   // 12: a hummock among the far pads: the longest water in the marsh, halved
     [[20740, 30], [20770, 0], [21260, -4], [21290, 30]],
     [[22740, 30], [22770, 0], [GX + 500, -4], [GX + 560, -80], [GX + 560, -600]],
   ]));
@@ -94,7 +95,7 @@ export function buildMarsh() {
     { x0: 890, x1: 2720, y: W0 }, { x0: 2920, x1: 4420, y: W0 }, { x0: 4640, x1: 6230, y: W0 },
     { x0: 6440, x1: 7960, y: W0 }, { x0: 8190, x1: 9600, y: W0 }, { x0: 9790, x1: 11060, y: W0 },
     { x0: 11390, x1: 12200, y: W0 }, { x0: 12480, x1: 13780, y: W0 }, { x0: 14250, x1: 15200, y: W0 },
-    { x0: 15420, x1: 16380, y: W0 }, { x0: 16900, x1: 20750, y: W0 }, { x0: 21280, x1: 22750, y: W0 },
+    { x0: 15420, x1: 16380, y: W0 }, { x0: 16900, x1: 18940, y: W0 }, { x0: 19180, x1: 20750, y: W0 }, { x0: 21280, x1: 22750, y: W0 },
   ];
 
   // ------------------------------------------------------------- 1: the bank
@@ -172,7 +173,8 @@ export function buildMarsh() {
   // from the top leaf, open water and the tailwind again: glide with it to a drift of pads
   // far out. At dusk the mayflies rise off the mere in a long ribbon over it: go kill to
   // kill along it instead. Two moths in it pop you up. It ends over the pads
-  [18840, 19060, 19280, 19500, 19720, 19940, 20160, 20380, 20600].forEach((x, i) => pad(x, 180, i % 4 === 1 ? 324 + i : 0));
+  [18800, 19320, 19500, 19720, 19940, 20160, 20380, 20600].forEach((x, i) => pad(x, 180, i % 4 === 1 ? 324 + i : 0));
+  reed(19020, 0, 260, 0.05, 78); reed(19110, -1, 320, -0.04, 79, false);
   [[18330, -470], [18440, -490], [18550, -500], [18660, -495], [18770, -480], [18880, -460],
    [18990, -450], [19100, -470], [19210, -440], [19320, -415], [19430, -390], [19540, -370],
    [19650, -350], [19760, -335]]
@@ -196,7 +198,7 @@ export function buildMarsh() {
   const lotus = add(makeStem(GX, 0, { height: 440, seed: 51, leaves: false, flower: 330, goal: true, branches: [
     { at: 0.35, ang: -1.0, len: 130 }, { at: 0.6, ang: 1.0, len: 140 }] }));
 
-  const checkpoints = [80, 700, 2800, 4520, 6300, 8050, 9650, 11250, 12250, 13850, 16450, 20800, 22800].map(x => ({ x, y: 0 }));
+  const checkpoints = [80, 700, 2800, 4520, 6300, 8050, 9650, 11250, 12250, 13850, 16450, 19000, 20800, 22800].map(x => ({ x, y: 0 }));
   const hints = [
     { x: 220, y: -230, title: 'OPEN WATER', line: 'the wind comes in gusts · and the water is deep' },
     { x: 1000, y: -240, title: 'LILY PADS', line: 'they float, and dip at the rim · keep moving' },

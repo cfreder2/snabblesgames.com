@@ -137,6 +137,7 @@ export function buildAlien() {
   stalk(9180, -2, 320, 15, [{ at: 0.6, ang: 1.0, len: 120 }], 300);
 
   // ------------------------------------------------------------- 5: air jellies
+  cap(10170, A0, { stalk: 70, w: 220, bounce: 950, hue: 1 });   // under the end of the jellies' line: where a chain that ends there comes down
   cap(10660, A0, { stalk: 50, w: 300, bounce: 1050 });                 // the way across without them: a puffball where a glide comes down
   // the first over ground, for practice; the line ends a third of the way over, and its
   // throw comes down on the gauntlet's bank: the rest is the puffball's
@@ -153,7 +154,11 @@ export function buildAlien() {
   // the acid throws you up to them. Catch the first on the way up, swing on along them,
   // and let go over the acid toward the far bank.
   stalk(13620, -2, 300, 31, [{ at: 0.55, ang: 1.0, len: 120 }]);
-  cap(15330, A0, { stalk: 50, w: 200, bounce: 1300 });   // where a glide off the bank comes down: a big one
+  // (a third of all the moon's deaths were here: one puffball 950 out, 200 wide, and a
+  // glide that came down a body short of it. Now a hop to a first one that throws you on
+  // to the big one, and the big one broader)
+  cap(14770, A0, { stalk: 80, w: 190, bounce: 1000, hue: 1 });
+  cap(15310, A0, { stalk: 50, w: 290, bounce: 1300 });   // where a glide off the bank comes down: a big one
   tendril(15750, -995, 400, 45);
   tendril(16290, -1015, 420, 46);
   tendril(16830, -995, 400, 47);

@@ -4,7 +4,7 @@
  * liquids, the rising air, and the creatures only they have. Same neon low-poly as
  * draw.js, whose helpers it borrows.
  */
-import { glow, poly, ell } from './draw.js';
+import { glow, poly, ell, drawKeyLine } from './draw.js';
 import { rexPose, REX } from './trex.js';
 const { hypot, sin, cos, atan2, max, min, abs, PI, floor } = Math;
 
@@ -59,6 +59,22 @@ export const WORLD_THEMES = {
     banner: '#ffd27a', island: '#163a44', islandEdge: 'rgba(255,220,160,0.3)',
     hullFill: '#1a0f08', hullEdge: '#e8a864', hullCore: '#fff0d8', hullMark: 'rgba(232,168,100,0.25)',
     palmEdge: '#5ad68a', palmCore: '#d8ffe4',
+  },
+  // the temple: a jungle before dawn, green going to gold at the horizon; worked stone the
+  // colour of old honey; lianas and great leaves
+  temple: {
+    sky: [[0, '#031412'], [0.45, '#0a3a30'], [0.75, '#2f6a3c'], [0.9, '#c9a94a'], [1, '#ffe08a']],
+    body: 'sun', stars: false, clouds: true, particles: 'fireflies', layers: 'temple', layerVPar: 0.3,
+    layerCol: ['#0c2a26', '#0b3327', '#0a3d27'], layerEdge: ['rgba(255,220,130,0.10)', 'rgba(160,255,170,0.14)', 'rgba(170,255,160,0.2)'], haze: '10,50,34',
+    greenCol: ['#103a32', '#0e4030', '#0c4a2c'], roofCol: ['rgba(255,200,90,0.3)', 'rgba(255,200,90,0.5)', 'rgba(255,200,90,0.8)'], bloomCol: ['rgba(255,120,90,0.5)', 'rgba(255,110,90,0.75)', 'rgba(255,100,90,0.95)'],
+    stemFill: '#06180f', stemEdge: '#58d68a', stemCore: '#e0ffe8',
+    leafFill: '#06281a', leafEdge: '#3df08a', leafCore: '#d8ffe4', vein: 'rgba(61,240,138,0.38)',
+    bladeEdge: '#a8e05a', bladeCore: '#f2ffd0', vineEdge: '#c8d86a',
+    padFill: '#0c3a22', padEdge: '#6affb0', padCore: '#e0fff0',
+    groundFill: '#14110a', groundEdge: '#e8b85a', groundCore: '#fff2cc', tuft: 'rgba(120,230,120,0.4)',
+    water: 'rgba(2,26,24,0.93)', waterEdge: '#3fe0c0', waterCore: '#d8fff6', glint: '120,255,220',
+    facet: 'rgba(88,214,138,0.22)', cattail: '#5a3a16', cattailEdge: '#ffc870',
+    banner: '#ffd27a', island: '#14110a', islandEdge: 'rgba(232,184,90,0.5)',
   },
   // world -1 (the meadow's secret): a junk-planet sky gone psychedelic, Sakaar's, its hues
   // drifting; jagged mountains in neon; a far city of onion domes, temple spires and
@@ -137,6 +153,14 @@ export function layerItem(name, L, rnd, x) {
     if (r < 0.4) return { kind: 'farpalm', x, h: 120 + rnd() * 130, lean: (rnd() - 0.5) * 0.6, ph: rnd() * 6 };
     if (r < 0.75) return { kind: 'bloom', x, w: 40 + rnd() * 60, h: 30 + rnd() * 40, ph: rnd() * 6 };
     return { kind: 'piling', x, h: 40 + rnd() * 110, w: 5 + rnd() * 4, ph: rnd() * 6 };
+  }
+  if (name === 'temple') {
+    const r = rnd();
+    if (L === 0) return r < 0.6 ? { kind: 'peak', x, h: 380 + rnd() * 420, w: 300 + rnd() * 380, ph: rnd() * 6 } : { kind: 'hills', x, w: 500 + rnd() * 500, h: 140 + rnd() * 180, ph: rnd() * 6 };
+    if (L === 1) return r < 0.55 ? { kind: 'treefern', x, h: 170 + rnd() * 200, w: 5 + rnd() * 3, lean: (rnd() - 0.5) * 0.35, n: 7, fl: 60 + rnd() * 40, ph: rnd() * 6 } : { kind: 'farpalm', x, h: 150 + rnd() * 140, lean: (rnd() - 0.5) * 0.5, ph: rnd() * 6 };
+    if (r < 0.45) return { kind: 'farpalm', x, h: 120 + rnd() * 140, lean: (rnd() - 0.5) * 0.6, ph: rnd() * 6 };
+    if (r < 0.8) return { kind: 'treefern', x, h: 90 + rnd() * 120, w: 4 + rnd() * 2, lean: (rnd() - 0.5) * 0.4, n: 6, fl: 40 + rnd() * 30, ph: rnd() * 6 };
+    return { kind: 'bloom', x, w: 40 + rnd() * 60, h: 30 + rnd() * 40, ph: rnd() * 6 };
   }
   if (name === 'sakaar') {
     const r = rnd();
@@ -1774,4 +1798,304 @@ export function drawHyperspace(R, u, out) {
   if (!out && u > 0.8) { ctx.fillStyle = `rgba(255,255,255,${(u - 0.8) * 5})`; ctx.fillRect(0, 0, w, h); }
   if (out) { ctx.fillStyle = `rgba(255,255,255,${max(0, 0.9 - u * 2)})`; ctx.fillRect(0, 0, w, h); }
   ctx.globalCompositeOperation = 'source-over';
+}
+
+/* ---------------------------------------------------------------- what is carved, and the doors */
+// Carvings in worked stone (a world's `glyphs`): a few lines each, cut shallow, catching
+// the light. They are the story, for whoever looks: who has always been here.
+//   offer   a mantis, standing, holds a flower out to three who kneel
+//   door    a mantis stepping out of a flower ringed like a door
+//   saucer  a disc over a stepped pyramid, lines of light down from it
+//   eye     the mantis's face, the two great eyes, over a lintel
+export function drawGlyphs(R, list, v) {
+  const { ctx } = R;
+  // carved in the stone, so only where there is stone: a carving near a stair ran out over
+  // the steps and into the air (what is inside a hollow is on its back wall, and is not cut)
+  const cut = R.stone && list.some(g => !g.inside);
+  if (cut) { ctx.save(); ctx.clip(R.stone); }
+  for (const g of list) {
+    if (g.x < v.x0 - 300 || g.x > v.x1 + 300) continue;
+    const p = new Path2D(), s = g.s || 1, X = (x) => g.x + x * s, Y = (y) => g.y + y * s;
+    const L = (...q) => { p.moveTo(X(q[0]), Y(q[1])); for (let i = 2; i < q.length; i += 2) p.lineTo(X(q[i]), Y(q[i + 1])); };
+    const C = (x, y, r) => { p.moveTo(X(x) + r * s, Y(y)); p.arc(X(x), Y(y), r * s, 0, PI * 2); };
+    // a mantis, upright, facing d: abdomen, long neck, head and eyes, a foreleg raised
+    const mantis = (x, y, d) => {
+      L(x - 34 * d, y, x - 6 * d, y - 22, x + 4 * d, y - 64); L(x - 34 * d, y, x - 12 * d, y - 6, x - 6 * d, y - 22);
+      L(x + 4 * d, y - 64, x + 14 * d, y - 76, x + 2 * d, y - 84, x + 4 * d, y - 64); C(x + 9 * d, y - 76, 2.5);
+      L(x + 2 * d, y - 84, x - 10 * d, y - 104); L(x + 6 * d, y - 86, x + 2 * d, y - 108);
+      L(x + 2 * d, y - 52, x + 22 * d, y - 60, x + 30 * d, y - 44); L(x - 2 * d, y - 30, x + 12 * d, y + 4); L(x - 16 * d, y - 12, x - 22 * d, y + 4); L(x - 8 * d, y - 20, x - 2 * d, y + 4);
+    };
+    const flower = (x, y, r) => { C(x, y, r * 0.35); for (let k = 0; k < 6; k++) { const a = k * PI / 3; L(x + cos(a) * r * 0.35, y + sin(a) * r * 0.35, x + cos(a - 0.3) * r, y + sin(a - 0.3) * r, x + cos(a + 0.3) * r, y + sin(a + 0.3) * r, x + cos(a) * r * 0.35, y + sin(a) * r * 0.35); } };
+    const kneeler = (x, y) => { C(x, y - 34, 6); L(x, y - 28, x + 2, y - 8, x + 16, y - 4, x + 16, y + 4); L(x + 2, y - 8, x - 10, y + 4); L(x, y - 22, x - 14, y - 30); };
+    if (g.kind === 'offer') { mantis(-70, 40, 1); flower(-26, -8, 15); L(-26, 7, -26, 20); kneeler(40, 40); kneeler(84, 40); kneeler(128, 40); L(-130, 46, 160, 46); L(-130, -80, 160, -80); }
+    else if (g.kind === 'door') { flower(0, -20, 46); C(0, -20, 60); C(0, -20, 72); mantis(18, 62, 1); L(-90, 68, 100, 68); }
+    else if (g.kind === 'saucer') {
+      p.moveTo(X(-60), Y(-50)); p.ellipse(X(0), Y(-50), 60 * s, 12 * s, 0, PI, PI * 3); p.moveTo(X(-24), Y(-58)); p.ellipse(X(0), Y(-58), 24 * s, 14 * s, 0, PI, PI * 2);
+      for (const dx of [-36, -12, 12, 36]) L(dx, -36, dx * 1.5, 14);
+      L(-70, 60, -70, 40, -46, 40, -46, 24, -22, 24, -22, 10, 22, 10, 22, 24, 46, 24, 46, 40, 70, 40, 70, 60);
+    } else if (g.kind === 'eye') {
+      L(-50, -10, 0, 40, 50, -10, 30, -34, -30, -34, -50, -10); p.moveTo(X(-10), Y(-12)); p.ellipse(X(-26), Y(-12), 16 * s, 11 * s, 0.5, 0, PI * 2); p.moveTo(X(42), Y(-12)); p.ellipse(X(26), Y(-12), 16 * s, 11 * s, -0.5, 0, PI * 2);
+      C(-24, -10, 3); C(24, -10, 3); L(-30, -34, -60, -70); L(30, -34, 60, -70); L(-90, 56, 90, 56);
+    }
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    ctx.strokeStyle = 'rgba(0,0,0,0.55)'; ctx.lineWidth = 3.4; ctx.stroke(p);
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.strokeStyle = g.col || 'rgba(232,184,90,0.42)'; ctx.lineWidth = 1.6; ctx.stroke(p);
+    // lit by the mantis when it is near, as everything is
+    if (R.lit) { ctx.strokeStyle = R.lit.style; ctx.lineWidth = 2; ctx.stroke(p); }
+    ctx.globalCompositeOperation = 'source-over';
+  }
+  if (cut) ctx.restore();
+}
+
+// A flower that is a door: every world's goal. Rings turning round it, seen a little from
+// the side, and motes drawn up into it.
+export function drawPortal(R, G) {
+  const gl = G.world.goal; if (!gl || !gl.chain || G.world.chest) return;
+  const N = gl.chain.nodes, q = gl.chain.plant.nodes[N[N.length - 1]], { ctx } = R, t = R.t;
+  ctx.globalCompositeOperation = 'lighter';
+  for (let k = 0; k < 4; k++) {
+    const r = 46 + k * 22 + 5 * sin(t * 1.3 + k), a = 0.34 - k * 0.07;
+    ctx.strokeStyle = `hsla(${(300 + k * 26 + t * 20) % 360},100%,72%,${a})`; ctx.lineWidth = 2.2 - k * 0.35;
+    ctx.beginPath(); ctx.ellipse(q.x, q.y, r, r * (0.42 + 0.08 * sin(t * 0.7 + k * 1.7)), t * (k % 2 ? -0.5 : 0.4) + k, 0, PI * 2); ctx.stroke();
+  }
+  for (let k = 0; k < 14; k++) {
+    const u = (t * 0.35 + k / 14) % 1, a = k * 2.4 + t * 0.6, r = 130 * (1 - u);
+    ctx.fillStyle = `rgba(255,190,245,${0.7 * u})`; ctx.fillRect(q.x + cos(a) * r, q.y + sin(a) * r * 0.5 + 70 * (1 - u), 2, 2);
+  }
+  const g = ctx.createRadialGradient(q.x, q.y, 0, q.x, q.y, 90);
+  g.addColorStop(0, 'rgba(255,170,240,0.22)'); g.addColorStop(1, 'rgba(255,120,230,0)');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(q.x, q.y, 90, 0, PI * 2); ctx.fill();
+  ctx.globalCompositeOperation = 'source-over';
+}
+
+// The hollows in worked stone: a world's `caves` ({ rects: [x0, y0, x1, y1], torches }).
+// Dark, their edges cut square, torches burning in them. Drawn over the stone they are in.
+export function drawCaves(R, C, v) {
+  const { ctx } = R, t = R.t;
+  const p = new Path2D();
+  for (const [x0, y0, x1, y1] of C.rects) { if (x1 < v.x0 || x0 > v.x1) continue; p.rect(x0, y0, x1 - x0, y1 - y0); }
+  ctx.fillStyle = '#050403'; ctx.fill(p);
+  // the courses of the masonry, faint, on the back wall
+  ctx.save(); ctx.clip(p);
+  ctx.strokeStyle = 'rgba(232,184,90,0.07)'; ctx.lineWidth = 1; ctx.beginPath();
+  const xa = Math.floor(v.x0 / 90) * 90, ya = Math.floor(v.y0 / 46) * 46;
+  for (let y = ya; y < v.y1; y += 46) { ctx.moveTo(v.x0, y); ctx.lineTo(v.x1, y); for (let x = xa + (Math.round(y / 46) % 2 ? 45 : 0); x < v.x1; x += 90) { ctx.moveTo(x, y); ctx.lineTo(x, y + 46); } }
+  ctx.stroke();
+  // torchlight
+  ctx.globalCompositeOperation = 'lighter';
+  for (const [x, y] of C.torches || []) {
+    if (x < v.x0 - 300 || x > v.x1 + 300) continue;
+    const f = 0.8 + 0.2 * sin(t * 9 + x) * sin(t * 5.3 + x * 0.3), r = 230 * f;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, `rgba(255,180,80,${0.3 * f})`); g.addColorStop(0.4, `rgba(255,120,40,${0.1 * f})`); g.addColorStop(1, 'rgba(255,90,20,0)');
+    ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2);
+    ctx.fillStyle = `rgba(255,230,150,${0.9 * f})`; ctx.beginPath(); ctx.ellipse(x, y - 6, 4, 9 * f, 0, 0, PI * 2); ctx.fill();
+    ctx.strokeStyle = 'rgba(232,184,90,0.7)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, y + 2); ctx.lineTo(x, y + 22); ctx.moveTo(x - 6, y + 2); ctx.lineTo(x + 6, y + 2); ctx.stroke();
+  }
+  // the hatches in the roof: daylight coming down through each, so the way out is a hole
+  // you can see and not a ceiling you happen to pass through
+  for (const hch of C.hatches || []) {
+    if (hch.x1 < v.x0 - 200 || hch.x0 > v.x1 + 200) continue;
+    const g = ctx.createLinearGradient(0, hch.y, 0, hch.y + 560);
+    g.addColorStop(0, 'rgba(200,255,220,0.34)'); g.addColorStop(1, 'rgba(200,255,220,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(hch.x0, hch.y); ctx.lineTo(hch.x1, hch.y); ctx.lineTo(hch.x1 + 70, hch.y + 560); ctx.lineTo(hch.x0 - 70, hch.y + 560); ctx.closePath(); ctx.fill();
+    for (let i = 0; i < 9; i++) { const u = (t * 0.12 + i / 9) % 1; ctx.fillStyle = `rgba(220,255,235,${0.5 * Math.sin(u * PI)})`; ctx.fillRect(hch.x0 + (hch.x1 - hch.x0) * ((i * 0.37) % 1) + sin(t + i) * 8, hch.y + u * 420, 2, 2); }
+  }
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.restore();
+  ctx.strokeStyle = 'rgba(232,184,90,0.28)'; ctx.lineWidth = 1.4; ctx.stroke(p);
+}
+
+// A temple's pendulum (traps.js): the ropes from its pivot to the slab's ends, the ring it
+// hangs from, and the carved weight under the slab. The slab itself is drawn as a plant.
+export function drawPendulum(R, pl) {
+  const { ctx } = R, P = pl.pend, N = pl.chains[0].nodes, a = pl.nodes[N[0]], b = pl.nodes[N[N.length - 1]], cx = (a.x + b.x) / 2;
+  const ropes = new Path2D(); ropes.moveTo(P.px, P.py); ropes.lineTo(a.x + 12, a.y); ropes.moveTo(P.px, P.py); ropes.lineTo(b.x - 12, b.y);
+  glow(ctx, ropes, '#c8b070', '#fff0c8', 0.9, 0.7);
+  const ring = new Path2D(); ring.arc(P.px, P.py, 12, 0, PI * 2); glow(ctx, ring, '#e8b85a', '#fff2cc', 1.1, 0.9);
+  const w = new Path2D(); w.moveTo(a.x + 6, a.y + 8); w.lineTo(b.x - 6, b.y + 8); w.lineTo(cx + 46, a.y + 58); w.lineTo(cx, a.y + 84); w.lineTo(cx - 46, a.y + 58); w.closePath();
+  ctx.fillStyle = '#14110a'; ctx.fill(w); glow(ctx, w, '#e8b85a', '#fff2cc', 1.1, 0.8);
+  const eye = new Path2D(); eye.ellipse(cx - 18, a.y + 36, 12, 8, 0.5, 0, PI * 2); eye.moveTo(cx + 30, a.y + 36); eye.ellipse(cx + 18, a.y + 36, 12, 8, -0.5, 0, PI * 2);
+  ctx.strokeStyle = 'rgba(232,184,90,0.5)'; ctx.lineWidth = 1.4; ctx.stroke(eye);
+}
+
+// The boulder (traps.js): a great ball of worked stone, its courses turning as it rolls.
+export function drawBoulder(R, b, v) {
+  if (b.state === 'gone' || b.x + b.r < v.x0 || b.x - b.r > v.x1) return;
+  const { ctx } = R, r = b.r;
+  ctx.save(); ctx.translate(b.x, b.y);
+  const disc = new Path2D(); disc.arc(0, 0, r, 0, PI * 2);
+  ctx.fillStyle = '#17120a'; ctx.fill(disc);
+  ctx.save(); ctx.rotate(b.a); ctx.clip(disc);
+  const lines = new Path2D();
+  for (let k = -3; k <= 3; k++) { lines.moveTo(-r, k * r * 0.3); lines.lineTo(r, k * r * 0.3); for (let j = -3; j <= 3; j++) { const x = j * r * 0.42 + (k % 2 ? r * 0.21 : 0); lines.moveTo(x, k * r * 0.3); lines.lineTo(x, (k + 1) * r * 0.3); } }
+  ctx.strokeStyle = 'rgba(232,184,90,0.3)'; ctx.lineWidth = 1.3; ctx.stroke(lines);
+  // the face carved on it, coming round
+  const face = new Path2D(); face.ellipse(-r * 0.3, -r * 0.1, r * 0.2, r * 0.13, 0.5, 0, PI * 2); face.moveTo(r * 0.5, -r * 0.1); face.ellipse(r * 0.3, -r * 0.1, r * 0.2, r * 0.13, -0.5, 0, PI * 2);
+  face.moveTo(-r * 0.25, r * 0.3); face.lineTo(0, r * 0.5); face.lineTo(r * 0.25, r * 0.3);
+  ctx.strokeStyle = 'rgba(255,214,130,0.6)'; ctx.lineWidth = 2; ctx.stroke(face);
+  ctx.restore();
+  glow(ctx, disc, '#e8b85a', '#fff2cc', 1.6, b.state === 'wait' ? 0.6 : 1);
+  ctx.restore();
+  // dust where it meets the ground
+  if (b.state === 'roll' && b.v > 80) {
+    ctx.globalCompositeOperation = 'lighter';
+    for (let k = 0; k < 8; k++) { const u = (R.t * 2.2 + k / 8) % 1; ctx.fillStyle = `rgba(255,220,160,${0.4 * (1 - u)})`; ctx.fillRect(b.x - r * 0.4 - u * 120 + sin(k * 7) * 20, b.y + r - 4 - u * 46 * (0.4 + (k % 3) * 0.3), 3, 3); }
+    ctx.globalCompositeOperation = 'source-over';
+  }
+}
+
+/* A hollow's doorways, seen from outside (a world's caves.doors: x, the floor's y, height,
+   and tread, the width of the step above). Each is a GATE built into the pyramid's side,
+   of the pyramid's own stone: a squared block that fills the notch of the next step, so
+   its roof is that step's tread carried on, and stands out a little over the step below
+   on a plinth, its face battered as a pylon's is. In it a corbelled arch, the stones
+   stepping in to a capstone, as these builders made them. The mouth is black at its rim
+   and lit from deep inside, so it has depth: a passage with a light down it. A cornice,
+   the courses of the masonry, an eye carved over the capstone, a torch in the wall either
+   side, and the light from within lying across the step in front.
+
+   Drawn in two passes, because the stair is: the gate and the whole mouth go behind the
+   animal (it walks in front of the wall, then in), and after the ground is drawn the part
+   of the mouth that is in the riser is drawn again over it. */
+const archPath = (d) => {
+  const p = new Path2D(), x0 = d.x - 58, x1 = d.x + 78, y = d.y, s = 15;
+  p.moveTo(x0, y); p.lineTo(x0, y - 84);
+  p.lineTo(x0 + s, y - 84); p.lineTo(x0 + s, y - 106); p.lineTo(x0 + 2 * s, y - 106); p.lineTo(x0 + 2 * s, y - 128); p.lineTo(x0 + 3 * s, y - 128); p.lineTo(x0 + 3 * s, y - 150);
+  p.lineTo(x1 - 3 * s, y - 150); p.lineTo(x1 - 3 * s, y - 128); p.lineTo(x1 - 2 * s, y - 128); p.lineTo(x1 - 2 * s, y - 106); p.lineTo(x1 - s, y - 106); p.lineTo(x1 - s, y - 84); p.lineTo(x1, y - 84);
+  p.lineTo(x1, y); p.closePath(); return p;
+};
+function archLight(R, d, k) {
+  const { ctx } = R, t = R.t, f = 0.82 + 0.18 * sin(t * 7.1 + d.x) * sin(t * 4.3 + d.x * 0.7), a = archPath(d);
+  ctx.fillStyle = `rgba(0,0,0,${k})`; ctx.fill(a);
+  ctx.save(); ctx.clip(a);
+  ctx.globalCompositeOperation = 'lighter';
+  // the light down the passage: bright and small far in, fading to nothing at the mouth
+  const cx = d.x + 10, cy = d.y - 58;   // the middle of the mouth: lit alike both sides of the stair's line
+  const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, 118);
+  g.addColorStop(0, `rgba(255,236,170,${f * k})`); g.addColorStop(0.16, `rgba(255,176,84,${0.85 * f * k})`); g.addColorStop(0.5, `rgba(190,80,26,${0.4 * f * k})`); g.addColorStop(1, 'rgba(60,16,4,0)');
+  ctx.fillStyle = g; ctx.fillRect(d.x - 70, d.y - 170, 170, 172);
+  // the passage itself, going away: frame within frame, each smaller and nearer the light
+  ctx.lineWidth = 1.2;
+  for (const u of [0.72, 0.5, 0.32]) {
+    ctx.strokeStyle = `rgba(255,190,110,${0.34 * (1.1 - u) * k})`;
+    const w = 68 * u, h = 120 * u, bx = cx - w, by = d.y - (d.y - cy) * (1 - u) - 4 * u;
+    ctx.strokeRect(bx, by - h, w * 2, h);
+  }
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.restore();
+}
+// the slab that shuts a gate, in its mouth: it goes up into the lintel as the gate opens
+function doorSlab(R, d, k) {
+  if (d.open >= 1) return;
+  const { ctx } = R, up = d.open * 156, a = archPath(d);
+  ctx.save(); ctx.clip(a);
+  const y0 = d.y - 152 - up, slab = new Path2D(); slab.rect(d.x - 60, y0, 140, 154);
+  ctx.fillStyle = `rgba(30,23,12,${k})`; ctx.fill(slab);
+  const c = new Path2D();
+  for (let r = 1; r < 4; r++) { c.moveTo(d.x - 60, y0 + r * 38); c.lineTo(d.x + 80, y0 + r * 38); }
+  c.ellipse(d.x - 8, y0 + 62, 13, 8, 0.45, 0, PI * 2); c.moveTo(d.x + 41, y0 + 62); c.ellipse(d.x + 28, y0 + 62, 13, 8, -0.45, 0, PI * 2);
+  c.moveTo(d.x - 26, y0 + 86); c.lineTo(d.x + 10, y0 + 104); c.lineTo(d.x + 46, y0 + 86);
+  ctx.strokeStyle = `rgba(232,184,90,${0.5 * k})`; ctx.lineWidth = 1.4; ctx.stroke(c);
+  // the light under it as it lifts
+  if (d.open > 0) { ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = `rgba(255,220,150,${0.9 * k})`; ctx.fillRect(d.x - 60, y0 + 152, 140, 3); ctx.globalCompositeOperation = 'source-over'; }
+  ctx.restore();
+}
+// the first pass: behind the plants and the animal
+export function drawDoorsBack(R, C, v) {
+  const { ctx } = R, t = R.t, T = R.T;
+  for (const d of C.doors || []) {
+    if (d.x < v.x0 - 600 || d.x > v.x1 + 500) continue;
+    const X = x => d.x + x, Y = y => d.y + y, TW = d.tread || 230, H = 2 * d.h, lit = 0.3 + 0.7 * (d.open ?? 1), f = lit * (0.82 + 0.18 * sin(t * 7.1 + d.x) * sin(t * 4.3 + d.x * 0.7));
+    // the block: from a plinth out over the lower step, its face leaning back, up to the
+    // level of the next step's tread and along to where that step begins
+    const block = new Path2D();
+    block.moveTo(X(-112), Y(0)); block.lineTo(X(-112), Y(-16)); block.lineTo(X(-98), Y(-16)); block.lineTo(X(-86), Y(-H + 16));
+    block.lineTo(X(-100), Y(-H + 16)); block.lineTo(X(-100), Y(-H)); block.lineTo(X(TW), Y(-H)); block.lineTo(X(TW), Y(0)); block.closePath();
+    ctx.fillStyle = T.groundFill; ctx.fill(block);
+    ctx.save(); ctx.clip(block);
+    // the courses of its masonry, as the pyramid's
+    const c = new Path2D();
+    for (let k = 1; k * 37 < H; k++) { const y = Y(-k * 37); c.moveTo(X(-112), y); c.lineTo(X(TW), y); for (let x = -112 + (k % 2 ? 46 : 0); x < TW; x += 92) { c.moveTo(X(x), y); c.lineTo(X(x), y + 37); } }
+    ctx.strokeStyle = 'rgba(232,184,90,0.2)'; ctx.lineWidth = 1; ctx.stroke(c);
+    // lit by its own doorway and its torches
+    ctx.globalCompositeOperation = 'lighter';
+    const halo = ctx.createRadialGradient(X(10), Y(-74), 30, X(10), Y(-74), 250);
+    halo.addColorStop(0, `rgba(255,160,70,${0.4 * f})`); halo.addColorStop(1, 'rgba(255,110,40,0)');
+    ctx.fillStyle = halo; ctx.fillRect(X(-260), Y(-H - 20), 560, H + 30);
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.restore();
+    glow(ctx, block, T.groundEdge, T.groundCore, 1.5, 0.8);
+    // the cornice under its roof, and a band over the door
+    const band = new Path2D(); band.moveTo(X(-86), Y(-H + 16)); band.lineTo(X(TW), Y(-H + 16)); band.moveTo(X(-90), Y(-H + 30)); band.lineTo(X(TW), Y(-H + 30));
+    band.moveTo(X(-92), Y(-170)); band.lineTo(X(112), Y(-170));
+    ctx.strokeStyle = 'rgba(255,200,120,0.55)'; ctx.lineWidth = 1.4; ctx.stroke(band);
+    // two pilasters framing the door
+    const pil = new Path2D(); for (const x of [-84, 86]) { pil.rect(X(x), Y(-170), 18, 170); }
+    ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.fill(pil); ctx.strokeStyle = 'rgba(255,200,120,0.5)'; ctx.lineWidth = 1.3; ctx.stroke(pil);
+    // the mouth, and the stones of its arch
+    archLight(R, d, 1); doorSlab(R, d, 1);
+    glow(ctx, archPath(d), '#ffb85a', '#fff2cc', 2.2, 1);
+    // the eye over the capstone
+    const eye = new Path2D();
+    eye.ellipse(X(-8), Y(-190), 13, 8, 0.45, 0, PI * 2); eye.moveTo(X(41), Y(-190)); eye.ellipse(X(28), Y(-190), 13, 8, -0.45, 0, PI * 2);
+    eye.moveTo(X(-28), Y(-176)); eye.lineTo(X(10), Y(-160)); eye.lineTo(X(48), Y(-176));
+    ctx.strokeStyle = 'rgba(255,214,130,0.75)'; ctx.lineWidth = 1.6; ctx.stroke(eye);
+    // a torch in the wall either side. The near one is the lever: pulled, it tips toward the door
+    for (const bx of [-75, 95]) {
+      const by = -112, fl = 0.8 + 0.2 * sin(t * 9 + bx + d.x), tip = bx < 0 ? min(1, (d.open || 0) * 3) * 0.95 : 0;
+      ctx.save(); ctx.translate(X(bx), Y(by + 30)); ctx.rotate(tip);
+      ctx.strokeStyle = 'rgba(232,184,90,0.95)'; ctx.lineWidth = bx < 0 ? 3 : 2; ctx.beginPath(); ctx.moveTo(0, -26); ctx.lineTo(0, 0); ctx.moveTo(-7, -26); ctx.lineTo(7, -26); ctx.stroke();
+      if (bx < 0) { ctx.fillStyle = 'rgba(232,184,90,0.95)'; ctx.beginPath(); ctx.arc(0, 0, 5, 0, PI * 2); ctx.fill(); }
+      ctx.globalCompositeOperation = 'lighter';
+      const tg = ctx.createRadialGradient(0, -38, 0, 0, -38, 90);
+      tg.addColorStop(0, `rgba(255,190,90,${0.5 * fl})`); tg.addColorStop(1, 'rgba(255,110,40,0)');
+      ctx.fillStyle = tg; ctx.fillRect(-90, -128, 180, 180);
+      ctx.fillStyle = 'rgba(255,150,50,0.85)'; ctx.beginPath(); ctx.ellipse(0, -36, 7, 15 * fl, sin(t * 6 + bx) * 0.15 - tip, 0, PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(255,244,190,1)'; ctx.beginPath(); ctx.ellipse(0, -39, 4, 10 * fl, sin(t * 6 + bx) * 0.15 - tip, 0, PI * 2); ctx.fill();
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.restore();
+    }
+  }
+}
+// the second pass, over the ground: the mouth where it is in the riser, the light on the
+// step, the motes; and the hatches
+export function drawDoors(R, C, v, k) {
+  if (k < 0.02) return;
+  const { ctx } = R, t = R.t;
+  for (const d of C.doors || []) {
+    if (d.x < v.x0 - 600 || d.x > v.x1 + 400) continue;
+    const f = (d.open ?? 1) * (0.82 + 0.18 * sin(t * 7.1 + d.x) * sin(t * 4.3 + d.x * 0.7));
+    // (from a little before the riser and a little over the tread, so the stair's own edge
+    // lines, which run through the doorway, are under it and the mouth is one piece)
+    ctx.save(); ctx.beginPath(); ctx.rect(d.x - 9, d.y - d.h - 9, 99, d.h + 9); ctx.clip();
+    archLight(R, d, k); doorSlab(R, d, k);
+    ctx.globalAlpha = k; glow(ctx, archPath(d), '#ffb85a', '#fff2cc', 2.2, 1); ctx.globalAlpha = 1;
+    ctx.restore();
+    ctx.globalCompositeOperation = 'lighter';
+    // the light from within, lying across the step in front
+    const s = ctx.createLinearGradient(d.x - 300, 0, d.x + 40, 0);
+    s.addColorStop(0, 'rgba(255,160,70,0)'); s.addColorStop(1, `rgba(255,180,90,${0.8 * f * k})`);
+    ctx.fillStyle = s; ctx.fillRect(d.x - 300, d.y - 5, 340, 5);
+    for (let i = 0; i < 8; i++) { const u = (t * 0.26 + i / 8) % 1; ctx.fillStyle = `rgba(255,205,130,${0.8 * (1 - u) * k})`; ctx.fillRect(d.x + 20 - u * 260, d.y - 50 - u * 70 + sin(i * 9 + t) * 16, 2.4, 2.4); }
+    ctx.globalCompositeOperation = 'source-over';
+    // what to do here, said when you stand before it
+    if (d.near) { const line = !d.pulled ? '{up} pull the torch' : d.open >= 1 ? '{up} go in' : ''; if (line) drawKeyLine(ctx, line, R.gl, d.x - 10, d.y - 2 * d.h - 34, 16, k, '#ffe6b0'); }
+  }
+  // the hatches, from above: a square well in the summit's floor, a stone rim round it,
+  // torchlight coming up out of it
+  for (const hch of C.hatches || []) {
+    if (hch.x1 < v.x0 - 300 || hch.x0 > v.x1 + 300) continue;
+    const f = 0.8 + 0.2 * sin(t * 7 + hch.x0), cx = (hch.x0 + hch.x1) / 2;
+    ctx.fillStyle = `rgba(0,0,0,${0.95 * k})`; ctx.fillRect(hch.x0, hch.y - 1, hch.x1 - hch.x0, 26);
+    ctx.globalCompositeOperation = 'lighter';
+    const g = ctx.createLinearGradient(0, hch.y - 170, 0, hch.y + 20);
+    g.addColorStop(0, 'rgba(255,160,70,0)'); g.addColorStop(1, `rgba(255,170,80,${0.4 * f * k})`);
+    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(hch.x0, hch.y + 20); ctx.lineTo(hch.x1, hch.y + 20); ctx.lineTo(hch.x1 + 40, hch.y - 170); ctx.lineTo(hch.x0 - 40, hch.y - 170); ctx.closePath(); ctx.fill();
+    ctx.globalCompositeOperation = 'source-over';
+    const rim = new Path2D(); rim.rect(hch.x0 - 14, hch.y - 12, 14, 12); rim.rect(hch.x1, hch.y - 12, 14, 12);
+    ctx.fillStyle = '#14110a'; ctx.globalAlpha = k; ctx.fill(rim); glow(ctx, rim, '#e8b85a', '#fff2cc', 1.2, 0.9); ctx.globalAlpha = 1;
+    void cx;
+  }
 }

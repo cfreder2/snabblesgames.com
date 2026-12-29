@@ -24,10 +24,22 @@
  * the first vine: walk up it and an ordinary jump reaches the vine (no charged jump needed).
  *  16  the flower              the climb
  *
+ * THREE LANES. Every water has three ways over it, by height, and you change between them
+ * as you like:
+ *   low     stepping stones (lily pads under the runs of vines): a plain jump from each to the
+ *           next. Slow, safe, and always there: nobody is ever stuck at a crossing.
+ *   middle  the move the crossing teaches (the leaves, the glide, the vine, the blades).
+ *           Faster, and it is the fun of the thing.
+ *   high    the canopy: boughs to walk and lines of prey between them, kill to kill,
+ *           from the ledge over the leaf pond to the end of the vine pond without
+ *           touching the ground. Reached from a tall stem, a loaded jump, or up a vine.
+ * Easy to cross, hard to cross beautifully. The stones are marked `low`, so tools that test
+ * a crossing's own move do not count them (tools: beatable, lowlane).
+ *
  * Prey lines reward the platforming and never replace it: each runs high, above the route
  * (from a stem top, a big swing, a jump), and the level is passable with no prey at all.
  */
-import { makeStem, makeBroadleaf, makeBlade, makeBough, hangVine, makeVine, makeGround } from './plants.js';
+import { makeStem, makeBroadleaf, makeBlade, makeBough, hangVine, makeVine, makeGround, makePad } from './plants.js';
 import { makeBug, makeAphid } from './bugs.js';
 
 export function buildMeadow() {
@@ -54,6 +66,8 @@ export function buildMeadow() {
   // A bank whose last stretch is a log fallen at its edge, end up toward a vine: walked up as
   // ground, drawn as a log (draw.js), the bank's own edge (at x) under it. You walk up it
   // without thinking, and from its end an ordinary jump reaches the vine.
+  // a stepping stone of the low lane, its top just clear of the water
+  const stone = (x0, x1) => Object.assign([[x0 - 38, 30], [x0 - 24, 6], [x0, -5], [x1, -8], [x1 + 24, 4], [x1 + 38, 30]], { low: true });   // (x0 to x1 is its level top)
   const logged = (pts, x) => Object.assign(pts, { log: { from: pts.length - 2, bank: [[x - 10, 2], [x, 30]] } });
   const ground = add(makeGround([
     [[-420, -520], [-420, -60], [-380, 0], [300, 4], [700, -6], [990, 2], [1000, 30]],
@@ -70,6 +84,14 @@ export function buildMeadow() {
     logged([[RL + 1190, 30], [RL + 1230, 2], [RL + 1900, -4], [FL - 431, -4], [FL + 90, -170]], FL),
     [[FL + 1120, 30], [FL + 1160, 0], [FL + 1250, -6], [FL + 1340, -2], [FL + 1380, 30]],   // the islet between the willows
     [[FL + 2500, 30], [FL + 2540, 0], [FW - 300, -4], [FW + 300, 2], [FW + 800, -4], [FW + 860, -80], [FW + 860, -600]],
+    // the low lane: stepping stones over every water (the vine pond has lily pads)
+    stone(5590, 5750), stone(5940, 6100),                       // 5: the leaf pond
+    stone(6860, 7020),                                          // 6: the glide gap
+    stone(8290, 8640), stone(8830, 9000),                       // 7: the one-vine chasm (a long slab under the vine: you walk beneath it, and no jump of the low lane rises into it)
+    stone(9640, 9790), stone(9990, 10140),                      // 8: the vault
+    stone(12390, 12500),                                        // 10: the short gap
+    stone(13040, 13190), stone(13390, 13540),                   // 10: the long chasm
+    stone(RL + 420, RL + 570), stone(RL + 780, RL + 930),       // 12: the relay
     // the secret's two rocks, floating far above the chasm: the wreck's, then the saucer's
     Object.assign([[9130, -2540], [9170, -2574], [9400, -2582], [9620, -2572], [9660, -2536]], { under: 260, moon: true }),
     Object.assign([[9830, -2746], [9870, -2776], [10180, -2782], [10440, -2774], [10480, -2740]], { under: 300, moon: true }),
@@ -116,13 +138,22 @@ export function buildMeadow() {
   tree(5090, 640, 22);
   add(makeBough(5100, -500, { len: 220, dir: 1, ang: 0.02, curve: -0.004, r: 12, stiff: 20 }));   // a ledge only a loaded jump reaches
   fly(5200, -580);
-  add(makeBroadleaf(5520, W0, { stalk: 130, len: 230, dir: 1, seed: 23 }));
+  add(makeBroadleaf(5520, W0, { stalk: 180, len: 230, dir: 1, seed: 23 }));   // (clear of the stone under it)
   add(makeBroadleaf(5830, W0, { stalk: 230, len: 230, dir: 1, seed: 24 }));
   add(makeBroadleaf(6120, W0, { stalk: 330, len: 220, dir: 1, seed: 25 }));
   gnat(6180, -580);                   // above the top leaf: a rebound's reward
 
+  // the canopy, 1: from the ledge, a line over the whole pond to the tall stem's top
+  for (let i = 0; i < 9; i++) calm(i === 4 ? 'moth' : 'fly', 5420 + i * 125, -590 - 40 * Math.sin(i / 8 * Math.PI));
+
   // ------------------------------------------------------------- 6: glide
   add(makeStem(6560, -4, { height: 620, seed: 31, branches: [{ at: 0.4, ang: -1.0, len: 130 }, { at: 0.7, ang: 1.0, len: 140 }] }));
+
+  // along the glide itself, three gnats: each kill gives the wings back (the way a glide
+  // is meant to go, drawn in the air)
+  gnat(6800, -170); gnat(6940, -140); gnat(7080, -110);
+  // the canopy, 2: from the stem's top, over the gap to the first bough
+  for (let i = 0; i < 7; i++) calm(i === 3 ? 'moth' : 'fly', 6700 + i * 125, -680 + 6 * i);
 
   // ------------------------------------------------------------- 7: grab, swing
   tree(7600, 650, 41);
@@ -141,6 +172,10 @@ export function buildMeadow() {
   for (let k = 0; k < 12; k++) calm(k % 4 === 3 ? 'moth' : 'fly', SKY.x0 + k * 48 + (k % 2) * 70, -1080 - k * 125);
   add(makeVine(SKY.cord.x, SKY.cord.y, { len: SKY.cord.len, seed: 77, leaves: false }));
 
+  // the canopy, 3: off the end of the chasm's bough, down over the far bank and the vault
+  // to the vine pond's bough
+  for (let i = 0; i < 14; i++) calm(i % 5 === 2 ? 'moth' : 'fly', 8880 + i * 125, -660 + 70 * Math.sin(i / 13 * Math.PI) + 4 * i);
+
   // ------------------------------------------------------------- 8: vault
   add(makeBlade(9180, 0, { height: 380, lean: 0.1, seed: 51 }));
   add(makeBlade(9330, -2, { height: 400, lean: 0.12, seed: 52 }));
@@ -156,11 +191,16 @@ export function buildMeadow() {
   const bough = add(makeBough(10540, -560, { len: 1200, dir: 1, ang: 0.02, curve: -0.004, r: 16, stiff: 20 }));
   [1, 3, 6, 9, 12, 15, 18, 20].forEach((k, i) => hangVine(bough, k, [380, 330, 300, 260, 320, 280, 300, 260][i], 60 + i));   // the first by the bank, the last at the tip: catches
 
+  // the low lane over the vine pond: lily pads, close, as they grow
+  [10700, 10890, 11080, 11270, 11460, 11650].forEach((x, i) => add(makePad(x, W0, { len: 168, flower: [330, 48, 312, 20, 336, 290][i] })));
+  // the canopy, 4: off the end of the pond's bough, down to the next bank
+  for (let i = 0; i < 6; i++) calm(i === 2 ? 'moth' : 'fly', 11840 + i * 120, -560 + 46 * i);
+
   // ------------------------------------------------------------- 10: air chain
   gnat(12380, -200); gnat(12520, -230);
   add(makeStem(12760, -4, { height: 280, seed: 71, branches: [{ at: 0.7, ang: 1.0, len: 120 }] }));
   for (const [x, y] of [[12970, -250], [13090, -300], [13210, -320], [13330, -300], [13450, -260], [13570, -220]]) gnat(x, y);
-  bugs.push(makeBug('moth', 13200, -470), makeBug('hornet', 13340, -430));
+  bugs.push(makeBug('moth', 13200, -470));   // (a hornet hung here, a beat before the hornet is taught: it took people out of the chain over open water)
   add(makeBlade(13220, W0, { height: 230, lean: 0.05, seed: 72 }));
 
   // ------------------------------------------------------------- 11: hornet
@@ -194,6 +234,10 @@ export function buildMeadow() {
   tree(FL + 2550, 780, 136);
   const willowB = add(makeBough(FL + 2540, -660, { len: 1200, dir: -1, ang: 0.02, curve: -0.004, r: 16, stiff: 20 }));
   [3, 6, 9, 12, 15, 18, 20].forEach((k, i) => hangVine(willowB, k, 340 + (i * 23) % 60, 140 + i));
+  // the low lane under the willows: lily pads, close, as on the vine pond. Under a run of
+  // vines the low lane is also the net: a leap off a vine with nothing in it comes down on
+  // a pad (stepping stones, a jump apart, left water to fall into between them)
+  [250, 440, 630, 820, 1010, 1480, 1670, 1860, 2050, 2240, 2420].forEach((dx, i) => add(makePad(FL + dx, W0, { len: 170, flower: [312, 20, 336, 48, 290, 330][i % 6] })));
   [['gnat', -470], ['fly', -485], ['gnat', -500], ['fly', -510], ['gnat', -520], ['moth', -530], ['gnat', -540],
     ['fly', -530], ['gnat', -520], ['fly', -510], ['gnat', -500], ['fly', -485], ['dragonfly', -470]]
     .forEach(([type, y], i) => calm(type, FL + 250 + 110 * i, y));
@@ -219,6 +263,7 @@ export function buildMeadow() {
     { x: 3820, y: -420, title: 'LUNGE', line: '{act} at prey further off · in the way you aim' },
     { x: 4760, y: -270, title: 'CHARGE', line: 'hold {down} then {jump} · a loaded leaf throws you highest' },
     { x: 5500, y: -300, title: 'REBOUND', line: '{jump} just as you land on a leaf · before or just after' },
+    { x: 5560, y: -440, title: 'THREE WAYS OVER', line: 'the stones below · the leaves · the prey high overhead' },
     { x: 6600, y: -260, title: 'GLIDE', line: 'hold {jump} while falling · landing, grabbing or a kill refills it' },
     { x: 7560, y: -300, title: 'CATCH · SWING', line: 'jump into a vine to catch it · {move} swings you · {up} climbs · {jump} leaps off' },
     { x: 8170, y: -330, title: 'SWING', line: '{move} pumps · {up} {down} reel in and out · {jump} leaps off' },

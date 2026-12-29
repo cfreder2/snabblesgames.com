@@ -66,7 +66,7 @@ export function buildVolcano() {
     wall(2200, 0, -490), [[2200, -496], [2224, -508], [2396, -508], [2420, -496]], wall(2420, -490, 0),   // 2: the mesa: rock, all of it
     [[2420, 0], [2640, -2], [2660, 30]],                                               // 2: past the mesa, to the lake
     [[4340, 30], [4360, 0], [4700, -4], [5000, 2], [5300, 0], [5320, 30]],                       // 3: open ground for the bombs
-    [[5650, 30], [5660, -8], [5780, -8], [5790, 30]], [[6010, 30], [6020, -8], [6140, -8], [6150, 30]],   // 3: stones in the river
+    [[5610, 30], [5620, -8], [5820, -8], [5830, 30]], [[5970, 30], [5980, -8], [6180, -8], [6190, 30]],   // 3: stones in the river
     [[6380, 30], [6400, 0], [7000, -4], [7290, 2], [7310, 30]],                       // 4: under the pterosaur
     [[7630, 30], [7645, -60], [7775, -60], [7790, 30]], [[7890, 30], [7905, -60], [8075, -60], [8090, 30]],   // 4: spires in the gorge
     [[8340, 30], [8360, 0], [9400, -4], [10380, 2], [10400, 30]],                     // 5: the sauropod's valley                     // 5: the sauropod's valley
@@ -127,7 +127,9 @@ export function buildVolcano() {
   // ------------------------------------------------------------- 3: lava bombs
   treefern(4440, -1, 300, 8);
   bomb(4580, -2, 5.0, 0); bomb(4820, 0, 5.0, 2.2); bomb(5100, 1, 5.0, 3.9);                      // open ground: learn the glow
-  bomb(5720, -8, 4.8, 0.0); bomb(6080, -8, 4.8, 1.6);
+  // (the stones were 120 wide and the bombs fell on their middles: nowhere to stand. Now
+  // each is 200, its bomb on the far half: land on the near half, watch the glow, go)
+  bomb(5770, -8, 4.8, 0.0); bomb(6130, -8, 4.8, 1.6);
   horsetails(4380, 0, 9, 3);
 
   // ------------------------------------------------------------- 4: the pterosaur
@@ -194,6 +196,8 @@ export function buildVolcano() {
     liftAt, thermals, liftCarries: true, liftRise: 420, sauropod: sauro, neckLift: t => neckLift(t), rex,
     checkpoint: checkpoints[0],
     spawn: { x: 120, y: -40 },
+    // on the cliff top the tyrannosaur decides where you come back: never mid-chase
+    noFoot: x => x > 11000 && x < 10900 + D,
     killY: 600,
     bounds: { x0: -420, x1: 15060 + D },
     eruptT: 0,

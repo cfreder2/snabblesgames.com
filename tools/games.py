@@ -44,8 +44,21 @@ GAMES = [
          card_tags=["Multiplayer", "Arena shooter"], platforms="Coming to: Web browser"),
     dict(slug="far-gate-rising", itch="far-gate-rising", devlog="far-gate-rising", cover="/img/games/fargate.jpg",
          card_tags=["Idle", "Space trading"], platforms="Plays on: Web browser"),
+    # itch.io has the first five levels; the full game is an open beta here, so its page and player say so (`beta`)
     dict(slug="mantis", itch="mantis", devlog="mantis", cover="/img/games/mantis.gif",
-         card_tags=["Physics platformer"], platforms="Plays on: Web browser"),
+         kicker="Open beta, out now", status="Open beta", play_label="Play the open beta", itch_label="First five levels on itch.io",
+         fix=[("MANTIS is a short and free side-view", "MANTIS is a side-view"),
+              ("There are 5 levels: a moonlit meadow", "The first five levels are a moonlit meadow"),
+              ("<h2>Four worlds to play</h2>", "<h2>Four of the first worlds</h2>")],
+         beta="""<h2>The full game is in open beta</h2>
+<p>All twenty levels are here to play, free while the beta lasts. After the first five come fifteen more, among them """
+              """a temple, a glacier, the Nile, a bell tower, a storm, a night city, the deep and a factory.</p>
+<p>It's a beta, so things may still change or break. If something does, or a level is too hard, too easy or too dull, """
+              """tell me at <a href="mailto:dev@snabblesgames.com?subject=MANTIS%20beta">dev@snabblesgames.com</a>. """
+              """The code in the bottom corner of the game says which version you played.</p>""",
+         beta_note="Open beta: all twenty levels, free while the beta lasts.",
+         beta_shots=[f"/img/games/mantis-beta/{n}.webp" for n in ("glacier", "nile", "workshop", "nightcity", "storm", "deep")],
+         card_tags=["Physics platformer", "Open beta"], platforms="Plays on: Web browser (open beta)"),
     dict(slug="axi", itch="axi", devlog="axi", cover="/img/games/axi.jpg",
          card_tags=["Platformer"], platforms="Plays on: Web browser"),
     dict(slug="vectrench", itch="vectrench", devlog="vectrench", cover="/img/games/vectrench.jpg",
@@ -268,7 +281,7 @@ def game_page(g, d, posts):
     buttons = ('<span class="btn ghost">Coming soon</span>' if g["soon"]
                else f'<a class="btn" href="{esc(g["play"])}">{esc(g["play_label"])}</a>')
     if g["itch_url"] and g["itch_url"] != g["play"]:
-        buttons += f' <a class="btn ghost" href="{esc(g["itch_url"])}">On itch.io</a>'
+        buttons += f' <a class="btn ghost" href="{esc(g["itch_url"])}">{esc(g.get("itch_label", "On itch.io"))}</a>'
     own = [p for p in posts if p["game"] == g["devlog"]]
     log = ""
     if own:
@@ -286,6 +299,9 @@ def game_page(g, d, posts):
               else "" if g["soon"] else "From the game's itch.io page, which opens with the full release.")
     head = devlog.HEAD.format(title=esc(f'{d["title"]} · Snabbles Games'), desc=esc(d["tagline"]), og_title=esc(d["title"]),
                               og_image=f"{SITE}{base}og.jpg", url=f"{SITE}{base}")
+    if g.get("beta_shots"):  # pictures of what only the beta has, kept in img/games/ (fetch clears this folder)
+        shots = "".join(f'<a href="{esc(s)}"><img src="{esc(s)}" loading="lazy" alt="Screenshot of the {esc(d["title"])} open beta"></a>'
+                        for s in g["beta_shots"]) + shots
     return head + f"""
 <main class="wrap game">
   <p class="kicker"><a href="/games/">Games</a>{' · ' + esc(g["kicker"]) if g.get("kicker") else ''}</p>
@@ -302,7 +318,7 @@ def game_page(g, d, posts):
   {f'<div class="post-gallery shots">{shots}</div>' if shots else ''}
   <div class="game-body">
     <div class="prose">
-{d["description"]}
+{g.get("beta", "")}{d["description"]}
     </div>
     <aside class="game-info" aria-label="Details">
       <h2 class="kicker">Details</h2>

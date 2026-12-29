@@ -95,6 +95,7 @@ export class Mantis {
   /* ================================================================ update */
   update(dt, inp, time) {
     this.time = time;
+    this._px = this.pos.x; this._py = this.pos.y;
     const st = inp.stick;
     for (const k of ['pushOff', 'coyote', 'invuln', 'strikeT', 'leftT', 'transferCD', 'easeT', 'passT']) if (this[k] > 0) this[k] -= dt;
     if (this.leftT <= 0) this.leftCh = null;
@@ -110,6 +111,7 @@ export class Mantis {
     }
 
     this.findTarget(st);
+    this.footing(dt);
 
     // ---- the action button: strike, lunge, or grab
     const actPressed = inp.consume('act', TUNE.actBuffer);
@@ -147,6 +149,15 @@ export class Mantis {
     // a leaf sunk under you: you get a moment to walk back up it, then you are in
     if (wy !== null && this.state === 'ground' && this.pos.y > wy + 2) { this.wetT = (this.wetT || 0) + dt; if (this.wetT > 0.35) this.die('water'); }
     else this.wetT = 0;
+    // solid stone is solid (a world that has any says where: solidAt): a body found inside
+    // it, however it got there, is put back on top
+    if (this.world.solidAt && this.state !== 'ground' && this.state !== 'dead') {
+      const sy = this.world.solidAt(this.pos.x, this.pos.y);
+      if (sy !== null && this.pos.y > sy + 26) { this.pos.y = sy - 22; this.vel.y = min(this.vel.y, 0); }
+    }
+    // inside a hollow in the stone (a temple's rooms) its walls and its ceilings hold you:
+    // the world says so (confine), from where you were to where you would be
+    if (this.world.confine && this.state !== 'dead') this.world.confine(this, this._px, this._py);
     if (this.pos.y > this.world.killY) this.die('fall');
   }
 
@@ -174,9 +185,13 @@ export class Mantis {
 
   findTarget(st) {
     const aim = this.aimDir(st, 0.2), h = this.headPos();
+    const inCave = this.world.inCave, mIn = inCave ? inCave(this.pos.x, this.pos.y, 6) : false;
     let best = null, bs = 1e9;
     for (const b of this.world.bugs) {
       if (!b.alive || b.hidden || b.noTarget) continue;
+      // nothing is struck through stone: prey inside a hollow is not prey to one outside it,
+      // nor the other way (a lunge at it went through the rock)
+      if (inCave && inCave(b.x, b.y) !== mIn) continue;
       const dx = b.x - h.x, dy = b.y - h.y, d = hypot(dx, dy);
       if (d > 330) continue;
       const dot = (dx * aim.x + dy * aim.y) / (d || 1);
@@ -355,8 +370,11 @@ export class Mantis {
     else this.charge = max(0, this.charge - dt * 3);
     this.landedT += dt;
     // ---- walk
-    const target = want * TUNE.walk;
-    const acc = abs(target) > abs(this.gs) && sign(target) === sign(this.gs || target) ? TUNE.walkAccel : TUNE.walkDecel;
+    // what is underfoot can be ice (it gives little to push or stop on) or a belt (it runs,
+    // and you with it): a flag on the chain, or on a piece of ground's points
+    const sch = this.surf.ch, ice = sch.ice ?? (sch.poly && sch.poly.ice), belt = (sch.belt ?? (sch.poly && sch.poly.belt)) || 0;
+    const target = want * TUNE.walk * (sch.sticky ?? (sch.poly && sch.poly.sticky) ?? 1) + belt;   // (sticky: a fraction of your pace, as on wet silk)
+    const acc = (abs(target) > abs(this.gs) && sign(target) === sign(this.gs || target) ? TUNE.walkAccel : TUNE.walkDecel) * (ice ? (ice === true ? 0.1 : ice) : 1);
     this.gs += max(-acc * dt, min(acc * dt, target - this.gs));
 
     if (abs(this.gs) > 0.5) {
@@ -914,7 +932,7 @@ export class Mantis {
   // Moving air drags the body toward its own speed (horizontal: the wind blows along).
   windDrag(dt, k) {
     if (!this.world.windAir) return;
-    this.vel.x += (this.world.windAir(this.pos.x, this.time) - this.vel.x) * min(1, k * dt);
+    this.vel.x += (this.world.windAir(this.pos.x, this.time, this.pos.y, this) - this.vel.x) * min(1, k * dt);
   }
 
   worldFacing() {
@@ -1311,17 +1329,38 @@ export class Mantis {
     if (this.hp <= 0) this.die('hp');
   }
 
+  // The last solid ground stood on: where a fall into the water puts you back. A missed
+  // jump then costs the jump, not the walk to it. Ground only (never a plant, a deck or an
+  // animal's back), well in from its edge, stood on for a moment, and since the checkpoint
+  // you hold: a level's own checkpoints (aboard a ship, past a chase) still say where.
+  footing(dt) {
+    const s = this.surf, ch = s && s.ch;
+    // (level ground: not a bank's slope down into the water, nor a log's up from it)
+    if (this.state !== 'ground' || !ch || ch.kind !== 'ground' || ch.slick || !ch.poly || !this.sf || this.sf.ny > -0.97) { this.footT = 0; return; }
+    if (ch.fx0 === undefined) { ch.fx0 = Infinity; ch.fx1 = -Infinity; for (const [x] of ch.poly) { ch.fx0 = min(ch.fx0, x); ch.fx1 = max(ch.fx1, x); } }
+    const x = this.pos.x, w = this.world;
+    const in_ = min(60, (ch.fx1 - ch.fx0) * 0.3);
+    if (x < ch.fx0 + in_ || x > ch.fx1 - in_ || (w.noFoot && w.noFoot(x))) { this.footT = 0; return; }
+    this.footT = (this.footT || 0) + dt;
+    if (this.footT > 0.3) this.foot = { x, y: this.pos.y, cp: w.checkpoint };
+  }
+
   die(why) {
     if (this.state === 'dead') return;
-    this.state = 'dead'; this.deadT = why === 'water' ? 0.9 : 1.1;
+    this.state = 'dead'; this.deadT = why === 'water' ? 0.65 : 1.1; this.diedOf = why;
     this.surf = null; this.grab = null;
     this.emit('die', { why, by: why === 'hp' ? this.hurtBy : null });
   }
 
   respawn() {
-    const cp = this.world.checkpoint;
+    const cp = this.world.checkpoint, f = this.foot;
     const kills = this.kills, best = this.bestCombo;
-    this.spawn(cp.x, cp.y - 60);
+    // out of the water: back on the ground you left, if you have stood anywhere since the
+    // checkpoint; anything else (a hit, a retry) goes back to the checkpoint itself
+    // (set down where you stood, not dropped from above it: on a stepping stone a held
+    // stick carried the fall past its edge and back into the water)
+    if (this.diedOf === 'water' && f && f.cp === cp) this.spawn(f.x, f.y - 3);
+    else { this.spawn(cp.x, cp.y - 60); this.foot = null; }
     this.kills = kills; this.bestCombo = best;
     this.emit('respawn');
   }

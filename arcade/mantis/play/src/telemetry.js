@@ -56,8 +56,10 @@ export function levelHash(w) {
 
 function where() {
   const h = (typeof location !== 'undefined' && location.hostname) || '';
+  if (typeof location !== 'undefined' && location.protocol === 'mantis:') return 'desktop';   // desktop/
   if (h.endsWith('github.io')) return 'pages';
   if (h.includes('itch')) return 'itch';
+  if (/(^|\.)snabblesgames\.com$/.test(h)) return 'snabbles';   // the open beta, all twenty levels
   if (h === 'localhost' || h === '127.0.0.1' || h === '') return 'local';
   return 'other';
 }

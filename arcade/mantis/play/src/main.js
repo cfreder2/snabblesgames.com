@@ -6,23 +6,33 @@
  * a few frames (hit-stop): the strike lands, and you feel it land.
  */
 import { LEVELS, MAIN } from './levels.js';
+import { WORLDS } from './worlds/index.js';
 import { Mantis, TUNE } from './mantis.js';
 import { stepPlants, PLANT } from './plants.js';
 import { updateBugs } from './bugs.js';
 import { Input } from './input.js';
-import { makeRenderer, render, drawHUD, drawTitle, drawWin, drawPause, pauseMenu, setTheme, titleArrows, titleModes, titleRate, drawAsk, askLayout, drawHyperspace, boardPanel, drawBanner, entryLayout } from './draw.js';
+import { registerWorlds, makeRenderer, render, drawHUD, drawTitle, drawWin, drawPause, pauseMenu, setTheme, titleArrows, titleModes, titleRate, drawAsk, askLayout, drawHyperspace, boardPanel, drawBanner, entryLayout } from './draw.js';
 import { unlockAudio, sfx, setMuted, audio, setAmbience } from './audio.js';
-import { updateMusic, setMusic, music, prepareMusic } from './music.js';
+import { registerMoods, updateMusic, setMusic, music, prepareMusic } from './music.js';
 import { Recorder, GHOST_COLORS } from './ghost.js';
 import { Score } from './score.js';
 import { addWayBugs } from './waybugs.js';
-import { startEnding, endingCamera, endingLook, endingMusic, endingBlur, drawEndingOverlay, ENDING, SKIPPABLE } from './ending.js';
+import { markPetal } from './petals.js';
+import { startEnding, endingCamera, endingLook, endingMusic, endingBlur, endingHold, endingTick, drawEndingOverlay } from './ending.js';
 import { board, ghostFor, submitRun, boardFor } from './board.js';
 import { BUILD } from './build.js';
 import { Telemetry, levelHash } from './telemetry.js';
+import { desktop } from './desktop.js';
+import { DEMO } from './demo.js';
+import { loadPitch } from './pitch.js';
+registerWorlds(WORLDS); registerMoods(WORLDS);   // the later worlds' looks and music (worlds/index.js)
 
 const SIM = 1 / 120;
 const CAM_MIN = 0.38;   // the widest a big move opens the view, against the normal zoom
+// On a small screen (a phone) the view never opens so wide that the mantis is smaller than
+// this, in CSS px from her feet to her raised forelegs (she is ~64 units tall): at 0.39 she
+// was 25 px and the prey specks
+const CAM_FLOOR_PX = 58, MANTIS_H = 64;
 const canvas = document.getElementById('game');
 const R = makeRenderer(canvas);
 const input = new Input(canvas);
@@ -34,8 +44,9 @@ board.tel = tel;   // the leaderboards use telemetry's sign-in and wire
 /* Calm or race. The game is calm: no clock, no ghost, nothing to beat. Racing (the clock,
    a ghost to race, initials and the leaderboard at the goal) is for after: it opens once
    the game has been finished, and is chosen on the title screen, and remembered. */
-const RACE = 'mantis.race', BEATEN = 'mantis.beaten';
-const RATE_URL = 'https://snabbles.itch.io/mantis/rate';
+const LAST = 'mantis.level';
+const RACE = 'mantis.race', BEATEN = DEMO ? 'mantis.demoBeaten' : 'mantis.beaten';   // (the full game takes the demo's save: it is not beaten yet)
+const RATE_URL = 'https://cfreder2.itch.io/mantis/rate';
 const keep = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { /* not kept */ } return null; };
 function raceOpen() {
   if (keep(BEATEN) === '1') return true;
@@ -70,6 +81,7 @@ function nextLevel(level) { return LEVELS[level].secret ? 1 : (level + 1) % MAIN
 function newGame(level = G.level) {
   if (G.mantis) tel.end('quit', telSnap());   // a life left for another level was walked out of
   G.level = level;
+  if (desktop && level < MAIN) keep(LAST, String(level));   // the title opens there next time
   G.world = LEVELS[level].build();
   addWayBugs(G.world);   // a few prey over the way across (waybugs.js)
   // the level's own sound, and its key moments' music rendered ahead of them
@@ -78,7 +90,7 @@ function newGame(level = G.level) {
   const gl = G.world.goal, gn = gl ? gl.chain.nodes : null;
   G.goalX = gn ? gl.chain.plant.nodes[gn[gn.length - 1]].x : G.world.bounds.x1;
   G.levelName = LEVELS[level].name;
-  G.nextLevelName = LEVELS[nextLevel(level)].name;
+  G.nextLevelName = DEMO && level === MAIN - 1 ? 'WHAT LIES PAST THE ISLAND' : LEVELS[nextLevel(level)].name;
   setTheme(R, G.world.theme || 'meadow');
   G.bannerT = 2.6;
   const s = G.world.spawn;
@@ -165,14 +177,19 @@ function tick(dt, quiet) {
       if (edgeY) setRace(sy > 0);
       if (input.consume('jump', 0.3) || input.consume('act', 0.3)) start();
     }
+    if (desktop && input.pausePressed) { setPaused(true); return; }
   }
   // finished: your initials first (see entryStep), then jump goes on to the next level
   // (after the last, back to the first) and strike races this one again
   if (G.ending) {
     G.ending.t += dt;
+    if (!G.ending.api) G.ending.api = filmApi();
+    endingTick(G.ending, G, dt);
+    // set down from a flower to the ground under it, in the dark (ending.js)
+    if (G.ending.drop && G.ending.t >= 0.8) { const E = G.ending, mm = G.mantis; E.drop = false; if (mm.state === 'ground') mm.leaveSurface(); mm.grab = null; mm.state = 'air'; mm.pos.y = E.y; mm.vel.x = mm.vel.y = 0; }
     // no press cuts it short: only once the four have come and racing has opened does one
     // go on to the title
-    if (G.ending.t > SKIPPABLE && (input.consume('jump', 0.2) || input.consume('act', 0.2))) { finishEnding(); return; }
+    if (G.ending.t > G.ending.skip && (input.consume('jump', 0.2) || input.consume('act', 0.2))) { finishEnding(); return; }
   } else if (G.won && G.entry && !G.entry.done && G.winT > 0.6) entryStep(dt);
   else if (G.won && G.winT > 1 && (!G.entry || (G.entry.done && G.winT - G.entry.doneT > 0.6))) {
     // the board scrolls with the stick (keys, wheel and a finger: see the handlers)
@@ -181,6 +198,8 @@ function tick(dt, quiet) {
       G.padNavY = sy;
       if (edge) scrollBoard(Math.sign(sy));
     }
+    // the demo's last: calm, what lies past it comes by itself; racing, after the board
+    if (DEMO && G.level === MAIN - 1 && ((!G.race && G.winT > 5) || input.consume('jump', 0.2))) { openPitch(); return; }
     if (input.consume('jump', 0.2)) { newGame(nextLevel(G.level)); G.started = true; return; }
     if (input.consume('act', 0.2)) { newGame(G.level); G.started = true; return; }
   }
@@ -196,14 +215,19 @@ function tick(dt, quiet) {
 
   // the title screen runs the world with nobody at the controls
   const live = G.started && !G.won;
-  const inp = live ? input : IDLE;
+  const inp = live ? input : (G.ending && G.ending.inp) || IDLE;   // (a film can hold the stick)
   m.inputStick = inp.stick;
   m.update(dt, inp, G.time);
-  // the ending looks where it is told: at you, then up at the sky
-  if (G.ending) m.lookAt = endingLook(G.ending, m);
+  // the ending looks where it is told (at you, then up at the sky; at the door), and the
+  // garden's films move the mantis themselves: down to stand by the door, then into it
+  if (G.ending) {
+    m.lookAt = endingLook(G.ending, m);
+    const p = endingHold(G.ending, m);
+    if (p) { if (m.state === 'ground') m.leaveSurface(); m.grab = null; m.state = 'air'; m.pos.x = p.x; m.pos.y = p.y; m.vel.x = m.vel.y = 0; if (p.f) m.facing = p.f; }
+  }
   updateBugs(G.world.bugs, dt, m, G.world);
   // what the level itself does: a volcano's eruptions, say
-  if (G.world.update) G.world.update(dt, G.time, m, quiet ? null : worldFX);
+  if (G.world.update) G.world.update(dt, G.time, m, quiet ? null : worldFX, inp);
   // a level that sends you elsewhere (the meadow's saucer): through hyperspace, then there
   if (G.world.warp && !G.warp && !quiet) {
     const to = LEVELS.findIndex(L => L.id === G.world.warp);
@@ -211,8 +235,7 @@ function tick(dt, quiet) {
     sfx('rebound', 900); sfx('checkpoint');
     tel.event('secret', G.level + 1, { to: LEVELS[to].id, runSecs: Math.round(G.runTime) });
   }
-  const v = viewBox(700);
-  stepPlants(G.world.plants, dt, G.time, v, G.world.windAt, G.world.gravity || 1);
+  stepPlants(G.world.plants, dt, G.time, wakeBox(m), G.world.windAt, G.world.gravity || 1);
   m.post(dt);
   if (!quiet) { handleEvents(m); telemetry(dt, live); }
   else m.events.length = 0;
@@ -235,7 +258,9 @@ function tick(dt, quiet) {
   // chained through the air skipped every one, and a death sent you back to the start.
   if (m.state !== 'dead') {
     for (const cp of G.world.checkpoints) {
-      if (!cp.reached && m.pos.x > cp.x - 20) {
+      // (a checkpoint with `below: n` is not passed from more than n under it: the top of a
+      // climb is not reached by walking past underneath)
+      if (!cp.reached && m.pos.x > cp.x - 20 && !(cp.below != null && m.pos.y > cp.y + cp.below)) {
         cp.reached = true;
         if (G.world.checkpoints.indexOf(cp) >= G.world.checkpoints.indexOf(G.world.checkpoint)) G.world.checkpoint = cp;
         if (!quiet && cp !== G.world.checkpoints[0]) {
@@ -244,6 +269,15 @@ function tick(dt, quiet) {
         }
       }
     }
+  }
+  // a world's secrets: come to one and it is found (once a visit; told to the telemetry)
+  if (G.world.secrets && live) for (const s of G.world.secrets) {
+    if (s.found || m.state === 'dead' || Math.hypot(m.pos.x - s.x, m.pos.y - s.y) > s.r) continue;
+    s.found = true; sfx('win');
+    if (s.id === 'petal') markPetal(LEVELS[G.level].id);
+    text(s.x, s.y - 150, s.title, '#ffe680', 26); text(s.x, s.y - 118, s.line, '#fff6d0', 14);
+    burst(s.x, s.y - 40, 40, ['#ffe680', '#ff7ae0', '#ffffff'], 380); ring(s.x, s.y - 40, '#ffe680', 160);
+    tel.event('secret', G.level + 1, { id: s.id, runSecs: Math.round(G.runTime) });
   }
   // the goal
   const gl = G.world.goal;
@@ -259,9 +293,10 @@ function tick(dt, quiet) {
       G.boardScroll = 0;
       // the last level finished: racing opens
       G.unlocked = false;
+      const seen = keep(BEATEN) === '1';   // the ending watched before: a press skips it
       if (G.level === MAIN - 1 && keep(BEATEN) !== '1') { keep(BEATEN, '1'); G.unlocked = !G.raceOpen; G.raceOpen = true; }
       // the last level, played calm: the ending (ending.js), and racing after it
-      if (!G.race && G.level === MAIN - 1) { G.ending = startEnding(m, { x: R.cam.x, y: R.cam.y, z: R.z }); G.raceOpen = true; }
+      if (!DEMO && !G.race && G.level === MAIN - 1) { G.ending = startEnding(m, { x: R.cam.x, y: R.cam.y, z: R.z }, G.world, WAY_NAMES); G.ending.api = filmApi(seen); G.raceOpen = true; }
       tel.end('finished', { ...telSnap(), runSecs: Math.round(G.runTime * 10) / 10, bestChain: m.bestCombo });
       burst(tip.x, tip.y, 60, ['#ff7ae0', '#ffe680', '#7dff8a'], 500);
     }
@@ -272,8 +307,40 @@ function tick(dt, quiet) {
   const sp = Math.hypot(m.vel.x, m.vel.y);
   G.trail.push({ x: m.pos.x, y: m.pos.y, s: m.state === 'ground' ? 0 : sp });
   if (G.trail.length > 16) G.trail.shift();
+  worldAnswers(dt, m, sp);
   updateFX(dt);
   updateCamera(dt);
+}
+
+/* The world answers the animal, in small ways that cost nothing and are never in the way:
+   gliding, its wing tips draw two soft lines on the air; low over water at speed, the
+   surface rings under it; and where it has walked on open ground, small flowers come up
+   and stay, so the way you came is written on the level behind you. */
+function worldAnswers(dt, m, sp) {
+  const w = G.world, alive = m.state !== 'dead';
+  G.wake = G.wake || [];
+  if (alive && m.flutter && (G.wakeT = (G.wakeT || 0) - dt) <= 0) {
+    G.wakeT = 0.03;
+    const d = sp || 1, nx = -m.vel.y / d, ny = m.vel.x / d;
+    G.wake.push({ x: m.pos.x, y: m.pos.y - 6, nx, ny, t: G.time });
+  }
+  while (G.wake.length && (G.time - G.wake[0].t > 0.7 || G.wake.length > 30)) G.wake.shift();
+  const wy = w.waterAt(m.pos.x);
+  if (alive && wy !== null && m.state !== 'ground' && wy - m.pos.y > 0 && wy - m.pos.y < 110 && sp > 200 && (G.skimT = (G.skimT || 0) - dt) <= 0) {
+    G.skimT = 0.09;
+    const near = 1 - (wy - m.pos.y) / 110;
+    spawn({ kind: 'ripple', x: m.pos.x, y: wy + 1, vx: m.vel.x * 0.08, vy: 0, life: 0.8, max: 0.8, col: `rgba(${R.T.glint || '160,230,255'},1)`, size: 26 + 50 * near });
+  }
+  const ch = m.surf && m.surf.ch, f = m.sf;
+  if (alive && m.state === 'ground' && ch && ch.kind === 'ground' && ch.poly && !ch.poly.paved && !ch.slick && !ch.poly.cloud && f && Math.abs(f.ny) > 0.8) {
+    const B = w.blooms = w.blooms || [];
+    if (Math.abs(m.pos.x - (G.bloomX ?? 1e9)) > 20) {
+      G.bloomX = m.pos.x;
+      const r = Math.random;
+      B.push({ x: f.x + (r() - 0.5) * 36, y: f.y, t: G.time, c: (r() * 3) | 0, s: 0.8 + r() * 0.9, p: r() * 6 });
+      if (B.length > 700) B.shift();
+    }
+  }
 }
 
 const IDLE = { stick: { x: 0, y: 0 }, jump: false, act: false, consume: () => false };
@@ -333,6 +400,39 @@ function chooseLevel(d) {
   sfx('wrap');
 }
 
+/* What the ending's films borrow of the game (ending.js): a scene of their own to play in, and a
+   look into any world. */
+const WAY_NAMES = LEVELS.slice(0, MAIN).map(L => L.name);
+function filmApi(seen = false) {
+  return {
+    seen, mantis: () => G.mantis,
+    // the film goes on in another level: its world, its look and its air, the mantis put where
+    // `at` says (given its goal's flower)
+    scene(id, at) {
+      const L = LEVELS.find(L => L.id === id), w = L.build(), N = w.goal.chain.nodes, tip = w.goal.chain.plant.nodes[N[N.length - 1]];
+      w.checkpoints = []; w.hints = []; w.secrets = null;
+      for (const b of w.bugs) if (b.threat) b.alive = false;
+      G.world = w; G.goalX = tip.x; setTheme(R, w.theme || 'meadow'); setAmbience(L.ambience);
+      const p = at(tip); G.mantis = new Mantis(w, p.x, p.y);
+      G.fx = []; G.trail = []; G.wake = []; G.flash = 0; R.jWorld = null; R.cam.x = p.x; R.cam.y = p.y;
+      for (let i = 0; i < 90; i++) stepPlants(w.plants, SIM, G.time, wakeBox(G.mantis), w.windAt, w.gravity || 1);
+      return w;
+    },
+    // a picture of a world, from (x, y), at `k` of the normal view: drawn by a renderer of its own
+    peek(id, x, y, k) {
+      const L = LEVELS.find(L => L.id === id), w = L.build(), c = document.createElement('canvas');
+      const f = Math.min(1, 1100 / Math.max(canvas.width, canvas.height)); c.width = Math.round(canvas.width * f); c.height = Math.round(canvas.height * f);
+      const R2 = makeRenderer(c); R2.dpr = 1; setTheme(R2, w.theme || 'meadow');
+      const m = new Mantis(w, x, y); w.checkpoints = []; w.hints = [];
+      const gt = w.goal && w.goal.chain, G2 = Object.assign(Object.create(G), { world: w, mantis: m, goalX: gt ? gt.plant.nodes[gt.nodes[gt.nodes.length - 1]].x : w.bounds.x1, ending: null, started: false, won: false, race: false, ghost: null, score: null, fx: [], trail: [], wake: [], flash: 0, noMantis: true });
+      for (let i = 0; i < 24; i++) stepPlants(w.plants, SIM * 2, G.time, wakeBox(m), w.windAt, w.gravity || 1);
+      R2.z = k * Math.sqrt(c.width * c.height / (720 * 410)); R2.cam.x = x; R2.cam.y = y; R2.plain = true;
+      try { render(R2, G2); } catch (e) { console.warn(`the way: ${id} could not be looked into: ${e.message}`); }
+      return c;
+    },
+  };
+}
+
 // the ending over: to the title, racing chosen, from the first level
 function finishEnding() {
   G.ending = null; G.won = false;
@@ -355,9 +455,16 @@ function start() {
   unlockAudio();
 }
 
-function viewBox(pad) {
-  const z = R.z, w = canvas.width / 2 / z, h = canvas.height / 2 / z;
-  return { x0: R.cam.x - w - pad, x1: R.cam.x + w + pad, y0: R.cam.y - h - pad, y1: R.cam.y + h + pad };
+/* The plants that move: those in a fixed box round the mantis, the same on every screen (the
+   rest sleep, plants.js; a world's pinned plants and driven ones always move). It was the view,
+   padded: a phone sees less than a monitor, so the same inputs woke different plants and played
+   a different game (the garden's column held a phone player that a monitor let by), and a ghost
+   or a time on the board depended on the screen. The box is wider than the widest view any
+   screen is given (a 21:9 monitor with the camera opened all the way, CAM_MIN, and panned to
+   the edge of where it keeps you), so a plant on screen is a plant awake. */
+const WAKE = { x: 2200, y: 1500 };
+function wakeBox(m) {
+  return { x0: m.pos.x - WAKE.x, x1: m.pos.x + WAKE.x, y0: m.pos.y - WAKE.y, y1: m.pos.y + WAKE.y };
 }
 
 /* ---------------------------------------------------------------- camera */
@@ -366,7 +473,7 @@ function updateCamera(dt) {
   const d = R.dpr;
   const base = Math.sqrt((canvas.width / d) * (canvas.height / d) / (720 * 410));
   // the ending has the camera
-  if (G.ending) { const c = endingCamera(G.ending, m, base * d); R.cam.x = c.x; R.cam.y = c.y; R.z = G.camZ = c.z; G.shake = 0; return; }
+  if (G.ending) { const c = endingCamera(G.ending, m, base * d, canvas.width, canvas.height); R.cam.x = c.x; R.cam.y = c.y; R.z = G.camZ = c.z; G.shake = 0; return; }
   const sp = Math.hypot(m.vel.x, m.vel.y);
   // a level can ask for a wider view around a set piece (a dinosaur is big), and where to
   // frame it; eased in and out so it never jumps
@@ -388,6 +495,9 @@ function updateCamera(dt) {
   G.arcT -= dt;
   if (G.arcT <= 0) { G.arcT = 0.05; G.arc = live && !G.closeup && !G.noArc ? m.predictArc(input) : null; }
   const zN = base * d;
+  // the floor: a phone's view stops opening where the mantis would get too small to read
+  const small = Math.min(canvas.width, canvas.height) / d < 500;
+  const zFloor = small ? CAM_FLOOR_PX / MANTIS_H * d : 0, relFloor = zFloor / zN;
   let wide = false;
   if (G.arc) {
     // you and where you come down, each with room round it, and the top of the arc: if
@@ -398,7 +508,7 @@ function updateCamera(dt) {
     const y0 = Math.min(m.pos.y, a.apex.y) - 90, y1 = Math.max(m.pos.y, a.land.y) + 80;
     const fit = Math.min(canvas.width / (x1 - x0), canvas.height / (y1 - y0)) / zN;
     wide = fit < 0.97;
-    if (wide) { G.arcZ = Math.max(CAM_MIN, fit * 0.97); G.arcX = (x0 + x1) / 2; G.arcY = (y0 + y1) / 2; G.arcHold = 0.4; }
+    if (wide) { G.arcZ = Math.max(CAM_MIN, relFloor, fit * 0.97); G.arcX = (x0 + x1) / 2; G.arcY = (y0 + y1) / 2; G.arcHold = 0.4; }
   }
   // the hold runs down once there is nothing wide to show; slower in the air
   if (!wide) G.arcHold = Math.max(0, G.arcHold - dt * (m.state === 'ground' ? 1 : 0.5));
@@ -408,13 +518,21 @@ function updateCamera(dt) {
   G.zW += ((fr ? fr.zoom : 1) - G.zW) * Math.min(1, dt * (fr && fr.ease || 0.9));
   G.frameK += ((fr && fr.ax !== undefined ? fr.k : 0) - G.frameK) * Math.min(1, dt * 0.9);
   if (fr && fr.ax !== undefined) { G.frameX = fr.ax; G.frameY = fr.ay; }
-  const zT = (G.closeup || 1) * Math.min(G.zW, G.zA) * base * d * (1 - Math.min(0.2, Math.max(0, sp - 500) / 4000)) * (G.won ? 1.15 : 1);
+  let zT = (G.closeup || 1) * Math.min(G.zW, G.zA) * base * d * (1 - Math.min(0.2, Math.max(0, sp - 500) / 4000)) * (G.won ? 1.15 : 1);
+  if (!G.closeup) zT = Math.max(zT, zFloor);
   G.camZ += (zT - G.camZ) * Math.min(1, dt * (zT < G.camZ ? 4 : 1.5));
   R.z = G.camZ;
   const lx = Math.max(-260, Math.min(260, m.vel.x * 0.28));
   const ly = Math.max(-140, Math.min(160, m.vel.y * 0.18));
   let tx = m.pos.x + lx, ty = m.pos.y + ly - (G.closeup ? 0 : 50);
-  if (G.frameK > 0.001) { tx += (G.frameX - tx) * G.frameK; ty += (G.frameY - ty) * G.frameK; }
+  if (G.frameK > 0.001) {
+    tx += (G.frameX - tx) * G.frameK; ty += (G.frameY - ty) * G.frameK;
+    // however a set piece is framed, the mantis stays well inside the view (on a phone the
+    // view cannot open wide enough to hold a set piece and her both: she comes first)
+    const hw1 = canvas.width / 2 / R.z, hh1 = canvas.height / 2 / R.z;
+    tx = Math.max(m.pos.x - hw1 * 0.62, Math.min(m.pos.x + hw1 * 0.62, tx));
+    ty = Math.max(m.pos.y - hh1 * 0.55, Math.min(m.pos.y + hh1 * 0.5, ty));
+  }
   if (G.arcK > 0.001) {
     tx += (G.arcX - tx) * G.arcK; ty += (G.arcY - ty) * G.arcK;
     // an arc wider than the widest view: the landing side gets the room, but you stay on
@@ -426,17 +544,45 @@ function updateCamera(dt) {
     const hw = canvas.width / 2 / R.z;
     tx = Math.max(m.pos.x - hw * 0.8, Math.min(tx, fr.keep.x - 60 + hw));
   }
+  // by touch, the jump and strike buttons cover the lower right: the mantis, where a big
+  // move comes down, and the goal's flower are kept up out from under them (the view goes
+  // down a little, so they rise; eased like the rest)
+  const lift = live && !G.closeup && (input.lastDevice === 'touch' || G.touchUI) ? touchLift(m, tx, ty) : 0;
+  G.camLift = (G.camLift || 0) + (lift - (G.camLift || 0)) * Math.min(1, dt * (lift > (G.camLift || 0) ? 6 : 2));
+  ty += G.camLift;
   const k = 1 - Math.exp(-dt * (3.5 + sp / 350));
   R.cam.x += (tx - R.cam.x) * k;
   R.cam.y += (ty - R.cam.y) * k * 0.8;
-  // never show much below the water (a level can show more: a ship at sea, her waterline)
+  // never show much below the water (a level can show more: a ship at sea, her waterline;
+  // and by touch as much more as the buttons' lift needs)
   const hh = canvas.height / 2 / R.z;
-  if (!G.closeup) R.cam.y = Math.min(R.cam.y, (G.world.viewFloor ?? 240) - hh);
+  if (!G.closeup) R.cam.y = Math.min(R.cam.y, (G.world.viewFloor ?? 240) + G.camLift - hh);
   const b = G.world.bounds, hw = canvas.width / 2 / R.z;
   R.cam.x = Math.max(b.x0 + hw * 0.6, Math.min(b.x1 - hw * 0.6, R.cam.x));
   if (G.shake > 0) { G.shake = Math.max(0, G.shake - dt * 40); }
   G.flash = Math.max(0, G.flash - dt * 3);
   G.comboPop += dt;
+}
+
+// How far down the view must go (world units) so that the mantis, the landing of the move
+// she is making and the goal's flower all sit above the touch buttons, as the camera would
+// frame them at (tx, ty). The mantis is never lifted into the HUD's top row.
+function touchLift(m, tx, ty) {
+  const d = R.dpr, zc = R.z / d, w = canvas.width / d, h = canvas.height / d, L = input.layout();
+  const zx = L.act.x - L.act.r - 10, zy = Math.min(L.jump.y - L.jump.r, L.act.y - L.act.r) - 10;
+  const sx = x => (x - tx) * zc + w / 2, sy = y => (y - ty) * zc + h / 2;
+  let need = 0;
+  // a box [x0, y0, x1, y1] in the world: how far up it must go to clear the buttons
+  const clear = (x0, y0, x1, y1) => { if (sx(x1) > zx && sx(x0) < w && sy(y0) < h + 40) need = Math.max(need, sy(y1) - zy); };
+  // (her box reaches where she will be in half a second, so the view moves before she is under them)
+  const ax = Math.max(-300, Math.min(300, m.vel.x * 0.5)), ay = Math.max(0, Math.min(200, m.vel.y * 0.3));
+  clear(m.pos.x - 70 + Math.min(0, ax), m.pos.y - 40, m.pos.x + 70 + Math.max(0, ax), m.pos.y + 26 + ay);
+  if (G.arc && G.arcHold > 0) clear(G.arc.land.x - 40, G.arc.land.y - 40, G.arc.land.x + 40, G.arc.land.y + 20);
+  const gl = G.world.goal;
+  if (gl) { const N = gl.chain.nodes, tip = gl.chain.plant.nodes[N[N.length - 1]]; if (Math.abs(tip.x - m.pos.x) < w / zc) clear(tip.x - 60, tip.y - 60, tip.x + 60, tip.y + 70); }
+  // (no higher than leaves the mantis's head below the HUD's top row)
+  const room = sy(m.pos.y - 40) - 70;
+  return Math.max(0, Math.min(need, room)) / zc;
 }
 
 /* ---------------------------------------------------------------- juice */
@@ -488,6 +634,8 @@ function handleEvents(m) {
         tel.end(e.why === 'reset' ? 'retry' : 'died', { ...telSnap(), cause: e.why === 'reset' ? null : deathCause(e) });
         break;
       case 'wrap': sfx('wrap'); break;
+      // back on your feet: a ring of light where you stand, so the eye finds you at once
+      case 'respawn': ring(m.pos.x, m.pos.y, '#b6ffd8', 110); ring(m.pos.x, m.pos.y, '#7dffb8', 60); break;
     }
   }
   m.events.length = 0;
@@ -540,11 +688,20 @@ function loop(now) {
   const el = Math.min(0.1, (now - last) / 1000);
   last = now;
   fpsT += el; fpsN++;
-  if (fpsT > 0.5) { G.fps = fpsN / fpsT; fpsT = 0; fpsN = 0; }
+  if (fpsT > 0.5) {
+    G.fps = fpsN / fpsT; fpsT = 0; fpsN = 0;
+    // a device that cannot hold its frame rate does without the mist, the shafts of light
+    // and the earth's layers (draw.js, atmos.js: R.lean)
+    if (!G.manual && !G.paused && G.focused) {
+      G.slowT = Math.max(0, (G.slowT || 0) + (G.fps < 42 ? 0.5 : G.fps > 55 ? -0.1 : 0));
+      if (G.slowT > 4) R.lean = true;   // and stays so: going back would only bring the stutter back
+    }
+  }
   G.focused = document.hasFocus();
   if (G.paused && !G.manual) {
     input.poll(G.time);
-    if (G.ask && input.consume('act', 0.3)) rateIt('pad');
+    if (desktop) menuPad();
+    else if (G.ask && input.consume('act', 0.3)) rateIt('pad');
     else if (input.pausePressed || input.consume('jump', 0.3)) { if (G.ask) G.askHow = 'button'; setPaused(false); }
   }
   if (!G.manual && !G.paused) {
@@ -560,7 +717,7 @@ function loop(now) {
   // a key moment's music when the level has one going, otherwise its calm music, softer
   const key = typeof w.music === 'function' ? w.music(G.mantis) : null;
   if (G.ending) updateMusic(endingMusic(G.ending), G.paused);
-  else updateMusic(key || LEVELS[G.level].calm || null, G.paused, !key);
+  else updateMusic(key || LEVELS[G.level].calm || null, G.paused && !G.pitch, !key);
   draw();
   requestAnimationFrame(loop);
 }
@@ -593,7 +750,7 @@ function draw() {
 // starting sound only from a click left a keyboard player in silence.
 function setPaused(p) {
   if (p === G.paused) return;
-  G.paused = p;
+  G.paused = p; G.menuI = 0; G.pitch = null;
   // the rating asked for, and waved away: counted, so it is asked once more at most
   if (!p && G.ask) { rateEvent('dismiss', 'death', G.askHow || 'resume'); G.askHow = null; G.ask = false; keep(ASK_NO, String((+keep(ASK_NO) || 0) + 1)); }
   // nothing held across a pause carries over: not a key, not a thumb, not a buffered press
@@ -616,6 +773,52 @@ function rateIt(how) {
   window.open(RATE_URL, '_blank', 'noopener');
   setPaused(false);
 }
+// What each of the pause screen's choices does (draw.js pauseMenu); the rest are
+// the desktop build's, and its demo's.
+function menuDo(id) {
+  if (id === 'resume') { if (G.pitch === 'end') toTitle(); else setPaused(false); }
+  if (id === 'pitch') openPitch();
+  if (id === 'store') desktop.store();
+  if (id === 'retry') { setPaused(false); G.mantis.die('reset'); }
+  if (id === 'sound') setMuted(!audio.muted);
+  if (id === 'music') setMusic(!music.on);
+  if (id === 'full') desktop.toggleFullscreen();
+  if (id === 'title') toTitle();
+  if (id === 'quit') desktop.quit();
+}
+// the demo's last screen (pitch.js): after its last level, or from the menu
+function openPitch() {
+  loadPitch(); setPaused(true);
+  G.pitch = G.won ? 'end' : 'pitch'; G.pitchAt = performance.now(); G.menuI = 0;
+  input.pressT.jump = input.pressT.act = -1;
+}
+function toTitle() {
+  setPaused(false);
+  G.won = false; G.warp = null; newGame(LEVELS[G.level].secret ? 0 : G.level); G.started = false; G.titleA = 1;
+}
+/* The desktop menu, by keys and by pad: up and down choose, jump (or Enter) does it, Escape
+   or Start or the strike goes back. */
+const menuNow = () => pauseMenu(canvas.clientWidth, canvas.clientHeight, G.pitch || (G.started ? '' : 'title'));
+function menuMove(d) { const n = menuNow().length; G.menuI = (G.menuI + d + n) % n; sfx('grab'); }
+function menuKey(e) {
+  input.pressT.jump = input.pressT.act = -1;   // the menu's press, not the mantis's
+  e.preventDefault();
+  if (e.code === 'ArrowUp' || e.code === 'KeyW') menuMove(-1);
+  else if (e.code === 'ArrowDown' || e.code === 'KeyS') menuMove(1);
+  else if (e.repeat) return;
+  else if (['Enter', 'NumpadEnter', 'Space', 'KeyZ', 'KeyJ'].includes(e.code)) menuDo(menuNow()[G.menuI].id);
+  else if (['Escape', 'KeyP', 'KeyX', 'KeyK'].includes(e.code)) menuDo('resume');
+  else if (e.code === 'KeyM') menuDo('sound');
+  else if (e.code === 'KeyN') menuDo('music');
+}
+function menuPad() {
+  if (input.lastDevice !== 'pad') return;
+  const sy = input.stick.y, edge = Math.abs(sy) > 0.6 && Math.abs(G.padNavY || 0) <= 0.6;
+  G.padNavY = sy;
+  if (edge) menuMove(Math.sign(sy));
+  if (input.consume('jump', 0.3)) menuDo(menuNow()[G.menuI].id);
+  else if (input.pausePressed || input.consume('act', 0.3)) menuDo('resume');
+}
 window.addEventListener('keydown', e => {
   unlockAudio();
   if (G.ask && (e.code === 'Enter' || e.code === 'NumpadEnter')) { rateIt('key'); e.preventDefault(); return; }
@@ -631,6 +834,8 @@ window.addEventListener('keydown', e => {
     if (e.code === 'Backspace') { E.i = Math.max(0, E.i - 1); e.preventDefault(); return; }
     return;   // nothing else does anything here (M, N, P ...)
   }
+  if (desktop && G.paused) { menuKey(e); return; }
+  if (desktop && !G.started && e.code === 'Escape') { setPaused(true); e.preventDefault(); return; }
   if (!G.started && !TEST && !e.repeat) {
     if (e.code === 'ArrowLeft' || e.code === 'KeyA') { chooseLevel(-1); e.preventDefault(); return; }
     if (e.code === 'ArrowRight' || e.code === 'KeyD') { chooseLevel(1); e.preventDefault(); return; }
@@ -650,6 +855,8 @@ for (const ev of ['touchend', 'pointerup', 'click']) window.addEventListener(ev,
 window.addEventListener('blur', () => { if (G.started && !G.won && !TEST) setPaused(true); });
 canvas.addEventListener('pointerdown', e => {
   unlockAudio();
+  // a click on the desktop menu is the menu's (input.js, first): not also a start
+  if (G.menuTap) { G.menuTap = false; return; }
   if (e.pointerType === 'mouse') G.mouseSeen = true;
   // initials on a touch screen: the top or bottom of a letter turns it, OK keeps them
   if (G.won && G.entry && !G.entry.done && G.winT > 0.6) {
@@ -658,7 +865,7 @@ canvas.addEventListener('pointerdown', e => {
     for (let k = 0; k < L.swatches.length; k++) { const c = L.swatches[k]; if (Math.hypot(e.offsetX - c.x, e.offsetY - c.y) < c.r + 6) { G.entry.color = k; G.entry.i = 3; sfx('grab'); return; } }
     if (e.offsetX > L.ok.x && e.offsetX < L.ok.x + L.ok.w && e.offsetY > L.ok.y && e.offsetY < L.ok.y + L.ok.h) { keepEntry(); return; }
   }
-  if (G.ending) { if (G.ending.t > SKIPPABLE) finishEnding(); return; }
+  if (G.ending) { if (G.ending.t > G.ending.skip) finishEnding(); return; }
   const ML = input.layout().music;
   if (Math.hypot(e.offsetX - ML.x, e.offsetY - ML.y) < ML.r * 1.5) return;   // the music button, not a start
   if (!G.started && !TEST) {
@@ -682,6 +889,7 @@ canvas.addEventListener('pointerdown', e => {
   }
 });
 canvas.addEventListener('pointermove', e => {
+  if (desktop && G.paused) { const i = menuNow().findIndex(b => e.offsetX > b.x && e.offsetX < b.x + b.w && e.offsetY > b.y && e.offsetY < b.y + b.h); if (i >= 0) G.menuI = i; }
   if (!G.drag) return;
   const B = G.result && G.result.board;
   if (!B) { G.drag = null; return; }
@@ -700,14 +908,13 @@ input.choosing = (x, y) => {
   return true;
 };
 input.onMenuTap = (x, y) => {
+  G.menuTap = !!desktop && input.lastDevice !== 'touch';
   const w = canvas.clientWidth, h = canvas.clientHeight;
   // the rating: its button rates, a tap anywhere else is "not now"
   if (G.ask) { const b = askLayout(w, h).rate; if (x > b.x && x < b.x + b.w && y > b.y && y < b.y + b.h) rateIt('tap'); else { G.askHow = 'tap'; setPaused(false); } return; }
-  for (const b of pauseMenu(w, h)) {
+  for (const b of menuNow()) {
     if (x < b.x || x > b.x + b.w || y < b.y || y > b.y + b.h) continue;
-    if (b.id === 'resume') setPaused(false);
-    if (b.id === 'retry') { setPaused(false); G.mantis.die('reset'); }
-    if (b.id === 'sound') setMuted(!audio.muted);
+    menuDo(b.id);
   }
 };
 // take the keyboard on load, which works whenever the browser allows it (a normal tab)
@@ -715,6 +922,7 @@ try { window.focus(); canvas.focus({ preventScroll: true }); } catch (e) { /* em
 
 // the rating is asked for only where it can be given: the itch build (`?itch` to try it)
 G.onItch = tel.host === 'itch' || new URLSearchParams(location.search).has('itch');
+if (desktop && !params.has('level')) G.level = Math.max(0, Math.min(MAIN - 1, parseInt(keep(LAST), 10) || 0));
 G.raceOpen = raceOpen(); G.race = G.raceOpen && keep(RACE) === '1';
 newGame();
 requestAnimationFrame(loop);
@@ -725,12 +933,14 @@ requestAnimationFrame(loop);
 const handle = {
   audio,
   renderWorld() { render(R, G); },   // the world alone, no HUD or title (press images)
-  G, R, TUNE, PLANT, input, LEVELS,
-  level(i) { newGame(i); },
+  G, R, TUNE, PLANT, input, LEVELS, WAKE,
+  renderWorld() { render(R, G); },   // the world alone, as the camera is set: no HUD (tools: overview)
+  level(i) { newGame(typeof i === 'string' ? LEVELS.findIndex(L => L.id === i) : i); },
   race(v = true) { G.raceOpen = true; setRace(v); },
-  // the ending, from t seconds in (tests and screenshots)
-  ending(t = 0) { G.won = true; G.ending = startEnding(G.mantis); G.ending.t = t; },
-  pauseMenu: () => pauseMenu(canvas.clientWidth, canvas.clientHeight),
+  // the ending, from t seconds in (tests and screenshots): the level's own (the garden: the door
+  // its goal is now; onward=true for the way on, when the world has one)
+  ending(t = 0, onward) { const w = G.world; if (onward !== undefined && w.onwardGoal) w.goal = onward ? w.onwardGoal : w.doorGoal || w.goal; G.won = true; G.ending = startEnding(G.mantis, null, w, WAY_NAMES); G.ending.t = t; },
+  pauseMenu: () => menuNow(),
   start() { G.started = true; },
   setInput(o) { input.override = o; },
   step(n = 1) { for (let i = 0; i < n; i++) tick(SIM); draw(); },

@@ -63,7 +63,8 @@ export function setMuted(m) { audio.muted = m; if (master) master.gain.value = m
 
 function env(g, t, a, peak, dcy) {
   g.gain.setValueAtTime(0.0001, t);
-  g.gain.exponentialRampToValueAtTime(peak, t + a);
+  // (an exponential ramp to 0 throws: a sound asked for at no loudness is the quietest one instead)
+  g.gain.exponentialRampToValueAtTime(Math.max(0.0001, peak || 0), t + a);
   g.gain.exponentialRampToValueAtTime(0.0001, t + a + dcy);
 }
 function noise(t, dur, type, f0, f1, q, peak, a = 0.004) {
@@ -82,7 +83,11 @@ function tone(t, dur, type, f0, f1, peak, a = 0.003) {
   o.start(t); o.stop(t + dur + a + 0.05);
 }
 
+// a sound that fails is a sound unheard, never a game stopped: sfx is called from inside the step
 export function sfx(name, p = 0) {
+  try { playSfx(name, p); } catch (e) { console.warn('sfx ' + name + ' failed: ' + e.message); }
+}
+function playSfx(name, p) {
   if (!ctx || audio.muted) return;
   const t = ctx.currentTime + 0.005;
   switch (name) {
@@ -90,10 +95,13 @@ export function sfx(name, p = 0) {
     case 'whiff': noise(t, 0.09, 'bandpass', 3000, 900, 1.2, 0.18); break;
     case 'lunge': noise(t, 0.18, 'bandpass', 600, 2400, 1.5, 0.22, 0.02); break;
     case 'kill': {
-      const c = Math.min(8, p);
-      tone(t, 0.09, 'square', 520 * Math.pow(1.122, c), 1600 * Math.pow(1.122, c), 0.11);
-      tone(t + 0.04, 0.12, 'triangle', 1040 * Math.pow(1.122, c), 2100 * Math.pow(1.122, c), 0.09);
-      noise(t, 0.05, 'highpass', 7000, 3000, 0.5, 0.25);
+      // a chime, a step up a five-note scale with each kill of a chain: a run of them is a
+      // rising phrase, never a siren (it was a square wave, a whole tone up each time)
+      const c = Math.min(12, Math.max(0, p - 1)), semi = [0, 2, 4, 7, 9][c % 5] + 12 * Math.floor(c / 5), f = 587.33 * Math.pow(2, semi / 12);
+      tone(t, 0.5, 'sine', f, f, 0.16, 0.004);
+      tone(t, 0.28, 'sine', f * 2.01, f * 2.01, 0.05, 0.004);
+      tone(t, 0.14, 'triangle', f * 3, f * 3, 0.03, 0.002);
+      noise(t, 0.05, 'highpass', 7000, 3000, 0.5, 0.2);
       break;
     }
     case 'jump': noise(t, 0.12, 'bandpass', 500, 1400, 1.0, 0.13, 0.01); break;
@@ -141,7 +149,7 @@ export function sfx(name, p = 0) {
     case 'snarl': tone(t, 0.45, 'sawtooth', 210, 120, 0.12, 0.04); noise(t, 0.4, 'bandpass', 1200, 500, 1.5, 0.2, 0.03); break;
     case 'chomp': noise(t, 0.12, 'highpass', 2500, 900, 0.8, 0.35, 0.002); tone(t, 0.15, 'square', 260, 70, 0.12); break;
     case 'stomp': {
-      const k = Math.min(1, p);
+      const k = p > 0 ? Math.min(1, p) : 1;   // (given no weight, a full stomp: the gangs' pull, the dragon's feet)
       tone(t, 0.35, 'sine', 70, 30, 0.35 * k, 0.004);
       noise(t, 0.3, 'lowpass', 500, 60, 0.8, 0.3 * k, 0.004);
       break;

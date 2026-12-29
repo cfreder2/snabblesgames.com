@@ -4,13 +4,18 @@
  * then the core). Everything is drawn from the simulation every frame; there are no
  * sprites, which is what lets every limb be where the physics says it is.
  */
+import { desktop } from './desktop.js';
+import { DEMO } from './demo.js';
+import { drawPitch } from './pitch.js';
+import { drawStrata } from './strata.js';
 import { bodyFrame, W, SKEL } from './rig.js';
 import { PARTS as MPARTS, UNIT as MUNIT } from './mantis-sprites.js';
 import { frame } from './plants.js';
 import { drawGhost, fmtTime, GHOST_COLORS } from './ghost.js';
 import { drawSouls, fmtScore } from './score.js';
 import { drawEndingWorld, endingLift } from './ending.js';
-import { WORLD_THEMES, layerItem, layerItemPath, drawSkyBody, drawParticles, drawLiquid, drawLift, drawJelly, drawPtero, drawBombs, drawSauropod, drawRex, drawHull, drawCoconuts, drawChest, drawRig, drawShark, drawHarbourFX, drawHarbourSky, drawCrab, drawHarbourProps, drawSharkUnder, drawNest, drawCloudKingdom, drawBubble, drawSaucers, drawHyperspace } from './scenery.js';
+import { drawAtmosSky, drawMist, drawAtmosFront, lantern } from './atmos.js';
+import { WORLD_THEMES, layerItem, layerItemPath, drawSkyBody, drawGlyphs, drawPortal, drawCaves, drawDoors, drawDoorsBack, drawPendulum, drawBoulder, drawParticles, drawLiquid, drawLift, drawJelly, drawPtero, drawBombs, drawSauropod, drawRex, drawHull, drawCoconuts, drawChest, drawRig, drawShark, drawHarbourFX, drawHarbourSky, drawCrab, drawHarbourProps, drawSharkUnder, drawNest, drawCloudKingdom, drawBubble, drawSaucers, drawHyperspace } from './scenery.js';
 export { drawHyperspace };
 const { hypot, sin, cos, atan2, max, min, abs, PI, floor, random } = Math;
 
@@ -59,6 +64,12 @@ export const THEMES = {
 };
 
 Object.assign(THEMES, WORLD_THEMES);
+// the later worlds bring their own (worlds/<id>.js): a theme named for the world, its far
+// silhouettes, its small flowers
+// (handed in by main.js once they have loaded: this file must not import them, since a
+// world imports this file, and the two would wait on each other for ever)
+let WORLDS = [], WORLD_BY_ID = {};
+export function registerWorlds(list) { WORLDS = list; WORLD_BY_ID = Object.fromEntries(list.map(W => [W.id, W])); for (const W of WORLDS) if (W.theme) THEMES[W.id] = { layers: W.id, ...W.theme }; }
 
 export function makeRenderer(canvas) {
   const ctx = canvas.getContext('2d');
@@ -72,14 +83,16 @@ export function makeRenderer(canvas) {
 // Build the distant silhouettes and the drifting particles for a level's look.
 export function setTheme(R, name) {
   const T = R.T = THEMES[name] || THEMES.meadow;
-  const rnd = mul({ marsh: 11, alien: 23, prehistoric: 31, harbour: 41, sakaar: 53 }[name] || 7);
+  const rnd = mul({ marsh: 11, alien: 23, prehistoric: 31, harbour: 41, sakaar: 53, temple: 67 }[name] || (WORLD_BY_ID[name] ? 101 + WORLDS.indexOf(WORLD_BY_ID[name]) * 13 : 7));
+  const own = WORLD_BY_ID[name];
+  R.own = own || null;
   R.layers = [];
   for (let L = 0; L < 3; L++) {
     const items = [];
     const n = [130, 150, 170][L];      // enough to cover a whole level, ~16,000 units
     for (let i = 0; i < n; i++) {
       const x = rnd() * 18000 - 500;
-      const it = layerItem(T.layers, L, rnd, x);
+      const it = own && own.layerItem ? own.layerItem(L, rnd, x) : layerItem(T.layers, L, rnd, x);
       if (it) { items.push(it); continue; }
       if (T.layers === 'marsh') {
         // reeds and cattails, and on the far band a ragged line of trees
@@ -129,18 +142,28 @@ export function render(R, G) {
   if (drawSkyBody(R, G, Wd, Ht)) { /* a far world's own sky */ }
   else if (T.body === 'moon') {
     // the moon: a soft disc of light far behind everything
-    const mx = Wd * 0.72 - cx * z * 0.04, my = Ht * 0.22;
+    // (it goes down the sky as the night ends: atmos.js, the journey)
+    const dn = R.dawn || 0, mx = Wd * (0.72 - 0.5 * dn) - cx * z * 0.02, my = Ht * (0.22 + 0.3 * dn), ma = 1 - 0.6 * dn;
+    R.bodyX = mx; R.bodyY = my; R.bodyCol = '170,255,235';
     const mg = ctx.createRadialGradient(mx, my, 0, mx, my, Ht * 0.6);
-    mg.addColorStop(0, 'rgba(120,255,210,0.16)'); mg.addColorStop(0.12, 'rgba(80,240,190,0.07)'); mg.addColorStop(1, 'rgba(0,0,0,0)');
+    mg.addColorStop(0, `rgba(120,255,210,${0.2 * ma})`); mg.addColorStop(0.12, `rgba(80,240,190,${0.08 * ma})`); mg.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.fillStyle = mg; ctx.fillRect(0, 0, Wd, Ht);
     ctx.globalCompositeOperation = 'lighter';
-    ctx.fillStyle = 'rgba(190,255,230,0.9)';
+    // a ring round it, as round a moon in damp air
+    ctx.strokeStyle = `rgba(150,255,225,${0.07 * ma})`; ctx.lineWidth = Ht * 0.012; ctx.beginPath(); ctx.arc(mx, my, Ht * 0.13, 0, PI * 2); ctx.stroke();
+    ctx.fillStyle = `rgba(190,255,230,${0.9 * ma})`;
     ctx.beginPath(); ctx.arc(mx, my, Ht * 0.045, 0, PI * 2); ctx.fill();
+    // its seas
     ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = `rgba(60,150,130,${0.22 * ma})`;
+    for (const [ox, oy, r] of [[-0.012, -0.01, 0.012], [0.014, 0.004, 0.009], [-0.002, 0.018, 0.007]]) { ctx.beginPath(); ctx.arc(mx + Ht * ox, my + Ht * oy, Ht * r, 0, PI * 2); ctx.fill(); }
+  } else if (T.body === 'none') {
+    R.bodyX = undefined;   // a sky with nothing in it but what the world draws (drawSky)
   } else {
     // the sun, low, half into the haze on the horizon
-    const sx = Wd * 0.68 - cx * z * 0.03, sy = Ht * 0.7;
-    R.sunX = sx;
+    // (on the marsh it goes down as you cross: atmos.js, the journey)
+    const sx = Wd * 0.68 - cx * z * 0.03, sy = Ht * (0.7 + 0.12 * (T.layers === 'marsh' ? R.dusk || 0 : 0));
+    R.sunX = sx; R.bodyX = sx; R.bodyY = sy; R.bodyCol = '255,170,110';
     const sg = ctx.createRadialGradient(sx, sy, 0, sx, sy, Ht * 0.9);
     sg.addColorStop(0, 'rgba(255,190,110,0.5)'); sg.addColorStop(0.15, 'rgba(255,120,80,0.22)'); sg.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.fillStyle = sg; ctx.fillRect(0, 0, Wd, Ht);
@@ -158,11 +181,16 @@ export function render(R, G) {
       ctx.fillRect(x + c.w * Wd * 0.1, c.y * Ht + c.h * Ht + 1, c.w * Wd * 0.7, 1.2);
     }
   }
+  const starA = T.layers === 'meadow' ? 1 - 0.9 * (R.dawn || 0) : 1;
   if (T.stars) for (const s of R.stars) {
     const x = ((s.x - cx * 0.03) % 4000 + 4000) % 4000 / 4000 * Wd, y = s.y / 900 * Ht * 0.6;
-    ctx.fillStyle = `rgba(${T.starCol || '160,255,220'},${0.25 + 0.25 * sin(R.t * 1.3 + s.p)})`;
+    ctx.fillStyle = `rgba(${T.starCol || '160,255,220'},${starA * (0.25 + 0.25 * sin(R.t * 1.3 + s.p))})`;
     ctx.fillRect(x, y, s.s * R.dpr, s.s * R.dpr);
   }
+
+  if (!T.body || T.body === 'planet' || T.body === 'volcano' || T.body === 'wormhole') R.bodyX = undefined;
+  drawAtmosSky(R, G, Wd, Ht);
+  if (G.world.drawSky) G.world.drawSky(R, G, Wd, Ht);   // a world's own sky (screen space, over the gradient and its body)
 
   // parallax bands
   // a sea level: the far shore stands on the sea's horizon, wherever the camera is
@@ -171,23 +199,31 @@ export function render(R, G) {
   // the camera is (the far bands hardly move, so leaving items out showed land everywhere)
   const land = G.world.landAt ? G.world.landAt(R.cam.x) : 1;
   if (land > 0.01) { ctx.globalAlpha = land; for (const L of R.layers) drawLayer(R, L, Wd, Ht); ctx.globalAlpha = 1; }
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  drawMist(R, G, Wd, Ht);
 
   // world
   ctx.setTransform(z, 0, 0, z, Wd / 2 - cx * z, Ht / 2 - cy * z);
   const view = { x0: cx - Wd / 2 / z - 100, x1: cx + Wd / 2 / z + 100, y0: cy - Ht / 2 / z - 100, y1: cy + Ht / 2 / z + 100 };
 
+  R.blooms = G.world.blooms; R.gl = G.glyphs; R.bounds = G.world.bounds;
+  R.lit = lantern(R, G);   // what the mantis lights (atmos.js)
+  R.mant = G.mantis;
   if (G.world.sky) drawHarbourSky(R, G.world.sky, view);   // the way to shore's sky
   drawFireflies(R, G, view);
   drawWind(R, G, view);
   drawCheckpoints(R, G, view);
   drawLift(R, G, view);
+  if (G.world.drawBack) G.world.drawBack(R, G, view);   // a world's own, behind its plants
+  if (G.world.caves) drawDoorsBack(R, G.world.caves, view);   // a temple's portals: the rock and the mouth, behind everything
   for (const pl of G.world.plants) if (pl.decor && inView(pl.box, view)) drawPlant(R, pl, 0.35);
   for (const pl of G.world.plants) if (pl.kind !== 'ground' && !pl.decor && inView(pl.box, view)) drawPlant(R, pl);
+  if (G.world.drawMid) G.world.drawMid(R, G, view);   // a world's own, over its plants and under its prey and the animal
+  drawPortal(R, G);   // the goal's flower is a door
   drawBugs(R, G, view);
-  // the hints over the plants and the prey, never hidden behind a stem (the mantis is over them)
-  drawHints(R, G, view);
   drawBombs(R, G, view);
   if (G.world.rex) drawRex(R, G.world.rex, view);
+  if (G.world.boulder) drawBoulder(R, G.world.boulder, view);
   if (G.world.coconuts) drawCoconuts(R, G.world.coconuts, view);
   if (G.world.shots) drawHarbourFX(R, G, G.world);   // cannon fire: its warnings, shots and smoke
   if (G.world.chest) drawChest(R, G, G.world.chest);
@@ -199,26 +235,59 @@ export function render(R, G) {
   if (G.world.beanstalk) drawCloudKingdom(R, G.world.beanstalk, view);
   if (G.ending) { drawEndingWorld(R, G.ending); R.ctx.save(); R.ctx.translate(0, -endingLift(G.ending)); }
   if (G.world.saucers) drawSaucers(R, G.world.saucers, view, false);
-  drawMantis(R, G.mantis, G);
+  if (!G.noMantis) drawMantis(R, G.mantis, G);   // (noMantis: a look into a world you are not in, main.js peek)
   if (G.world.saucers) drawSaucers(R, G.world.saucers, view, true);
   if (G.mantis.bubble && G.mantis.state !== 'dead') drawBubble(R, G.mantis);
   if (G.ending) R.ctx.restore();
   drawGround(R, G.world.ground, view);
+  if (G.world.glyphs) drawGlyphs(R, G.world.glyphs.filter(g => !g.inside), view);   // what is carved in the stone
   if (G.world.props) drawHarbourProps(R, G.world, view);   // the quay's stone, crates, gulls
   drawWater(R, G, view);
   if (G.world.pirate) drawSharkUnder(R, G.world.bugs, view);   // sharks below the surface
+  if (G.world.drawFront) G.world.drawFront(R, G, view);   // a world's own, over the animal, the ground and the water
+  /* The hollows in the stone (a temple's rooms). From outside there is only the stone, and
+     at each doorway a flicker of torchlight. Go in and the world outside goes dark (R.inA,
+     eased) and the inside is shown: the rooms, their floors and ledges, their carvings,
+     their prey, and the mantis in them. */
+  if (G.world.caves) {
+    const m = G.mantis, isIn = m.state !== 'dead' && G.world.inCave(m.pos.x, m.pos.y, 4);
+    R.inA = Math.max(0, Math.min(1, (R.inA || 0) + (isIn ? 0.05 : -0.05)));
+    const a = R.inA * R.inA * (3 - 2 * R.inA);
+    drawDoors(R, G.world.caves, view, 1 - a);
+    if (a > 0.01) {
+      ctx.fillStyle = `rgba(2,3,3,${0.93 * a})`; ctx.fillRect(view.x0, view.y0, view.x1 - view.x0, view.y1 - view.y0);
+      drawCaves(R, G.world.caves, view);
+      drawGround(R, G.world.ground, view, true);
+      drawGlyphs(R, G.world.glyphs.filter(g => g.inside), view);
+      for (const pl of G.world.plants) if (pl.inside && inView(pl.box, view)) drawPlant(R, pl);
+      for (const c of G.world.caves.rects) drawBugs(R, G, { x0: Math.max(view.x0, c[0]), y0: Math.max(view.y0, c[1]), x1: Math.min(view.x1, c[2]), y1: Math.min(view.y1, c[3]) });
+      if (G.world.inCave(m.pos.x, m.pos.y, 40)) drawMantis(R, m, G);
+      for (const d of G.world.caves.doors || []) if (d.nearIn) drawKeyLine(ctx, '{up} go out', G.glyphs, d.x + 80, d.y - 118, 15, a, '#ffe6b0');
+      // still coming in or going out: the stone closing over it
+      if (a < 0.99) { ctx.fillStyle = R.T.groundFill; ctx.globalAlpha = 1 - a; for (const c of G.world.caves.rects) ctx.fillRect(c[0] - 2, c[1] - 2, c[2] - c[0] + 4, c[3] - c[1] + 4); ctx.globalAlpha = 1; }
+    }
+  } else R.inA = 0;
   drawFX(R, G);
   drawReticle(R, G);
   if (G.skel) drawSkeleton(R, G.mantis);
 
   ctx.setTransform(1, 0, 0, 1, 0, 0);
+  drawAtmosFront(R, G, Wd, Ht);
   // vignette
+  if (!R.plain) {   // (plain: a whole level drawn at once for its overview, no vignette, no hints)
   const vg = ctx.createRadialGradient(Wd / 2, Ht / 2, Ht * 0.35, Wd / 2, Ht / 2, max(Wd, Ht) * 0.75);
   vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.55)');
   ctx.fillStyle = vg; ctx.fillRect(0, 0, Wd, Ht);
+  }
   if (G.flash > 0) { ctx.fillStyle = `rgba(255,40,60,${G.flash * 0.35})`; ctx.fillRect(0, 0, Wd, Ht); }
 }
 
+// the small flowers that come up where the mantis has walked, by world
+const BLOOM = {
+  meadow: ['#fff6c8', '#ff9ad8', '#9ad8ff'], marsh: ['#ffd27a', '#ff8ab8', '#fff0d0'], alien: ['#6affea', '#ff7ae6', '#b9a0ff'],
+  temple: ['#ffe08a', '#ff8a6a', '#fff6d8'],
+  prehistoric: ['#b6ff6a', '#e8ff9a', '#7dff8a'], harbour: ['#ff7ac8', '#fff2c0', '#ffb060'], sakaar: ['#7affff', '#ff7aff', '#ffff7a'],
+};
 const inView = (b, v) => !(b.x1 < v.x0 || b.x0 > v.x1 || b.y1 < v.y0 || b.y0 > v.y1);
 
 function drawLayer(R, L, Wd, Ht) {
@@ -236,7 +305,7 @@ function drawLayer(R, L, Wd, Ht) {
   for (const it of L.items) {
     const x = it.x * (0.6 + L.par * 0.6);
     if (x < x0 - (it.kind === 'sauro' ? 4200 : it.kind === 'rex' ? 3200 : 0) || x > x1 + 300) continue;
-    if (it.kind) { layerItemPath(fill, edge, glowP, it, x, R.t, xp); continue; }
+    if (it.kind) { if (!(R.own && R.own.layerPath && R.own.layerPath(fill, edge, glowP, it, x, R.t, xp))) layerItemPath(fill, edge, glowP, it, x, R.t, xp); continue; }
     if (x > x1) continue;
     if (it.tree) {
       // a far tree: a ragged dome on a trunk
@@ -291,6 +360,7 @@ function drawLayer(R, L, Wd, Ht) {
 
 function drawFireflies(R, G, v) {
   const { ctx } = R;
+  if (R.T.particles === 'none') return;
   if (drawParticles(R, G, v)) return;
   ctx.globalCompositeOperation = 'lighter';
   if (R.T.particles === 'fluff') {
@@ -308,7 +378,9 @@ function drawFireflies(R, G, v) {
     for (const f of R.fireflies) {
       const x = f.x + sin(R.t * 0.3 + f.p) * 40, y = f.y + sin(R.t * 0.5 + f.p * 2) * 25;
       if (x < v.x0 || x > v.x1 || y < v.y0 || y > v.y1) continue;
-      const a = max(0, sin(R.t * 1.1 + f.p * 3)) ** 3;
+      // they wake as you come by, and go out as the night ends
+      const m = R.mant, near = m ? max(0, 1 - hypot(x - m.pos.x, y - m.pos.y) / 300) : 0;
+      const a = max(max(0, sin(R.t * 1.1 + f.p * 3)) ** 3, near * (0.75 + 0.25 * sin(R.t * 9 + f.p))) * (1 - 0.85 * (R.dawn || 0));
       if (a < 0.02) continue;
       const gr = ctx.createRadialGradient(x, y, 0, x, y, 10 * f.s);
       gr.addColorStop(0, `rgba(220,255,80,${0.35 * a})`); gr.addColorStop(1, 'rgba(220,255,80,0)');
@@ -357,10 +429,12 @@ function chainOutline(pl, ch) {
 
 function drawPlant(R, pl, dim = 1) {
   const { ctx } = R;
+  if (pl.noDraw) return;   // stood on, not seen: the world draws it (a mover's deck under its own art)
   const T = R.T;
   if (pl.sauro) { drawSauropod(R, pl); return; }
   if (pl.ship) { drawHull(R, pl); return; }
   if (pl.mast) drawRig(R, pl);
+  if (pl.pend) drawPendulum(R, pl);
   const fill = new Path2D(), edge = new Path2D(), facet = new Path2D();
   const lfill = new Path2D(), ledge = new Path2D(), veins = new Path2D(), lthin = new Path2D();
   const bedge = new Path2D(), cfill = new Path2D(), cedge = new Path2D(), spots = new Path2D();
@@ -476,6 +550,14 @@ function drawPlant(R, pl, dim = 1) {
     for (const f of [-0.6, -0.25, 0.25, 0.6]) { ctx.moveTo(cx, cy + dy + ry * 0.3); ctx.lineTo(cx + Math.cos(rot) * rx * f * 0.9, cy + dy + Math.sin(rot) * rx * f - ry * 0.45); }
     ctx.stroke();
     glow(ctx, disc, T.padEdge, T.padCore, 1.2, 0.85);
+  }
+  // lit by the mantis, where it is near (atmos.js: the lantern)
+  const lit = R.lit;
+  if (lit && dim === 1 && pl.box && lit.x > pl.box.x0 - lit.r && lit.x < pl.box.x1 + lit.r && lit.y > pl.box.y0 - lit.r && lit.y < pl.box.y1 + lit.r) {
+    ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = lit.style; ctx.lineWidth = 2.2;
+    ctx.stroke(edge); ctx.stroke(ledge); ctx.stroke(bedge); if (pl.kind === 'cap') ctx.stroke(cedge);
+    ctx.lineWidth = 1; ctx.stroke(veins);
+    ctx.globalCompositeOperation = 'source-over';
   }
   for (const fl of pl.flowers) drawFlower(R, pl, fl);
   if (pl.nest) drawNest(R, pl);
@@ -607,12 +689,14 @@ function drawFlower(R, pl, fl) {
   ctx.fillStyle = '#ffe680'; ctx.beginPath(); ctx.arc(tip.x, tip.y, 4 * big, 0, PI * 2); ctx.fill();
 }
 
-function drawGround(R, ground, v) {
+function drawGround(R, ground, v, inner = false) {
   const { ctx } = R;
   const fill = new Path2D(), edge = new Path2D(), tuft = new Path2D();
   const islands = [], logs = [];
   for (const ch of ground.chains) {
     const pts = ch.poly;
+    // what is inside a hollow (a temple's tunnels) is drawn after the hollow, in its own pass
+    if (!!pts.inside !== inner) continue;
     if (pts.cloud) continue;      // a cloud you can stand on: drawn as one (drawCloudKingdom)
     if (pts[pts.length - 1][0] < v.x0 || pts[0][0] > v.x1) continue;
     if (pts.log) {
@@ -636,11 +720,18 @@ function drawGround(R, ground, v) {
         const depth = d * sin(PI * u) ** 0.7 * (0.85 + 0.15 * sin(k * 2.7 + xa));
         under.push([x + sin(k * 5.1 + xa) * 6, ya + (yb - ya) * (1 - u) + depth]);
       }
+      // (worked stone: a square-cut block, not a ragged rock)
+      if (pts.block) { under.length = 0; under.push([xb, yb + d], [xa, ya + d]); }
       for (const [x, y] of under) fill.lineTo(x, y);
       fill.closePath();
       islands.push({ under, pts });
     } else { fill.lineTo(pts[pts.length - 1][0], 900); fill.lineTo(pts[0][0], 900); fill.closePath(); }
-    edge.moveTo(pts[0][0], pts[0][1]); for (const [x, y] of pts) edge.lineTo(x, y);
+    // the edge, but not a wall up the world's far end where it stands in open air (the
+    // bounds stop you there; it was drawn as a lone bright line up the sky beside the goal)
+    let nEdge = pts.length;
+    const xEnd = R.bounds ? R.bounds.x1 : Infinity;
+    while (nEdge > 1 && abs(pts[nEdge - 1][0] - xEnd) < 4 && abs(pts[nEdge - 2][0] - xEnd) < 4 && pts[nEdge - 1][1] < pts[nEdge - 2][1]) nEdge--;
+    edge.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < nEdge; i++) edge.lineTo(pts[i][0], pts[i][1]);
     // tufts of short grass along the top, fixed per position (not on paving or crates)
     for (let i = 0; i < pts.length - 1 && !pts.paved; i++) {
       const [ax, ay] = pts[i], [bx, by] = pts[i + 1];
@@ -657,6 +748,26 @@ function drawGround(R, ground, v) {
     }
   }
   ctx.fillStyle = R.T.groundFill; ctx.fill(fill);
+  if (!inner) R.stone = fill;   // what is carved is carved in this (drawGlyphs is clipped to it)
+  // the earth under the line: light from the surface sinking into it, and the lie of its
+  // layers, following the ground above (it was one flat dark slab, a third of the screen)
+  if (!R.lean && !inner) {
+  ctx.save(); ctx.clip(fill);
+  // (round caps on this wide band left a pale disc past every end of the ground, and round
+  // joins a pale lobe in every inner corner of a stair: square, to follow the outline)
+  ctx.strokeStyle = R.T.groundEdge; ctx.lineJoin = 'miter'; ctx.miterLimit = 2;
+  ctx.lineCap = 'butt';
+  ctx.globalAlpha = R.T.ground ? 0.045 : 0.1; ctx.lineWidth = 84; ctx.stroke(edge);
+  ctx.lineWidth = 1.3;
+  // (where a world says what its ground is made of, that instead: strata.js)
+  const made = R.T.ground, bodies = made ? ground.chains.filter(ch => ch.poly && !ch.poly.inside && !ch.poly.cloud && !ch.slick && ch.poly[ch.poly.length - 1][0] > v.x0 && ch.poly[0][0] < v.x1).map(ch => ch.poly.log ? { poly: ch.poly.slice(0, ch.poly.log.from + 1) } : ch) : null;   // (a log leans on its ground: it is not made of it)
+  if (!made) for (const [d, a, dash] of [[30, 0.2, [46, 18]], [68, 0.14, [90, 34]], [122, 0.09, [30, 50]], [190, 0.06, [140, 60]]]) {
+    ctx.globalAlpha = a; ctx.setLineDash(dash); ctx.lineDashOffset = d * 3;
+    ctx.translate(0, d); ctx.stroke(edge); ctx.translate(0, -d);
+  }
+  ctx.setLineDash([]); ctx.globalAlpha = 1; ctx.miterLimit = 10;
+  if (made) drawStrata(R, bodies, v);
+  ctx.restore(); }
   // the fallen logs: bark, its grain, the cut end
   for (const lg of logs) {
     const [ax, ay] = lg[0], [bx, by] = lg[lg.length - 1], len = hypot(bx - ax, by - ay), r = 17;
@@ -686,7 +797,24 @@ function drawGround(R, ground, v) {
     ctx.strokeStyle = R.T.tuft; ctx.lineWidth = 1; ctx.stroke(roots);
   }
   ctx.strokeStyle = R.T.tuft; ctx.lineWidth = 1; ctx.stroke(tuft);
+  // where the mantis has walked, small flowers have come up (main.js: worldAnswers)
+  const blooms = R.blooms;
+  if (blooms && blooms.length && !inner) {
+    const cols = (R.own && R.own.bloom) || BLOOM[R.T.layers] || BLOOM.meadow, stems = new Path2D(), heads = [new Path2D(), new Path2D(), new Path2D()];
+    for (const b of blooms) {
+      if (b.x < v.x0 || b.x > v.x1) continue;
+      const g = min(1, (R.t - b.t) / 0.8), e = g * g * (3 - 2 * g), h = (7 + 9 * b.s) * e, sw = sin(R.t * 1.4 + b.p) * 1.6 * e;
+      stems.moveTo(b.x, b.y); stems.quadraticCurveTo(b.x, b.y - h * 0.6, b.x + sw, b.y - h);
+      const r = 1.1 + 1.5 * b.s * e, hx = b.x + sw, hy = b.y - h;
+      for (let q = 0; q < 4; q++) { const a = q * PI / 2 + b.p; heads[b.c].moveTo(hx + cos(a) * r + r * 0.8, hy + sin(a) * r); heads[b.c].arc(hx + cos(a) * r, hy + sin(a) * r, r * 0.8, 0, PI * 2); }
+    }
+    ctx.strokeStyle = R.T.tuft; ctx.lineWidth = 1; ctx.stroke(stems);
+    ctx.globalCompositeOperation = 'lighter';
+    for (let c = 0; c < 3; c++) { ctx.fillStyle = cols[c]; ctx.globalAlpha = 0.85; ctx.fill(heads[c]); }
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  }
   glow(ctx, edge, R.T.groundEdge, R.T.groundCore, 1.5, 0.8);
+  if (R.lit) { ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = R.lit.style; ctx.lineWidth = 2.4; ctx.stroke(edge); ctx.lineWidth = 1.2; ctx.stroke(tuft); ctx.globalCompositeOperation = 'source-over'; }
 }
 
 function drawWater(R, G, v) {
@@ -696,6 +824,8 @@ function drawWater(R, G, v) {
     const x0 = max(w.x0, v.x0), x1 = min(w.x1, v.x1);
     if (drawLiquid(R, G, w, x0, x1)) continue;
     const T = R.T;
+    // (`bed`: the ground it lies in, where that is a shape to be seen under it, not a pit's walls)
+    if (w.bed) { const b = new Path2D(); b.moveTo(w.bed[0][0], w.y - 40); for (const [x, y] of w.bed) b.lineTo(x, y); b.lineTo(w.bed[w.bed.length - 1][0], w.y - 40); b.closePath(); ctx.save(); ctx.clip(b); }
     ctx.fillStyle = T.water;
     const surf = new Path2D();
     surf.moveTo(x0, w.y);
@@ -709,19 +839,20 @@ function drawWater(R, G, v) {
       ctx.fillStyle = `rgba(${T.glint},${a})`;
       ctx.fillRect(x + sin(R.t + x) * 8, w.y + 10 + (x % 3) * 9, 14, 1.2);
     }
-    if (T.body === 'sun' && R.sunX !== undefined) {
-      // the sun's road: broken bands of light on the water beneath it
-      const sxw = R.cam.x + (R.sunX - R.canvas.width / 2) / R.z;
+    if ((T.body === 'sun' || T.body === 'moon') && R.bodyX !== undefined) {
+      // the sun's road (or the moon's): broken bands of light on the water beneath it
+      const sxw = R.cam.x + (R.bodyX - R.canvas.width / 2) / R.z;
       for (let k = 0; k < 14; k++) {
         const yy = w.y + 6 + k * 9, ww = 60 + k * 14 + 20 * sin(R.t * 1.3 + k);
         const xx = sxw + sin(R.t * 0.9 + k * 1.7) * 8;
         if (xx + ww < x0 || xx - ww > x1) continue;
-        ctx.fillStyle = `rgba(255,170,110,${0.16 - k * 0.009})`;
+        ctx.fillStyle = `rgba(${R.bodyCol || '255,170,110'},${(T.body === 'moon' ? 0.6 : 1) * (0.16 - k * 0.009)})`;
         ctx.fillRect(max(x0, xx - ww / 2), yy, min(ww, x1 - xx + ww / 2), 2);
       }
     }
     ctx.globalCompositeOperation = 'source-over';
     glow(ctx, surf, T.waterEdge, T.waterCore, 1.2, 0.8);
+    if (w.bed) ctx.restore();
   }
 }
 
@@ -738,31 +869,213 @@ function drawCheckpoints(R, G, v) {
   }
 }
 
-function drawHints(R, G, v) {
-  const { ctx } = R;
-  if (G.paused) return;
-  const m = G.mantis, gl = G.glyphs;
-  const maxW = (v.x1 - v.x0 - 200) * 0.9;   // the view, in world units, less its margin
-  ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-  for (const h of G.world.hints) {
-    if (h.x < v.x0 - 400 || h.x > v.x1 + 400) continue;
-    const d = hypot(h.x - m.pos.x, (h.y - m.pos.y) * 0.5);
-    // fully shown within ~340 units, gone by 560: neighbouring hints never share the screen
-    // and kept off the title screen, fading in as the title fades out
-    const a = max(0, min(1, (560 - d) / 220)) * (G.started ? 1 - (G.titleA || 0) : 0);
-    if (a <= 0) continue;
-    ctx.globalAlpha = a;
-    // title
-    ctx.font = '700 17px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillStyle = '#9fffd6';
-    ctx.globalCompositeOperation = 'lighter';
-    const tw = ctx.measureText(h.title).width;
-    ctx.fillText(h.title, h.x - tw / 2, h.y);
-    ctx.globalCompositeOperation = 'source-over';
-    // the line: text, with {tokens} drawn as keycaps for the device in use
-    drawKeyLine(ctx, h.line, gl, h.x, h.y + 24, 12, a, '#7fd8b0', maxW);
+/* The hints. Placed in the world (each stands where its lesson is) but drawn on the screen,
+   over everything the world draws, on a soft dark band, never smaller than a size you can
+   read whatever the zoom. The rules, so they never pile up:
+   - at most two at once: the nearest (one already showing is kept against a slightly nearer
+     newcomer, so they do not swap back and forth); the rest fade;
+   - one whose place is behind you fades: well past it to the right, or its place gone off
+     the bottom of the screen as you climbed;
+   - each is kept inside the screen, out of the HUD's places, off the mantis (a box round her,
+     her height and where she is going) and off the other hint: of the places it could stand
+     it takes the one nearest where it stood last and where it belongs, and eases there, so it
+     does not jump about; if there is nowhere clear it fades rather than cover anything;
+   - one whose title is already being said (the banner, a word over the world, the callout)
+     waits until it has gone, so nothing shows twice.
+   Returns the hints' boxes on the screen, for the words off the world to keep clear of. */
+const HINT = new WeakMap();
+const HMONO = 'ui-monospace, Menlo, Consolas, monospace';
+const clampN = (x, a, b) => x < a ? a : x > b ? b : x;
+const HINT_MAX = 2;
+const hit = (a, b, g = 0) => a[0] < b[2] + g && a[2] > b[0] - g && a[1] < b[3] + g && a[3] > b[1] - g;
+// the mantis on the screen (CSS px): her box, and that box grown toward where she is going
+function mantisBox(R, m, w, h, zc) {
+  const mx = (m.pos.x - R.cam.x) * zc + w / 2, my = (m.pos.y - R.cam.y) * zc + h / 2;
+  const box = [mx - 72 * zc - 10, my - 52 * zc - 10, mx + 72 * zc + 10, my + 28 * zc + 8];
+  const vx = clampN(m.vel.x * zc * 0.22, -160, 160), vy = clampN(m.vel.y * zc * 0.22, -120, 120);
+  const ahead = [min(box[0], box[0] + vx), min(box[1], box[1] + vy), max(box[2], box[2] + vx), max(box[3], box[3] + vy)];
+  return m.state === 'dead' ? null : { box, ahead };
+}
+function drawHints(R, G, rects, said) {
+  const { ctx } = R, placed = [], shown = [];
+  if (G.paused || !G.world.hints) return placed;
+  const d = R.dpr, w = R.canvas.width / d, h = R.canvas.height / d, zc = R.z / d;
+  const m = G.mantis, gl = G.glyphs, small = w < 600 || h < 450;
+  // the time since the hints were last laid out (they ease by it; nothing moves while paused)
+  let HS = R.hintState;
+  if (!HS || HS.world !== G.world) HS = R.hintState = { world: G.world, t: G.time };
+  const dt = clampN(G.time - HS.t, 0, 0.1); HS.t = G.time;
+  const M = small ? 10 : 16;                                    // the margin to the screen's edge
+  const ts = clampN(17 * zc, small ? 15 : 16, max(24, h * 0.034)), ls = clampN(12 * zc, small ? 12 : 13, max(16, h * 0.023));
+  const maxW = min(w - 2 * M - 24, 780);
+  const mb = mantisBox(R, m, w, h, zc);
+  const fade = (st, to, up = 5, down = 4) => { st.a += clampN(to - st.a, -dt * down, dt * up); };
+  // which: near enough, not behind you, not being said; the nearest two
+  const cands = [], all = [];
+  for (const hn of G.world.hints) {
+    let st = HINT.get(hn);
+    if (!st) HINT.set(hn, st = { a: 0, mute: 0, on: false, passed: false });
+    all.push([hn, st]);
+    const dist = hypot(hn.x - m.pos.x, (hn.y - m.pos.y) * 0.5);
+    // fully shown within ~340 units, gone by 560; kept off the title screen
+    st.near = max(0, min(1, (560 - dist) / 220)) * (G.started ? 1 - (G.titleA || 0) : 0);
+    st.mute += ((said.has(hn.title) ? 1 : 0) - st.mute) * min(1, dt * 12);
+    // behind you: well past it, or its place sunk off the bottom of the screen
+    const below = ((hn.y - R.cam.y) * zc + h / 2 - h) / h;
+    if (m.pos.x > hn.x + 360 || below > 0.3) st.passed = true;
+    else if (m.pos.x < hn.x + 220 && below < 0.15) st.passed = false;
+    st.key = dist * (st.on ? 0.8 : 1);
+    if (st.near > 0.01 && !st.passed && st.mute < 0.5) cands.push([hn, st]);
   }
-  ctx.globalAlpha = 1; ctx.textBaseline = 'alphabetic';
+  cands.sort((p, q) => p[1].key - q[1].key);
+  const chosen = new Set(cands.slice(0, HINT_MAX).map(c => c[0]));
+  for (const [hn, st] of all) {
+    st.on = chosen.has(hn);
+    if (!st.on) { fade(st, 0, 5, 7); if (st.a > 0.01 && st.box) drawHint(R, hn, st, st.box, ts, ls, maxW, gl); continue; }
+  }
+  // where: in order, the nearest first
+  for (const [hn, st] of cands.slice(0, HINT_MAX)) {
+    ctx.font = `700 ${ts}px ${HMONO}`;
+    const tw = ctx.measureText(hn.title).width;
+    const lay = keyLayout(ctx, hn.line || '', gl, ls, maxW);
+    const gap = ts * 1.25, bw = max(tw, lay.w), half = bw / 2;
+    const bh = ts / 2 + gap + (lay.lines.length - 1) * lay.lh + ls * 0.8 + ts / 2;
+    st.lay = lay; st.gap = gap;
+    // its place in the world, on the screen, kept inside it
+    const rax = (hn.x - R.cam.x) * zc + w / 2, ray = (hn.y - R.cam.y) * zc + h / 2 - ts / 2;
+    const ax = bw > w - 2 * M ? w / 2 : clampN(rax, M + half, w - M - half), ay = ray;
+    // where it stood and where it was going, carried along with its place as the view moves
+    const was = st.a > 0.02 && st.sx !== undefined;
+    if (was) { const mx = rax - st.rax, my = ray - st.ray; st.sx += mx; st.sy += my; st.ttx += mx; st.tty += my; }
+    st.rax = rax; st.ray = ray;
+    // the room up and down at a given x: the HUD's places above the middle set how high it may
+    // go, those below how low
+    const room = cx => {
+      let lo = M, hi = h - M;
+      for (const r of rects) {
+        if (cx + half + 8 < r[0] || cx - half - 8 > r[2]) continue;
+        if (r[1] + r[3] < h) lo = max(lo, r[3] + 6); else hi = min(hi, r[1] - 6);
+      }
+      return [lo, hi - bh];
+    };
+    const obst = [...placed];
+    if (mb) obst.push(mb.ahead, mb.box);
+    const clear = (cx, top) => { const bx = [cx - half - 10, top - 10, cx + half + 10, top + bh + 10]; for (const o of obst) if (hit(bx, o, 2)) return false; return true; };
+    // the places it could stand: where it belongs, where it stood, and just above or below
+    // each thing in its way; then beside the mantis. It takes the clear one nearest where it
+    // stood, and where it belongs
+    let best = null;
+    const xs = [ax];
+    if (was) xs.push(clampN(st.ttx, M + half, w - M - half));
+    if (mb) xs.push(clampN(mb.ahead[0] - 14 - half, M + half, w - M - half), clampN(mb.ahead[2] + 14 + half, M + half, w - M - half));
+    for (const cx of xs) {
+      const [lo, hi] = room(cx);
+      if (hi < lo) continue;
+      const tops = [ay];
+      if (was) tops.push(st.tty);
+      for (const o of obst) if (cx + half + 10 > o[0] && cx - half - 10 < o[2]) tops.push(o[1] - 14 - bh, o[3] + 14);
+      for (const t0 of tops) {
+        const top = clampN(t0, lo, hi);
+        if (!clear(cx, top)) continue;
+        const cost = (was ? abs(top - st.tty) + abs(cx - st.ttx) : 0) + 0.5 * (abs(top - clampN(ay, lo, hi)) + abs(cx - ax));
+        if (!best || cost < best.cost) best = { cx, top, cost };
+      }
+    }
+    if (!best) { st.on = false; fade(st, 0); if (st.a > 0.01 && st.box) drawHint(R, hn, st, st.box, ts, ls, maxW, gl); continue; }
+    // eased there from where it stood (at once if it was not showing)
+    // (a move that would carry it across the mantis or the other hint is not slid: it fades
+    // out where it is and comes back where it is going)
+    st.ttx = best.cx; st.tty = best.top;
+    if (!was) { st.sx = best.cx; st.sy = best.top; st.vis = 1; st.hop = false; }
+    const inWay = [...placed.filter((_, i) => i % 2)]; if (mb) inWay.push(mb.box);
+    if (!st.hop && (abs(best.cx - st.sx) > 4 || abs(best.top - st.sy) > 4)) {
+      const now = [st.sx - half, st.sy, st.sx + half, st.sy + bh];
+      const path = [min(st.sx, best.cx) - half, min(st.sy, best.top), max(st.sx, best.cx) + half, max(st.sy, best.top) + bh];
+      if (inWay.some(o => hit(path, o) && !hit(now, o))) st.hop = true;
+    }
+    if (st.hop) { st.vis = max(0, (st.vis ?? 1) - dt * 9); if (st.vis <= 0.02) { st.sx = best.cx; st.sy = best.top; st.hop = false; } }
+    else {
+      st.vis = min(1, (st.vis ?? 1) + dt * 6);
+      const k = 1 - Math.exp(-dt * 9);
+      st.sx += (best.cx - st.sx) * k; st.sy += (best.top - st.sy) * k;
+    }
+    const cx = clampN(st.sx, M + half, w - M - half), top = clampN(st.sy, M, h - M - bh);
+    const box = [cx - half, top, cx + half, top + bh];
+    // shown; dimmed while it is still across the mantis or the other hint
+    fade(st, st.near * (1 - st.mute));
+    const over = inWay.some(o => hit([box[0] - 6, box[1], box[2] + 6, box[3]], o));
+    st.occ = (st.occ ?? 1) + ((over ? 0.12 : 1) - (st.occ ?? 1)) * min(1, dt * 20);
+    placed.push([best.cx - half, best.top, best.cx + half, best.top + bh], box);
+    st.box = box;
+    drawHint(R, hn, st, box, ts, ls, maxW, gl);
+    shown.push({ title: hn.title, box, a: st.a * st.occ * st.vis, ax: rax, ay: ray });
+  }
+  R.hintsShown = shown;   // (for the tests: what was drawn where)
+  ctx.globalAlpha = 1; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+  return placed;
+}
+// one hint's band, title and line, in its box
+function drawHint(R, hn, st, box, ts, ls, maxW, gl) {
+  const { ctx } = R, a = st.a * (st.occ ?? 1) * (st.vis ?? 1);
+  if (a <= 0.01 || !st.lay) return;
+  const cx = (box[0] + box[2]) / 2, top = box[1], bw = box[2] - box[0], bh = box[3] - box[1];
+  // the band: soft-edged, dark, three layers deep (a gradient along it fades its ends); dark
+  // enough that what moves behind it does not show through the words
+  const bwide = bw + 70;
+  const band = ctx.createLinearGradient(cx - bwide / 2, 0, cx + bwide / 2, 0), e = min(0.3, 46 / bwide);
+  band.addColorStop(0, 'rgba(0,9,11,0)'); band.addColorStop(e, 'rgba(0,9,11,0.4)');
+  band.addColorStop(1 - e, 'rgba(0,9,11,0.4)'); band.addColorStop(1, 'rgba(0,9,11,0)');
+  ctx.fillStyle = band;
+  for (const pad of [22, 12, 4]) { ctx.globalAlpha = a; ctx.fillRect(cx - bwide / 2, top - pad, bwide, bh + pad * 2); }
+  // the title: dark-edged, then lit
+  ctx.globalAlpha = a; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = `700 ${ts}px ${HMONO}`; ctx.lineJoin = 'round';
+  ctx.lineWidth = 3.5; ctx.strokeStyle = 'rgba(0,10,12,0.8)'; ctx.strokeText(hn.title, cx, top + ts / 2);
+  ctx.fillStyle = '#9fffd6'; ctx.fillText(hn.title, cx, top + ts / 2);
+  ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = a * 0.35; ctx.fillText(hn.title, cx, top + ts / 2);
+  ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = a;
+  // the line: text, with {tokens} drawn as keycaps for the device in use
+  KEYOUT = 'rgba(0,10,12,0.75)';
+  drawKeyLine(ctx, hn.line || '', gl, cx, top + ts / 2 + st.gap, ls, a, '#8fe8c0', maxW, false, st.lay);
+  KEYOUT = null;
+  ctx.globalAlpha = 1;
+}
+
+// The words that rise off the world (+points, ×chain, SAVED, a secret's name, a world's own
+// callouts): drawn on the screen where they happen, over the world, kept inside it, below the
+// HUD's top row, off the hints, off the mantis and off each other (a later word goes above
+// or below an earlier one), eased there
+function drawFXText(R, G, rects, hints) {
+  const { ctx } = R, d = R.dpr, w = R.canvas.width / d, h = R.canvas.height / d, zc = R.z / d;
+  const mb = mantisBox(R, G.mantis, w, h, zc), placed = [];
+  const dt = clampN(G.time - (R.fxT ?? G.time), 0, 0.1); R.fxT = G.time;
+  ctx.globalCompositeOperation = 'lighter'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  for (const p of G.fx) {
+    if (p.kind !== 'text') continue;
+    const k = p.life / p.max, size = clampN(p.size * zc, min(p.size, 13), p.size * 1.5);
+    ctx.font = `700 ${size.toFixed(1)}px ${HMONO}`;
+    const half = ctx.measureText(p.text).width / 2;
+    let x = (p.x - R.cam.x) * zc + w / 2, y = (p.y - R.cam.y) * zc + h / 2;
+    x = half * 2 > w - 16 ? w / 2 : clampN(x, 8 + half, w - 8 - half);
+    let lo = size + 6;
+    for (const r of rects) if (r[1] + r[3] < h && x + half > r[0] && x - half < r[2]) lo = max(lo, r[3] + size + 4);
+    const y0 = clampN(y, lo, h - 6);
+    // off what is in the way: the nearest clear height, above or below
+    const obst = [...hints, ...placed]; if (mb) obst.push(mb.box);
+    const bx = yy => [x - half - 4, yy - size - 4, x + half + 4, yy + 6];
+    const ok = yy => { for (const o of obst) if (hit(bx(yy), o)) return false; return true; };
+    let want = y0;
+    if (!ok(y0)) {
+      let bestY = null;
+      for (const o of obst) for (const yy of [o[1] - 10, o[3] + size + 8]) { const c = clampN(yy, lo, h - 6); if (ok(c) && (bestY === null || abs(c - y0) < abs(bestY - y0))) bestY = c; }
+      want = bestY ?? y0;
+    }
+    p.oy = p.oy === undefined ? want - y0 : p.oy + (want - y0 - p.oy) * min(1, dt * 12);
+    y = clampN(y0 + p.oy, lo, h - 6);
+    placed.push(bx(y));
+    ctx.globalAlpha = min(1, k * 2); ctx.fillStyle = p.col; ctx.fillText(p.text, x, y);
+  }
+  ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.textAlign = 'left';
 }
 
 // A line of help with {tokens} as keycaps. Centred on x (or starting at x when
@@ -770,10 +1083,13 @@ function drawHints(R, G, v) {
 // Returns how many lines it took.
 // the key caps' colours: the pause screen sets its level's for as long as it draws
 let KEYCAP = null;
-export function drawKeyLine(ctx, line, gl, x, y, size, alpha = 1, color = '#7fd8b0', maxW = 1e9, left = false) {
+// a dark edge round the text of a line (the hints, drawn over a bright sky): set while it draws
+let KEYOUT = null;
+// The line laid out: its rows (each its parts and width), its widest row, its row height
+function keyLayout(ctx, line, gl, size, maxW = 1e9) {
   const font = `500 ${size}px ui-monospace, Menlo, Consolas, monospace`;
   const kfont = `700 ${size - 1}px ui-monospace, Menlo, Consolas, monospace`;
-  const padX = size * 0.45, kh = size * 1.55, lh = size * 1.9;
+  const padX = size * 0.45;
   const measure = str => {
     const parts = str.split(/(\{\w+\})/).filter(Boolean).map(p => {
       const m = p.match(/^\{(\w+)\}$/);
@@ -787,19 +1103,28 @@ export function drawKeyLine(ctx, line, gl, x, y, size, alpha = 1, color = '#7fd8
     }
     return { parts, total };
   };
-  // wrap: greedily pack ' · '-separated chunks into lines that fit
-  const chunks = line.split(' · ');
-  const lines = [];
-  let cur = '';
-  for (const c of chunks) {
-    const tryL = cur ? cur + ' · ' + c : c;
-    if (cur && measure(tryL).total > maxW) { lines.push(cur); cur = c; } else cur = tryL;
-  }
-  if (cur) lines.push(cur);
+  // wrap: greedily pack ' · '-separated chunks into lines that fit; a chunk wider than the
+  // line on its own is broken between its words
+  const pack = (pieces, sep, out) => {
+    let cur = '';
+    for (const c of pieces) {
+      const tryL = cur ? cur + sep + c : c;
+      if (cur && measure(tryL).total > maxW) { out.push(cur); cur = c; } else cur = tryL;
+    }
+    if (cur) out.push(cur);
+  };
+  const rough = [], lines = [];
+  pack(line.split(' · '), ' · ', rough);
+  for (const r of rough) if (maxW < 1e9 && measure(r).total > maxW) pack(r.split(' '), ' ', lines); else lines.push(r);
+  const rows = lines.map(measure);
+  return { lines: rows, w: rows.reduce((a, r) => max(a, r.total), 0), lh: size * 1.9, font, kfont, padX, kh: size * 1.55 };
+}
+export function drawKeyLine(ctx, line, gl, x, y, size, alpha = 1, color = '#7fd8b0', maxW = 1e9, left = false, lay = null) {
+  const L = lay || keyLayout(ctx, line, gl, size, maxW);
+  const { font, kfont, padX, kh, lh } = L;
   const savedAlign = ctx.textAlign, savedBase = ctx.textBaseline;
   ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-  lines.forEach((ln, li) => {
-    const { parts, total } = measure(ln);
+  L.lines.forEach(({ parts, total }, li) => {
     let cx = left ? x : x - total / 2;
     const ly = y + li * lh;
     for (const p of parts) {
@@ -817,6 +1142,7 @@ export function drawKeyLine(ctx, line, gl, x, y, size, alpha = 1, color = '#7fd8
         cx += p.w + 3;
       } else {
         ctx.font = font; ctx.fillStyle = color;
+        if (KEYOUT) { ctx.lineWidth = 3; ctx.lineJoin = 'round'; ctx.strokeStyle = KEYOUT; ctx.strokeText(p.text, cx, ly); }
         ctx.fillText(p.text, cx, ly);
         cx += p.w;
       }
@@ -824,7 +1150,7 @@ export function drawKeyLine(ctx, line, gl, x, y, size, alpha = 1, color = '#7fd8
   });
   ctx.textAlign = savedAlign; ctx.textBaseline = savedBase;
   ctx.globalAlpha = alpha;
-  return lines.length;
+  return L.lines.length;
 }
 
 /* ================================================================ bugs */
@@ -833,6 +1159,8 @@ function drawBugs(R, G, v) {
   for (const b of G.world.bugs) {
     if (b.x < v.x0 || b.x > v.x1 || b.y < v.y0 || b.y > v.y1) continue;
     if (!b.alive || b.type === 'bomb') continue;
+    // a world's own creature draws itself (b.draw(ctx, b, t, R), at the origin, in world units)
+    if (b.draw) { ctx.save(); ctx.translate(b.x, b.y); if (b.flash > 0) ctx.globalAlpha = 1 - b.flash * 1.5; b.draw(ctx, b, b.t, R); ctx.restore(); continue; }
     const t = b.t;
     ctx.save();
     ctx.translate(b.x, b.y);
@@ -1048,10 +1376,11 @@ for (const [k, q] of Object.entries(MPARTS)) {
   SPR[k] = { ...q, img, sil, ok: () => img.complete && img.naturalWidth > 0 && (!sil || (sil.complete && sil.naturalWidth > 0)) };
 }
 const SPR_ORDER = Object.keys(MPARTS).reverse();   // back to front
-function drawMantis(R, m, G) {
+export const mantisReady = () => SPR_ORDER.every(k => SPR[k].ok());
+export function drawMantis(R, m, G) {
   const rig = m.rig;
   if (!rig.abd.pts.length) return;
-  if (!SPR_ORDER.every(k => SPR[k].ok())) { drawMantisLines(R, m, G); return; }
+  if (!mantisReady()) { drawMantisLines(R, m, G); return; }
   const { ctx } = R, B = bodyFrame(m);
   let alpha = 1;
   if (m.invuln > 0 && floor(m.invuln * 16) % 2 === 0) alpha = 0.35;
@@ -1359,6 +1688,17 @@ function drawTrail(R, G) {
     ctx.lineWidth = 10 * k;
     ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
   }
+  // gliding: two soft lines off the wing tips, fading behind
+  const wk = G.wake;
+  if (wk && wk.length > 1) {
+    const col = R.T.wake || '190,255,230';
+    for (const side of [-1, 1]) for (let i = 1; i < wk.length; i++) {
+      const a = wk[i - 1], b = wk[i], k = max(0, 1 - (G.time - b.t) / 0.7);
+      if (b.t - a.t > 0.1) continue;
+      ctx.strokeStyle = `rgba(${col},${0.3 * k * k})`; ctx.lineWidth = 0.6 + 2.6 * k;
+      ctx.beginPath(); ctx.moveTo(a.x + a.nx * 30 * side, a.y + a.ny * 30 * side); ctx.lineTo(b.x + b.nx * 30 * side, b.y + b.ny * 30 * side); ctx.stroke();
+    }
+  }
   ctx.globalCompositeOperation = 'source-over';
   void m;
 }
@@ -1374,10 +1714,15 @@ function drawFX(R, G) {
     } else if (p.kind === 'ring') {
       ctx.strokeStyle = p.col; ctx.globalAlpha = k * 0.8; ctx.lineWidth = 2 * k + 0.5;
       ctx.beginPath(); ctx.arc(p.x, p.y, p.size * (1 - k) + 4, 0, PI * 2); ctx.stroke();
+    } else if (p.kind === 'ripple') {
+      // a ring on the water, seen from the side: wide and flat
+      const u = 1 - k;
+      ctx.strokeStyle = p.col; ctx.globalAlpha = k * 0.5; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.ellipse(p.x, p.y, 6 + p.size * u, 1 + p.size * u * 0.13, 0, 0, PI * 2); ctx.stroke();
     } else if (p.kind === 'dot') {
       ctx.fillStyle = p.col; ctx.globalAlpha = k;
       ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, PI * 2); ctx.fill();
-    } else if (p.kind === 'text') {
+    } else if (p.kind === 'text' && G.ending) {
       ctx.globalAlpha = min(1, k * 2);
       ctx.font = `700 ${p.size}px ui-monospace, Menlo, Consolas, monospace`; ctx.textAlign = 'center';
       ctx.fillStyle = p.col; ctx.fillText(p.text, p.x, p.y);
@@ -1395,6 +1740,22 @@ export function drawHUD(R, G, input) {
   ctx.setTransform(d, 0, 0, d, 0, 0);
   const w = Wd / d, h = Ht / d;
   const m = G.mantis;
+  // the level's word for the moment (the harbour: she is going down, climb)
+  const co = G.started && !G.won && G.world.callout ? G.world.callout(m) : null;
+  // first what floats over the world, the hints and the words off it, kept clear of the HUD
+  if (!G.ending) {
+    const rects = hudRects(G, input, w, h, co);
+    const said = new Set();
+    if (G.bannerT > 0 && G.started && !G.won) said.add(G.levelName);
+    if (co) said.add(co.title);
+    for (const p of G.fx) if (p.kind === 'text') said.add(p.text);
+    const boxes = drawHints(R, G, rects, said);
+    drawFXText(R, G, rects, boxes);
+  }
+  // the HUD's words on a clean backing: a soft dark plate under each group, so a moth or a
+  // hull line passing behind does not run through the numbers
+  if (G.started) hudPlate(ctx, 0, 0, 220, m.state !== 'ground' && m.state !== 'dead' ? 66 : 46);
+  if (G.race && G.started && !G.won) hudPlate(ctx, w / 2 - 130, 0, w / 2 + 130, 56);
   if (G.started) {
     // life: three leaves
     for (let i = 0; i < 3; i++) {
@@ -1408,7 +1769,7 @@ export function drawHUD(R, G, input) {
     ctx.fillStyle = '#3f8f6a'; ctx.fillText('prey', 104 + ctx.measureText(`${m.kills} `).width, 31);
     if (m.combo >= 2) {
       const s = 1 + 0.15 * max(0, 1 - G.comboPop * 4);
-      ctx.save(); ctx.translate(w / 2, 64); ctx.scale(s, s);
+      ctx.save(); ctx.translate(w / 2, comboY(G)); ctx.scale(s, s);
       ctx.textAlign = 'center'; ctx.font = '800 34px ui-monospace, Menlo, Consolas, monospace';
       ctx.globalCompositeOperation = 'lighter';
       ctx.fillStyle = '#b6ff5a'; ctx.fillText(`×${m.combo}`, 0, 0);
@@ -1425,11 +1786,9 @@ export function drawHUD(R, G, input) {
       ctx.fillStyle = m.flutter ? '#c8ffb0' : '#5fbf8a'; ctx.fillRect(32, 50, 56 * g, 4);
     }
   }
-  // the level's word for the moment (the harbour: she is going down, climb)
-  const co = G.started && !G.won && G.world.callout ? G.world.callout(m) : null;
   if (co) {
     // low on the screen, on a dark band: the top is where the action is (her crow's nest)
-    const a = 0.75 + 0.25 * Math.sin(G.time * 4), y0 = h - (w < 480 ? 150 : 104);
+    const a = 0.75 + 0.25 * Math.sin(G.time * 4), y0 = calloutY(w, h);
     ctx.fillStyle = 'rgba(0,10,14,0.55)'; ctx.fillRect(0, y0 - 22, w, 62);
     ctx.globalAlpha = a; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.font = `800 ${w < 480 ? 16 : 20}px ui-monospace, Menlo, Consolas, monospace`; ctx.fillStyle = '#ffd36a';
@@ -1475,6 +1834,34 @@ export function drawHUD(R, G, input) {
   drawMusicButton(ctx, input, G);
   if (input.lastDevice === 'touch' || G.touchUI) drawTouch(ctx, input, w, h, G.mantis);
   if (G.debug) drawDebug(ctx, G, w, h);
+}
+
+// a soft-edged dark plate behind a group of the HUD's words (x0, y0, x1, y1 in CSS px)
+function hudPlate(ctx, x0, y0, x1, y1) {
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, rx = (x1 - x0) / 2 + 26, ry = (y1 - y0) / 2 + 16;
+  ctx.save(); ctx.translate(cx, cy); ctx.scale(rx, ry);
+  const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+  g.addColorStop(0, 'rgba(0,8,10,0.62)'); g.addColorStop(0.6, 'rgba(0,8,10,0.5)'); g.addColorStop(1, 'rgba(0,8,10,0)');
+  ctx.fillStyle = g; ctx.fillRect(-1, -1, 2, 2);
+  ctx.restore();
+}
+// the air chain's count: under the score and the clock when they are showing
+const comboY = G => G.race && G.started && !G.won ? 98 : 64;
+const calloutY = (w, h) => h - (w < 480 ? 150 : 104);
+// The HUD's places on the screen (CSS px, [x0, y0, x1, y1]): what floats over the world
+// (hints, the words off it) keeps out of them
+function hudRects(G, input, w, h, co) {
+  const r = [], L = input.layout(), touch = input.lastDevice === 'touch' || G.touchUI;
+  if (G.started) r.push([0, 0, 214, 62]);   // the leaves, the prey, the lunge pip and the glide
+  if (G.race && G.started && !G.won) r.push([w / 2 - 150, 0, w / 2 + 150, 54]);   // the score, the clock
+  if (G.started && G.mantis.combo >= 2) { const y = comboY(G); r.push([w / 2 - 95, y - 32, w / 2 + 95, y + 24]); }
+  if (G.retryT > 0) r.push([w / 2 - 115, 46, w / 2 + 115, 112]);
+  // the music (and, by touch, the pause button right of it)
+  r.push([L.music.x - L.music.r - 12, 0, w, max(L.music.y + L.music.r, touch ? L.pause.y + L.pause.r : 0) + 10]);
+  if (touch) r.push([L.act.x - L.act.r - 14, min(L.jump.y - L.jump.r, L.act.y - L.act.r) - 14, w, h]);   // jump and strike
+  if (co) { const y0 = calloutY(w, h); r.push([0, y0 - 24, w, y0 + 42]); }
+  if (G.bannerT > 0 && G.started && !G.won) r.push([w / 2 - 290, h * 0.3 - 40, w / 2 + 290, h * 0.3 + 34]);
+  return r;
 }
 
 // The music: one button for every device, a note, struck through when it is off
@@ -1595,8 +1982,8 @@ export function drawTitle(R, G) {
   ctx.fillText(prompt, w / 2, h * 0.8);
   ctx.globalAlpha = a * 0.85;
   const ctl = dev === 'touch' ? 'THUMB move · JUMP jump, hold to glide · ⚔ strike, grab, hold to swing'
-    : dev === 'pad' ? 'stick move · A jump, hold to glide · X strike, grab, hold to swing · START pause'
-    : '←→↑↓ or WASD move · SPACE / Z / J jump, hold to glide · X / K strike, grab, hold to swing · P pause';
+    : dev === 'pad' ? 'stick move · A jump, hold to glide · X strike, grab, hold to swing · START ' + (desktop ? 'menu' : 'pause')
+    : `←→↑↓ or WASD move · SPACE / Z / J jump, hold to glide · X / K strike, grab, hold to swing · ${desktop ? 'ESC menu' : 'P pause'}`;
   ctx.font = '400 12px ui-monospace, Menlo, Consolas, monospace';
   ctx.fillStyle = '#5faf8a';
   ctx.textAlign = 'center';
@@ -1830,8 +2217,11 @@ function drawSkeleton(R, m) {
 // The pause screen is the controls reference. On a touch screen (or with a mouse) it
 // also has buttons: there is no keyboard to press P, M or R with. Wide screens put the
 // buttons in a column beside the controls; tall ones stack them underneath.
-export function pauseMenu(w, h) {
+// (mode, for the desktop menu: '' playing, 'title', 'pitch' the demo's last screen, 'end' that
+// screen come to by finishing)
+export function pauseMenu(w, h, mode = '') {
   const side = w > h * 1.3;
+  if (desktop) return desktopMenu(w, h, side, mode);
   const bw = side ? min(240, w * 0.3) : min(260, w - 40), bh = side ? 40 : 44, gap = side ? 10 : 12;
   const x = side ? w - bw - max(24, w * 0.05) : w / 2 - bw / 2;
   const y0 = side ? h / 2 - (3 * bh + 2 * gap) / 2 + 10 : h - 3 * (bh + gap) - max(24, h * 0.05);
@@ -1840,6 +2230,20 @@ export function pauseMenu(w, h) {
     { id: 'retry', label: 'RETRY FROM CHECKPOINT', x, y: y0 + bh + gap, w: bw, h: bh },
     { id: 'sound', label: 'SOUND', x, y: y0 + 2 * (bh + gap), w: bw, h: bh },
   ];
+}
+
+// The desktop build's: everything a window needs, worked by keys, a pad or the mouse.
+// Over the title there is nothing to go back to but the title.
+function desktopMenu(w, h, side, mode) {
+  const pitch = mode === 'pitch' || mode === 'end';
+  const ids = pitch ? [...(DEMO.store ? [['store', 'SEE IT ON STEAM']] : []), ['resume', mode === 'end' ? 'BACK TO THE TITLE' : 'BACK'], ['quit', 'QUIT']]
+    : mode === 'title' ? [['resume', 'BACK'], ['sound', 'SOUND'], ['music', 'MUSIC'], ['full', 'FULLSCREEN'], ['quit', 'QUIT']]
+    : [['resume', 'RESUME'], ['retry', 'RETRY FROM CHECKPOINT'], ['sound', 'SOUND'], ['music', 'MUSIC'], ['full', 'FULLSCREEN'], ['title', 'CHOOSE A LEVEL'], ['quit', 'QUIT']];
+  if (DEMO && !pitch) ids.splice(-1, 0, ['pitch', 'THE FULL GAME']);
+  const n = ids.length, gap = 8, bh = min(40, (h * (side ? 0.8 : 0.45)) / n - gap), bw = min(side ? 250 : 260, side ? w * 0.3 : w - 40);
+  const x = side ? w - bw - max(24, w * 0.05) : w / 2 - bw / 2;
+  const y0 = pitch ? h - n * (bh + gap) - max(16, h * 0.04) : side ? h / 2 - (n * (bh + gap) - gap) / 2 : h - n * (bh + gap) - 16;
+  return ids.map(([id, label], i) => ({ id, label, x, y: y0 + i * (bh + gap), w: bw, h: bh }));
 }
 
 const CONTROLS = [
@@ -1868,14 +2272,32 @@ export function drawPause(R, G) {
   KEYCAP = U.cap;
   try { drawPauseIn(R, G, U); } finally { KEYCAP = null; }
 }
+function drawMenu(ctx, G, U, menu) {
+  ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  for (const b of menu) {
+    const p = new Path2D(); p.rect(b.x, b.y, b.w, b.h);
+    // the desktop menu has one chosen: lit, its words dark on it
+    const on = desktop && b === menu[G.menuI];
+    ctx.fillStyle = on ? U.edge : U.btn; ctx.fill(p);
+    glow(ctx, p, U.edge, U.core, on ? 2 : 1, 0.8);
+    ctx.font = `700 ${b.w < 220 ? 12 : 14}px ui-monospace, Menlo, Consolas, monospace`; ctx.fillStyle = on ? '#04120e' : U.core;
+    ctx.textBaseline = 'middle';
+    const label = b.id === 'sound' ? (G.muted ? 'SOUND: OFF' : 'SOUND: ON')
+      : b.id === 'music' ? (G.music ? 'MUSIC: ON' : 'MUSIC: OFF')
+      : b.id === 'full' ? (desktop.isFullscreen() ? 'FULLSCREEN: ON' : 'FULLSCREEN: OFF') : b.label;
+    ctx.fillText(label, b.x + b.w / 2, b.y + b.h / 2 + 1);
+    ctx.textBaseline = 'alphabetic';
+  }
+}
 function drawPauseIn(R, G, U) {
   const { ctx, canvas } = R;
   const d = R.dpr;
   ctx.setTransform(d, 0, 0, d, 0, 0);
   const w = canvas.width / d, h = canvas.height / d;
   const gl = G.glyphs, dev = gl.device;
-  const showMenu = dev === 'touch' || G.mouseSeen;
-  const menu = pauseMenu(w, h), side = w > h * 1.3;
+  const showMenu = desktop || dev === 'touch' || G.mouseSeen;
+  const menu = pauseMenu(w, h, G.pitch || (G.started ? '' : 'title')), side = w > h * 1.3;
+  if (G.pitch) { drawPitch(ctx, w, h, (performance.now() - G.pitchAt) / 1000, menu, G.pitch === 'end'); drawMenu(ctx, G, U, menu); return; }
   ctx.fillStyle = U.veil; ctx.fillRect(0, 0, w, h);
   ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
   // the table's area: beside the menu on a wide screen, above it on a tall one
@@ -1885,7 +2307,7 @@ function drawPauseIn(R, G, U) {
   ctx.globalCompositeOperation = 'lighter';
   ctx.font = `800 ${small ? 26 : 38}px ui-monospace, Menlo, Consolas, monospace`; ctx.fillStyle = U.title;
   const ty = small ? 36 : max(56, h * 0.1);
-  ctx.fillText('PAUSED', ax0 + aw / 2, ty);
+  ctx.fillText(G.started ? 'PAUSED' : 'MANTIS', ax0 + aw / 2, ty);
   ctx.globalCompositeOperation = 'source-over';
   const fs = aw < 420 ? 11 : 13;
   const y0 = ty + (small ? 24 : 38);
@@ -1918,20 +2340,10 @@ function drawPauseIn(R, G, U) {
     rows(CONTROLS, ax0 + (aw - colW) / 2, colW, stacked);
   }
   ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'center';
-  if (showMenu) {
-    for (const b of menu) {
-      const p = new Path2D(); p.rect(b.x, b.y, b.w, b.h);
-      ctx.fillStyle = U.btn; ctx.fill(p);
-      glow(ctx, p, U.edge, U.core, 1, 0.8);
-      ctx.font = `700 ${b.w < 220 ? 12 : 14}px ui-monospace, Menlo, Consolas, monospace`; ctx.fillStyle = U.core;
-      ctx.textBaseline = 'middle';
-      const label = b.id === 'sound' ? (G.muted ? 'SOUND: OFF' : 'SOUND: ON') : b.label;
-      ctx.fillText(label, b.x + b.w / 2, b.y + b.h / 2 + 1);
-      ctx.textBaseline = 'alphabetic';
-    }
-  }
+  if (showMenu) drawMenu(ctx, G, U, menu);
   if (dev !== 'touch') {
-    const keys = dev === 'pad' ? '{pause} resume · hold {retry} retry from checkpoint'
+    const keys = desktop ? (dev === 'pad' ? '{up} {down} · {jump} choose · {pause} back' : '{up} {down} · {jump} choose · ESC back')
+      : dev === 'pad' ? '{pause} resume · hold {retry} retry from checkpoint'
       : '{pause} or any key resume · hold {retry} retry from checkpoint · {mute} sound · {music} music';
     const yb = showMenu && !side ? menu[0].y - 22 : h - 30;
     drawKeyLine(ctx, G.focused ? keys : 'click the game, then press any key', gl, ax0 + aw / 2, yb, 12, 1, U.text, aw);

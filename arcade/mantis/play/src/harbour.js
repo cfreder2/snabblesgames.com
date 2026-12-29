@@ -229,7 +229,7 @@ export function buildHarbour() {
   const makeWay = (x0, y0) => {
     const pts = [];
     let x = x0, y = y0;
-    for (let k = 0; k < 6; k++) { x += 175; y -= 115; pts.push([x, y, 'fly']); }                    // the climb
+    for (let k = 0; k < 7; k++) { x += 152; y -= 99; pts.push([x, y, 'fly']); }   // (six, each a longer reach, lost most who tried)                    // the climb
     const cy = y;
     for (let k = 0; k < 5; k++) { x += 205; y = cy - 40 + 70 * Math.sin(k * 1.3); pts.push([x, y, 'fly']); }   // the clouds
     x += 520; y = cy - 90; pts.push([x, y, 'dragonfly']);                                             // the gap (a glide holds its height), and the dragonfly
@@ -243,7 +243,7 @@ export function buildHarbour() {
     sea.line = pts.map(([px, py, type], k) => {
       const sx = px + 1300 + k * 25, sy = py - 650;
       const b = makeBug(type, sx, sy, { calm: true, respawn: 1e9, hx: sx, hy: sy });
-      b.arrive = { sx, sy, tx: px, ty: py, d: k * 0.09, T: 2.2, t: 0 };
+      b.arrive = { sx, sy, tx: px, ty: py, d: k * (sea.again ? 0.02 : 0.09), T: sea.again ? 0.7 : 2.2, t: 0 };
       bugs.push(b); return b;
     });
     // clouds along the climb's top and the weave, a few above and below it
@@ -256,13 +256,18 @@ export function buildHarbour() {
       for (let k = 0; k < n2; k++) birds.push({ dx: (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 22, dy: Math.ceil(k / 2) * 16, ph: k * 0.7 });
       sky.flocks.push({ x: fx0, y: fy, vx: -sp, birds });
     }
-    sky.on = 0.001;
+    sky.on = 0.001; sea.wayed = true;
   };
   const resetTo = (state, t) => {
     clearLine(); shots.length = 0; warnings.length = 0; debris.length = 0; holes.length = 0; mendMasts(t);
     P.sink.y = 0; P.sink.a = 0; sea.hits = 0; sea.t = 0; sea.shotT = 4;
-    if (state === 'calm' || state === 'voyage') { setVoyage(0); sea.state = state === 'voyage' ? 'voyage' : 'calm'; headStart = 0; }
+    if (state === 'calm' || state === 'voyage') { sea.wayed = false; setVoyage(0); sea.state = state === 'voyage' ? 'voyage' : 'calm'; headStart = 0; }
     else { setVoyage(VOYAGE); sea.state = 'hit'; sea.shotT = 1.2; }
+    // A fall from the way to shore: not the three shots and the long going-down again
+    // (a dozen seconds a try, on the hardest thing in the game), but back in her crow's
+    // nest with her as she was when the way was called, and the way coming in at once
+    sea.again = false;
+    if (state === 'way') { sea.again = true; sea.hits = 3; sea.state = 'sinking'; sea.t = SINK_T * Math.pow(WAY_CALL, 1 / 1.35) - 0.3; const s = Math.pow(sea.t / SINK_T, 1.35); P.sink.y = s * DEPTH; P.sink.a = s * LIST; }
     placeAboard(t);
   };
 
@@ -374,7 +379,7 @@ export function buildHarbour() {
       // A death once she is hit puts her back at the hit at once, while you are gone, so
       // you come back to her crow's nest where it is (followed every frame till then)
       const going = sea.state !== 'calm' && sea.state !== 'voyage';
-      if (!alive && !wasDead && going && this.checkpoint === aboardAt) { resetTo('hit', t); sea.reset = true; }
+      if (!alive && !wasDead && going && this.checkpoint === aboardAt) { resetTo(sea.wayed ? 'way' : 'hit', t); sea.reset = true; }
       if (!alive && sea.reset) placeAboard(t);
       if (alive && wasDead) {
         if (sea.reset) sea.reset = false;

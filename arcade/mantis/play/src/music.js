@@ -94,6 +94,31 @@ const MOODS = {
     pad: { inst: 'pad', vol: 0.14 },
     drums: { kick: 'x.......x.......', shaker: 'x.x.x.x.x.x.x.x.' }, echo: 0.35 },
 };
+/* The temple (world 6), in D: the same key for all three, so going in at a doorway or
+   passing the stone is a change of light, not of piece.
+     temple    outside: a slow procession in the harmonic minor. Brass has the tune, a choir
+               under it, a harp going round the chords, kettledrums on the bar and toms into
+               the next. Old, large, and going somewhere: the last worlds are a climb
+     sanctum   inside: the same D gone Phrygian and half asleep. Bells in a long echo, the
+               choir, one drum a bar
+     boulder   the stone is rolling: twice the pace, the harmonic minor again, in on a crash */
+MOODS.temple = { bpm: 80, steps: 16, root: 62, mode: 'harmonic', prog: [0, 5, 3, 4, 0, 3, 5, 4],
+  lead: { inst: 'brass', oct: 1, rhythm: 'x...x.x.....x...', vol: 0.3 },
+  bass: { inst: 'tri', pat: 'R.......5...R...', vol: 0.58 },
+  comp: { inst: 'pluck', kind: 'arp', pat: 'x.x.x.x.x.x.x.x.', vol: 0.17 },
+  pad: { inst: 'choir', vol: 0.2 },
+  drums: { timp: 'x.......x.......', tom: '............x.xx', shaker: '..x...x...x...x.' }, echo: 0.36 };
+MOODS.sanctum = { bpm: 58, steps: 16, root: 62, mode: 'phrygian', prog: [0, 1, 0, 6, 0, 1, 5, 0],
+  lead: { inst: 'bell', oct: 1, rhythm: 'x.......x.....x.', vol: 0.3 },
+  bass: { inst: 'tri', pat: 'R...............', vol: 0.5 },
+  comp: { inst: 'bell', kind: 'arp', pat: '....x.......x...', vol: 0.1, oct: 2 },
+  pad: { inst: 'choir', vol: 0.24 },
+  drums: { timp: 'x...............' }, echo: 0.55 };
+MOODS.boulder = { bpm: 164, steps: 16, root: 62, mode: 'harmonic', prog: [0, 5, 3, 4, 0, 5, 6, 4], enter: 'crash',
+  lead: { inst: 'pulse', oct: 1, rhythm: 'x.xx.x.xx.xx.x.x', vol: 0.34 },
+  bass: { inst: 'bass', pat: 'RORORORORORORORO', vol: 0.5 },
+  comp: { inst: 'brass', kind: 'chord', pat: 'x...x...x...x...', vol: 0.2 },
+  drums: { kick: 'x.x.x.x.x.x.x.x.', snare: '....X.......X...', hat: 'xxxxxxxxxxxxxxxx', tom: '..........x..x.x' }, echo: 0.15 };
 // home and dry: the Caribbean again, a step higher and a touch quicker
 MOODS.island = { ...MOODS.caribbean, root: 62, bpm: 106 };
 
@@ -388,4 +413,7 @@ export function setMusic(v) {
   try { localStorage.setItem(STORE, on ? '1' : '0'); } catch (e) { /* not kept */ }
   if (A) A.out.gain.setTargetAtTime(on ? (paused ? 0.14 : 0.42) : 0, A.ctx.currentTime, 0.15);
 }
+// the later worlds' own moods (worlds/<id>.js: moods)
+// (handed in by main.js: see draw.js registerWorlds)
+export function registerMoods(list) { for (const W of list) if (W.moods) Object.assign(MOODS, W.moods); }
 export { MOODS };

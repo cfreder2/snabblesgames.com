@@ -7,8 +7,10 @@
 Run fetch after pushing a new build to itch.io with butler, then build, then commit. The games and their text
 come from tools/games.py (GAMES and games/<slug>/itch.json): build games.py first when a game is new.
 
-A game is played here one of three ways (`how` below):
+A game is played here one of four ways (`how` below):
   - "hosted": its itch.io build is copied into arcade/<slug>/play/ and served from this site;
+  - "beta": the same, but the copy comes from the game's own repository and not from itch.io, which has less of it:
+    MANTIS has its first five levels there and all twenty here (README.md says how to update it). fetch leaves it be;
   - "frame": a copy of our own served elsewhere, in a frame (`src`), for a build too big to keep in this repository:
     Sorry, the Museum is Closed is 274 MB, and every new build would add as much to the history. Its copy on GitHub
     Pages (its own repository's deploy) is always the newest. Not itch.io's player: that loads Google Analytics,
@@ -36,7 +38,7 @@ ARCADE = {
     "sorry-the-museum-is-closed": dict(how="frame", src="https://cfreder2.github.io/sorry-the-museum-is-closed/", aspect="16 / 9"),
     "avara-next": dict(how="own", aspect="16 / 9"),
     "far-gate-rising": dict(how="hosted", aspect="16 / 9"),
-    "mantis": dict(how="hosted", aspect="16 / 9"),
+    "mantis": dict(how="beta", aspect="16 / 9"),
     "axi": dict(how="hosted", aspect="16 / 9"),
     "vectrench": dict(how="hosted", aspect="16 / 9"),
 }
@@ -55,7 +57,7 @@ def entries():
 
 
 def playable(g, a):
-    return not g.get("soon") and a["how"] in ("hosted", "frame")
+    return not g.get("soon") and a["how"] in ("hosted", "beta", "frame")
 
 
 # ---- fetching ------------------------------------------------------------------------
@@ -161,13 +163,14 @@ addEventListener('keydown', (e) => { if (e.key === 'Escape' && stage.classList.c
 
 def player_page(g, d, a):
     slug = g["slug"]
-    src = f"/arcade/{slug}/play/" if a["how"] == "hosted" else a["src"]
+    src = f"/arcade/{slug}/play/" if a["how"] in ("hosted", "beta") else a["src"]
     poster = d["shots"][0] if d.get("shots") else None
     poster_html = f'<img src="/games/{slug}/{esc(poster)}" alt="">' if poster else ""
     itch = g.get("itch_url") or (games.ITCH + g["itch"] if g.get("itch") else None)
     links = f'<a class="btn ghost" href="/games/{slug}/">About the game</a>'
     if itch:
-        links += f' <a class="btn ghost" href="{esc(itch)}">On itch.io</a>'
+        links += f' <a class="btn ghost" href="{esc(itch)}">{esc(g.get("itch_label", "On itch.io"))}</a>'
+    note = f'\n  <p class="lead">{esc(g["beta_note"])} Tell me what you think: <a href="mailto:dev@snabblesgames.com?subject=MANTIS%20beta">dev@snabblesgames.com</a></p>' if g.get("beta_note") else ""
     return head(f'Play {d["title"]} · Snabbles Games Arcade', d["tagline"], f"{SITE}/arcade/{slug}/",
                 f"{SITE}/games/{slug}/og.jpg") + f"""
 <main class="wrap arcade-player">
@@ -178,7 +181,7 @@ def player_page(g, d, a):
     <button class="arcade-close" type="button" aria-label="Leave full screen">✕</button>
   </div>
   <p class="arcade-actions"><button class="btn arcade-full" type="button">Full screen</button> {links}</p>
-  <p class="lead">{esc(d["tagline"])}</p>
+  <p class="lead">{esc(d["tagline"])}</p>{note}
 </main>
 {PLAYER_JS}""" + devlog.FOOT
 
@@ -191,7 +194,7 @@ def build():
     for g, d, a in es:
         if not playable(g, a):
             continue
-        if a["how"] == "hosted" and not os.path.exists(os.path.join(OUT, g["slug"], "play", "index.html")):
+        if a["how"] in ("hosted", "beta") and not os.path.exists(os.path.join(OUT, g["slug"], "play", "index.html")):
             sys.exit(f"{g['slug']}: no build in arcade/{g['slug']}/play/: run `python3 tools/arcade.py fetch {g['slug']}`")
         os.makedirs(os.path.join(OUT, g["slug"]), exist_ok=True)
         open(os.path.join(OUT, g["slug"], "index.html"), "w").write(player_page(g, d, a))
