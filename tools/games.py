@@ -54,8 +54,8 @@ GAMES = [
 for g in GAMES:
     g.setdefault("draft", False)
     g.setdefault("soon", False)
-    g.setdefault("play", None if g["soon"] else ITCH + g["itch"])
-    g.setdefault("play_label", "Play free on itch.io")
+    g.setdefault("play", None if g["soon"] else f"/arcade/{g['slug']}/")  # played here, in the arcade (tools/arcade.py)
+    g.setdefault("play_label", "Play free")
     g["itch_url"] = None if g["draft"] or g["soon"] else ITCH + g["itch"]
 
 PLATFORM = {"HTML5": "Web browser", "Windows": "Windows", "macOS": "macOS", "Linux": "Linux", "Android": "Android", "iOS": "iOS"}

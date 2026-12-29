@@ -1,0 +1,14 @@
+/* The arcade (tools/arcade.py): its index and the page each game is played on. */
+.arcade-player { padding: 40px 24px 72px; }
+.arcade-player h1 { font: 800 clamp(30px, 4vw, 44px)/1.08 var(--sans); margin: 0 0 20px; letter-spacing: -.01em; }
+.arcade-stage { position: relative; width: 100%; max-height: calc(100vh - 140px); margin: 0 auto; background: var(--ink);
+                border: 3px solid var(--ink); box-shadow: inset 3px 3px 0 var(--panel-raised), 6px 6px 0 var(--gold); overflow: hidden; }
+.arcade-stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #000; }
+.arcade-stage:fullscreen { max-height: none; border: 0; box-shadow: none; }
+.arcade-start { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: var(--ink); cursor: pointer;
+                display: grid; place-items: center; }
+.arcade-start img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55; transition: opacity .15s; }
+.arcade-start:hover img, .arcade-start:focus-visible img { opacity: .75; }
+.arcade-start .btn { position: relative; font-size: 22px; padding: 20px 34px 18px; }
+.arcade-actions { display: flex; flex-wrap: wrap; gap: 14px; margin: 26px 0 20px; }
+.arcade-player .lead { color: var(--text-dim); font-size: 18px; max-width: 760px; }
