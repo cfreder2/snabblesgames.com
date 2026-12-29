@@ -1,0 +1,65 @@
+TITLE: Major update: haystacks go surfing, a forest looks out of a window, and a dog who won't stay
+
+Eleven more works have been redone from scratch. That makes 139 of the 200 that come alive, so 61 are still waiting their turn.
+ 
+[h2]The Beach of Les Grands Sables at Le Pouldu[/h2]
+ 
+[img]UPLOAD THIS IMAGE: sand-wave.webp[/img]
+ 
+That dune has looked like a wave since 1890. Now it is one, and the haystacks have been waiting for it. They go one at a time. The smallest one gets it wrong.
+ 
+[h2]Window Overlooking the Woods[/h2]
+ 
+[img]UPLOAD THIS IMAGE: trees-at-the-window.webp[/img]
+ 
+The window has looked at the woods for more than a hundred years. It turns out the woods would like a look too. All of them, at once, and nobody will make room.
+ 
+[h2]Gian Lodovico Madruzzo[/h2]
+ 
+[img]UPLOAD THIS IMAGE: good-dog.webp[/img]
+ 
+He's been told to stay. He'd rather sit with your toy car, so he shuffles over one tile at a time whenever he thinks nobody's looking.
+ 
+[h2]Woman in Front of a Still Life by Cezanne[/h2]
+ 
+[img]UPLOAD THIS IMAGE: level-table.webp[/img]
+ 
+Cézanne's table leans, and nothing has ever fallen off it. Then somebody straightens it.
+ 
+[h2]Still Life No. 15[/h2]
+ 
+[img]UPLOAD THIS IMAGE: gold-cloth.webp[/img]
+ 
+The gold cloth makes the goblet disappear. It's very pleased. Then it can't find the goblet.
+ 
+[h2]All eleven[/h2]
+ 
+[list] 
+[*]The Beach of Les Grands Sables at Le Pouldu 
+[*]Window Overlooking the Woods 
+[*]Gian Lodovico Madruzzo 
+[*]Woman in Front of a Still Life by Cezanne 
+[*]Still Life No. 15 
+[*]The Young Emperor Akbar 
+[*]Plum, Pine, and Bamboo 
+[*]Beautiful Scenery Frozen in Mist 
+[*]Ostracon with a Drawing of a King 
+[*]Portrait of the Architect Giuseppe Valadier 
+[*]Fragment (a piece of cloth from Egypt) 
+[/list]
+ 
+[h2]Loose in the museum[/h2]
+ 
+Once you wake a work, something from it can get out and wander the museum. All eleven of these have been remade to match their new animations: a whirl of sand, a shutter, the white dog, a fruit dish, the gold cloth, a hawk, a stalk of bamboo, a waterfall, a scribe's palette, a pair of dividers and a basket.
+ 
+Set your headlamp to green to herd them home.
+ 
+[h2]How to see them[/h2]
+ 
+Drive up to a work and press E to look at it. If crystals grow around it, hold E to scan it and wake it up. The animation keeps playing after you drive away, until you start another one.
+ 
+The browser version and the Windows, Mac and Linux downloads all have this update (build 2026.12.29.395).
+ 
+Which one should I redo next?
+
+[i]Also on the Snabbles Games dev log: [url=https://snabblesgames.com/devlog/major-update-haystacks-go-surfing-a-forest-looks-out-of-a-window-and-a-dog-who-wont-stay/]https://snabblesgames.com/devlog/major-update-haystacks-go-surfing-a-forest-looks-out-of-a-window-and-a-dog-who-wont-stay/[/url][/i]
