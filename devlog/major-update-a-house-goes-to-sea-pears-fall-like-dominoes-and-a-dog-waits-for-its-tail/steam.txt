@@ -1,0 +1,65 @@
+TITLE: Major update: a house goes to sea, pears fall like dominoes, and a dog waits for its tail
+
+Eleven more works have been redone from scratch. That makes 128 of the 200 that come alive, so 72 are still waiting their turn.
+ 
+[h2]The Customs House at Varengeville[/h2]
+ 
+[img]UPLOAD THIS IMAGE: house-at-sea.webp[/img]
+ 
+This house has watched ships go by for years. The haze comes in, nobody can see it, and it goes to sea. By the time the sun is out it's back on its cliff, dripping.
+ 
+[h2]Cornelius Allerton[/h2]
+ 
+[img]UPLOAD THIS IMAGE: little-horse.webp[/img]
+ 
+The horse in the painting looks small because it's far away. Then it trots over, and no. It's just small. It would still like to look down on your toy car, so it finds a book to stand on.
+ 
+[h2]Still Life No. 3[/h2]
+ 
+[img]UPLOAD THIS IMAGE: pears.webp[/img]
+ 
+The pears walk down the tablecloth like penguins and line up by size. The smallest one leans on the next, just for a rest.
+ 
+[h2]On the Balcony[/h2]
+ 
+[img]UPLOAD THIS IMAGE: dog-tail.webp[/img]
+ 
+The dog hasn't been finished. It's missing a tail. It goes round and round looking for it, and the line that's meant to draw it can't keep up.
+ 
+[h2]Wind-Swept Sands[/h2]
+ 
+[img]UPLOAD THIS IMAGE: sand-car.webp[/img]
+ 
+The wind likes your toy car, so it makes one out of sand. It even drives. Not far.
+ 
+[h2]All eleven[/h2]
+ 
+[list] 
+[*]The Customs House at Varengeville 
+[*]Cornelius Allerton 
+[*]Still Life No. 3 
+[*]On the Balcony 
+[*]Wind-Swept Sands 
+[*]Stoke-by-Nayland 
+[*]The Last of New England, The Beginning of New Mexico 
+[*]Douarnenez in Sunshine 
+[*]Flowers and Fruit in a Porcelain Bowl 
+[*]Richard Bill 
+[*]The Dark Mountain 
+[/list]
+ 
+[h2]Loose in the museum[/h2]
+ 
+Once you wake a work, something from it can get out and wander the museum. All eleven of these have been remade to match their new animations: a length of fence, the little horse, a pear, the dog, a tuft of orange grass, a farm cart, a dead tree, a rock, a jasmine flower, a sailing ship and a small white house.
+ 
+Set your headlamp to green to herd them home.
+ 
+[h2]How to see them[/h2]
+ 
+Drive up to a work and press E to look at it. If crystals grow around it, hold E to scan it and wake it up. The animation keeps playing after you drive away, until you start another one.
+ 
+The browser version and the Windows, Mac and Linux downloads all have this update (build 2026.12.29.394).
+ 
+Which one should I redo next?
+
+[i]Also on the Snabbles Games dev log: [url=https://snabblesgames.com/devlog/major-update-a-house-goes-to-sea-pears-fall-like-dominoes-and-a-dog-waits-for-its-tail/]https://snabblesgames.com/devlog/major-update-a-house-goes-to-sea-pears-fall-like-dominoes-and-a-dog-waits-for-its-tail/[/url][/i]
