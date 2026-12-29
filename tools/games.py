@@ -40,8 +40,22 @@ GAMES = [
          fix=[("Below the game there are also versions", "Below the game on its itch.io page there are also versions")],
          tagline="Drive a toy RC car through a great art museum after hours, and find out why it's really closed.", card_tags=["Exploration", "3D"], video="zq2tipC0yZo",
          cover="/img/gallery-ruins.jpg", platforms="Plays on: Web browser, Windows, macOS, Linux (open beta)"),
-    dict(slug="avara-next", itch=None, devlog="avara-next", soon=True, kicker="Coming soon", cover="/img/games/avara-next.jpg",
-         card_tags=["Multiplayer", "Arena shooter"], platforms="Coming to: Web browser"),
+    # No itch.io page yet (manual: its itch.json is written by hand). Its own copy is the arcade's arcade/avara-next/,
+    # built by its repository, so Play goes straight into the game.
+    dict(slug="avara-next", itch=None, devlog="avara-next", manual=True, cover="/img/games/avara-next.jpg",
+         kicker="Open beta, out now", play="/arcade/avara-next/", play_label="Play the open beta", card_label="Play the open beta",
+         beta="""<h2>Open beta</h2>
+<p>Avara Next is in open beta: play it free in your browser now, with friends from a shared link or against bots. """
+              """It's a beta, so things may still change or break. If something does, or a level plays badly, tell me at """
+              """<a href="mailto:dev@snabblesgames.com?subject=Avara%20Next%20beta">dev@snabblesgames.com</a>.</p>
+<h2>Build your own levels</h2>
+<p>Levels are built by talking to an AI agent. Connect Claude, or any agent that can add a remote MCP server, to the """
+              """Avara Next level tools, sign in with Google, and describe the arena you want. The agent builds it, bots """
+              """playtest it, and you can share it with friends or publish it to Community Levels for everyone. The """
+              """<a href="https://cfreder2.github.io/avara-next/web/levels.html">Levels page</a> has the address and how to """
+              """connect. During the beta, a person looks at each builder's first three published levels before they go live.</p>
+""",
+         card_tags=["Multiplayer", "Arena shooter", "Open beta"], platforms="Plays on: Web browser (open beta)"),
     dict(slug="far-gate-rising", itch="far-gate-rising", devlog="far-gate-rising", cover="/img/games/fargate.jpg",
          card_tags=["Idle", "Space trading"], platforms="Plays on: Web browser"),
     # itch.io has the first five levels; the full game is an open beta here, so its page and player say so (`beta`)
@@ -69,7 +83,8 @@ for g in GAMES:
     g.setdefault("soon", False)
     g.setdefault("play", None if g["soon"] else f"/arcade/{g['slug']}/")  # played here, in the arcade (tools/arcade.py)
     g.setdefault("play_label", "Play free")
-    g["itch_url"] = None if g["draft"] or g["soon"] else ITCH + g["itch"]
+    g.setdefault("manual", False)
+    g["itch_url"] = None if g["draft"] or g["soon"] or not g["itch"] else ITCH + g["itch"]
 
 PLATFORM = {"HTML5": "Web browser", "Windows": "Windows", "macOS": "macOS", "Linux": "Linux", "Android": "Android", "iOS": "iOS"}
 INFO = ["Status", "Platforms", "Published", "Updated", "Genre", "Tags", "Inputs", "Languages", "Average session", "AI Disclosure"]
@@ -220,7 +235,7 @@ def fetch_draft(g, folder):
 
 def fetch():
     for g in GAMES:
-        if g["soon"]:  # no itch.io page yet: its itch.json is written by hand
+        if g["soon"] or g["manual"]:  # no itch.io page yet: its itch.json is written by hand
             continue
         folder = os.path.join(OUT, g["slug"])
         os.makedirs(folder, exist_ok=True)
@@ -296,7 +311,7 @@ def game_page(g, d, posts):
     {more}
   </section>"""
     source = (f'From the game\'s <a href="{esc(g["itch_url"])}">itch.io page</a>.' if g["itch_url"]
-              else "" if g["soon"] else "From the game's itch.io page, which opens with the full release.")
+              else "" if g["soon"] or g["manual"] else "From the game's itch.io page, which opens with the full release.")
     head = devlog.HEAD.format(title=esc(f'{d["title"]} · Snabbles Games'), desc=esc(d["tagline"]), og_title=esc(d["title"]),
                               og_image=f"{SITE}{base}og.jpg", url=f"{SITE}{base}")
     if g.get("beta_shots"):  # pictures of what only the beta has, kept in img/games/ (fetch clears this folder)
@@ -340,7 +355,7 @@ def card(g, d, kicker=False):
       <ul class="tags">{"".join(f"<li>{esc(t)}</li>" for t in g["card_tags"])}</ul>
       <p class="blurb">{esc(d["tagline"])}</p>
       <p class="platforms">{esc(g["platforms"])}</p>
-      {'<span class="play">Coming soon</span>' if g["soon"] else f'<a class="play" href="{esc(g["play"])}">{"Play the free beta" if g["draft"] else "Play free"} ▸</a>'}
+      {'<span class="play">Coming soon</span>' if g["soon"] else f'<a class="play" href="{esc(g["play"])}">{g.get("card_label") or ("Play the free beta" if g["draft"] else "Play free")} ▸</a>'}
     </article>"""
 
 
@@ -365,7 +380,7 @@ def link_home(pairs):
     s = open(home).read()
     for g, d in pairs:
         page = f"/games/{g['slug']}/"
-        if g["soon"]:  # its home card is written by hand and already points here
+        if g["soon"] or g["manual"]:  # its home card is written by hand and already points here
             continue
         if g["draft"]:
             s = s.replace(f'<a class="frame" href="{g["play"]}">', f'<a class="frame" href="{page}">')

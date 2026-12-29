@@ -16,7 +16,8 @@ A game is played here one of four ways (`how` below):
     Pages (its own repository's deploy) is always the newest. Not itch.io's player: that loads Google Analytics,
     and this site promises no third-party tracking;
   - "own": a game that keeps its own copy under arcade/<slug>/ and is built elsewhere (Avara Next: its repository's
-    tools/build-site.mjs --host snabbles); while it's coming soon it has no Play link here.
+    tools/build-site.mjs --host snabbles). Its card goes straight into the game, which is a whole page of its own;
+    build never writes arcade/<slug>/index.html for it (that file is the game's).
 """
 import json
 import os
@@ -57,7 +58,7 @@ def entries():
 
 
 def playable(g, a):
-    return not g.get("soon") and a["how"] in ("hosted", "beta", "frame")
+    return not g.get("soon") and a["how"] in ("hosted", "beta", "frame", "own")
 
 
 # ---- fetching ------------------------------------------------------------------------
@@ -88,9 +89,10 @@ def card(g, d, a):
     page = f"/arcade/{g['slug']}/"
     tags = "".join(f"<li>{esc(t)}</li>" for t in g["card_tags"])
     if playable(g, a):
+        label = "Play the open beta" if a["how"] in ("beta", "own") else "Play"
         frame = f'<a class="frame" href="{page}"><img src="{esc(g["cover"])}" width="630" height="500" loading="lazy" alt="{esc(d["title"])}"></a>'
         title = f'<h3><a href="{page}">{esc(d["title"])}</a></h3>'
-        play = f'<a class="play" href="{page}">Play ▸</a>'
+        play = f'<a class="play" href="{page}">{label} ▸</a>'
     else:
         about = f"/games/{g['slug']}/"
         frame = f'<a class="frame" href="{about}"><img src="{esc(g["cover"])}" width="630" height="500" loading="lazy" alt="{esc(d["title"])}"></a>'
@@ -193,6 +195,8 @@ def build():
     n = 0
     for g, d, a in es:
         if not playable(g, a):
+            continue
+        if a["how"] == "own":  # arcade/<slug>/ is the game itself
             continue
         if a["how"] in ("hosted", "beta") and not os.path.exists(os.path.join(OUT, g["slug"], "play", "index.html")):
             sys.exit(f"{g['slug']}: no build in arcade/{g['slug']}/play/: run `python3 tools/arcade.py fetch {g['slug']}`")
