@@ -1,0 +1,42 @@
+TITLE: MANTIS now has 20 levels, and you can play them all
+
+[img]UPLOAD THIS IMAGE: nightcity.webp[/img]
+[img]UPLOAD THIS IMAGE: storm.webp[/img]
+[img]UPLOAD THIS IMAGE: deep.webp[/img]
+[img]UPLOAD THIS IMAGE: workshop.webp[/img]
+
+MANTIS was supposed to be short. I built five levels, put them on itch, and figured that was the game.
+ 
+Then I kept going. There are twenty levels now, and the full game is in open beta. It's free while the beta lasts, and it runs in your browser, on a phone or a computer: [url=https://snabblesgames.com/arcade/mantis/]play the MANTIS open beta[/url].
+ 
+[h2]Where does the mantis go?[/h2]
+ 
+Through time, mostly. After the pirate cove there's a temple, and past that he visits the ice age, Egypt when the Nile floods, a cathedral town in the rain, Florence around 1490, Kansas in 1935, and a neon city in 1955. It keeps going from there, and I'm not going to tell you where it ends.
+ 
+Each world has its own thing to figure out:
+ 
+[list] 
+[*][b]The Nile:[/b] the river rises and falls while you cross it, and everything that floats goes with it. 
+[*][b]The Bell Tower:[/b] catch a bell rope and swing. The bell swings too, and it can throw you. 
+[*][b]The Storm:[/b] the wind blows one way, stops, then blows the other way. Watch the washing on the line. 
+[*][b]The Deep:[/b] you carry one breath of air. Don't run out. 
+[*][b]The House:[/b] you're bug sized in somebody's kitchen, and the toaster is a launcher. 
+[/list]
+ 
+It's all still physics. You climb, spring off things, eat bugs in midair to keep moving, and glide.
+ 
+[h2]It's a beta, so tell me what's wrong[/h2]
+ 
+Things may still change or break. What I most want to know is where you stopped, and why. Was a level too hard? Too long? Just boring? You can say boring.
+ 
+Email me at [url=mailto:dev@snabblesgames.com?subject=MANTIS%20beta]dev@snabblesgames.com[/url]. If you can, include the little code in the bottom corner of the game, so I know which version you played.
+ 
+[h2]Already beat the first five?[/h2]
+ 
+You don't have to do them again. Use the arrows on the title screen to pick level 6 and start from there.
+ 
+The first five levels are staying on [url=https://snabbles.itch.io/mantis]itch.io[/url], free, same as always. The full game is on [url=https://snabblesgames.com/arcade/mantis/]snabblesgames.com[/url].
+ 
+Thank you for playing. Go be a mantis.
+
+[i]Also on the Snabbles Games dev log: [url=https://snabblesgames.com/devlog/mantis-now-has-20-levels-and-you-can-play-them-all/]https://snabblesgames.com/devlog/mantis-now-has-20-levels-and-you-can-play-them-all/[/url][/i]

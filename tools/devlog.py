@@ -42,7 +42,7 @@ SITE = "https://snabblesgames.com"
 GAMES = {
     "museum": ("Sorry, the Museum is Closed", "https://cfreder2.github.io/sorry-the-museum-is-closed/"),
     "far-gate-rising": ("Far Gate Rising", "https://snabbles.itch.io/far-gate-rising"),
-    "mantis": ("MANTIS", "https://snabbles.itch.io/mantis"),
+    "mantis": ("MANTIS", SITE + "/arcade/mantis/"),
     "axi": ("axi", "https://snabbles.itch.io/axi"),
     "vectrench": ("VECTRENCH", "https://snabbles.itch.io/vectrench"),
     "studio": ("Snabbles Games", SITE),
@@ -90,7 +90,7 @@ def read_post(slug):
 
 def all_posts():
     slugs = [d for d in os.listdir(DEVLOG) if os.path.isfile(os.path.join(DEVLOG, d, "post.md"))]
-    return sorted((read_post(s) for s in slugs), key=lambda p: p["when"], reverse=True)
+    return sorted((read_post(s) for s in sorted(slugs)), key=lambda p: p["when"], reverse=True)
 
 
 # ---- media -------------------------------------------------------------------------
