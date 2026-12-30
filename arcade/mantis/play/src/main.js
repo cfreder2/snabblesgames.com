@@ -81,7 +81,7 @@ function nextLevel(level) { return LEVELS[level].secret ? 1 : (level + 1) % MAIN
 function newGame(level = G.level) {
   if (G.mantis) tel.end('quit', telSnap());   // a life left for another level was walked out of
   G.level = level;
-  if (desktop && level < MAIN) keep(LAST, String(level));   // the title opens there next time
+  if (level < MAIN) keep(LAST, String(level));   // the title opens there next time
   G.world = LEVELS[level].build();
   addWayBugs(G.world);   // a few prey over the way across (waybugs.js)
   // the level's own sound, and its key moments' music rendered ahead of them
@@ -922,7 +922,7 @@ try { window.focus(); canvas.focus({ preventScroll: true }); } catch (e) { /* em
 
 // the rating is asked for only where it can be given: the itch build (`?itch` to try it)
 G.onItch = tel.host === 'itch' || new URLSearchParams(location.search).has('itch');
-if (desktop && !params.has('level')) G.level = Math.max(0, Math.min(MAIN - 1, parseInt(keep(LAST), 10) || 0));
+if (!params.has('level')) G.level = Math.max(0, Math.min(MAIN - 1, parseInt(keep(LAST), 10) || 0));
 G.raceOpen = raceOpen(); G.race = G.raceOpen && keep(RACE) === '1';
 newGame();
 requestAnimationFrame(loop);
