@@ -35,6 +35,7 @@ export const ACTIONS = [
   { id: "scores", label: "scoreboard (hold)", keys: ["Backquote"] },
   { id: "help", label: "key card", keys: ["KeyH"] },
   { id: "mute", label: "mute", keys: ["KeyM"] },
+  { id: "menu", label: "menu (as Esc; in Safari and Firefox, Esc also leaves full screen)", keys: ["KeyP"] },
 ];
 const SLOTS = 2;
 
@@ -153,6 +154,7 @@ import { localGames } from "./games.js";
 import { LEVELS, MISSIONS, ALL_MISSIONS, SKILLS, hostName } from "./catalog.js";
 import { missionsHtml } from "./missionlist.js";
 import { tipsDone, resetTips } from "./tutorial.js";
+import { HOME } from "../config.js";
 import "./titlelogo.js"; // the 3D logo over the title's h1.logo (it stays as the text and the fallback)
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
@@ -231,6 +233,29 @@ const GEAR = (() => {
   }
   return `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M${p.join("L")}Z M15.2,12a3.2,3.2 0 1,0 -6.4,0a3.2,3.2 0 1,0 6.4,0Z"/></svg>`;
 })();
+// Full screen: four corners pointing out (go full screen) or in (leave it).
+const corners = (out) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" d="${out ? "M4 9V4h5 M15 4h5v5 M20 15v5h-5 M9 20H4v-5" : "M9 4v5H4 M20 9h-5V4 M15 20v-5h5 M4 15h5v5"}"/></svg>`;
+const doc = () => globalThis.document;
+/** Whether this page may go full screen: not in a frame that doesn't allow it, nor on an iPhone (no full screen for a page there). */
+export const canFullscreen = () => !!(doc()?.fullscreenEnabled || doc()?.webkitFullscreenEnabled);
+export const isFullscreen = () => !!(doc()?.fullscreenElement ?? doc()?.webkitFullscreenElement);
+/**
+ * Into full screen (the whole page: the game and the menu over it), or out of it. In full
+ * screen the page asks for Esc (the Keyboard Lock API: Chrome and Edge), so Esc opens the
+ * menu and you stay in full screen; holding Esc leaves it (the browser says so). Safari and
+ * Firefox keep Esc to leave full screen: the menu key (P) opens the menu there without.
+ */
+export function toggleFullscreen() {
+  const d = doc(), el = d?.documentElement;
+  if (!el) return;
+  const kb = globalThis.navigator?.keyboard;
+  if (isFullscreen()) { try { kb?.unlock?.(); } catch { /* none */ } (d.exitFullscreen ?? d.webkitExitFullscreen)?.call(d)?.catch?.(() => {}); return; }
+  const p = (el.requestFullscreen ?? el.webkitRequestFullscreen)?.call(el, { navigationUI: "hide" });
+  // Refused (no click behind it, or the frame doesn't allow it): nothing happens.
+  Promise.resolve(p).then(() => kb?.lock?.(["Escape"])).catch(() => {});
+}
+const fsLabel = () => (isFullscreen() ? "Exit full screen" : "Full screen");
+
 const PENCIL = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 20l1-5L16 4l4 4L9 19z M13.5 6.5l4 4"/></svg>`;
 
 // The settings that are a choice of a few: what each is called, and a line on what it means.
@@ -369,13 +394,14 @@ export function buildMenu(root, { settings, subtitle = "", startPlaying = false,
         ${btn("host", "Host")}
         ${btn("browse", "Browse")}
         ${onLevels ? btn("levels", "Levels") : ""}
-        ${desktop ? `<button class="quit" data-go="quit">Quit</button>` : ""}
+        ${desktop ? `<button class="quit" data-go="quit">Quit</button>` : HOME ? `<button class="quit" data-go="home">${esc(HOME.label)}</button>` : ""}
       </nav>`;
     }
     return `<div class="col"><h1 class="logo">${esc(GAME_TITLE)}</h1>${col}</div>
       ${page === "main" ? `<footer class="madeby"><p>${esc(MADE_BY)}</p><button class="quit" data-go="credits">Credits</button></footer>` : ""}
       <div class="top">
         <button class="ctl callsign" data-go="callsign" aria-label="Callsign: ${esc(callsign || suggestion)}. Change it"${page === "main" ? "" : " disabled"}><span class="lbl">Callsign</span><b>${esc(callsign || suggestion)}</b>${PENCIL}</button>
+        ${canFullscreen() ? `<button class="ctl gear fs" data-go="fullscreen" aria-label="${fsLabel()}" title="${fsLabel()}">${corners(!isFullscreen())}</button>` : ""}
         <button class="ctl gear" data-go="settings" aria-label="Settings" title="Settings"${page === "main" ? "" : " disabled"}>${GEAR}</button>
       </div>`;
   }
@@ -384,7 +410,7 @@ export function buildMenu(root, { settings, subtitle = "", startPlaying = false,
     return `<div class="center"><section class="panel pause">
       <h2>${invite ? "Menu" : "Paused"}</h2><p class="sub">${esc(subtitle)}</p>
       ${invite ? `<p class="note">The match goes on while this is open. Send this link to bring people in:</p><p class="note invite"><input class="field" style="width:100%;box-sizing:border-box" type="text" readonly value="${esc(invite)}"></p>` : ""}
-      <nav class="main">${btn("resume", "Resume", { primary: true, def: true })}${invite ? btn("copy-invite", copied ? "Copied" : "Copy invite link") : ""}${btn("settings", "Settings")}${btn("leave", leaveLabel)}</nav>
+      <nav class="main">${btn("resume", "Resume", { primary: true, def: true })}${invite ? btn("copy-invite", copied ? "Copied" : "Copy invite link") : ""}${btn("settings", "Settings")}${canFullscreen() ? btn("fullscreen", fsLabel()) : ""}${btn("leave", leaveLabel)}${desktop ? btn("quit", "Quit to desktop") : ""}</nav>
     </section></div>`;
   }
 
@@ -486,6 +512,7 @@ export function buildMenu(root, { settings, subtitle = "", startPlaying = false,
         return;
       }
       case "resume": menu.play(); return;
+      case "fullscreen": toggleFullscreen(); return;
       case "copy-invite":
         navigator.clipboard?.writeText(invite).then(() => { copied = true; render('[data-go="copy-invite"]'); setTimeout(() => { copied = false; if (state === "paused") render('[data-go="copy-invite"]'); }, 2000); }, () => box.querySelector(".invite input")?.select());
         return;
@@ -541,6 +568,7 @@ export function buildMenu(root, { settings, subtitle = "", startPlaying = false,
       }
       case "leave": onLeave?.(); return;
       case "quit": (onQuit ?? (() => window.close()))(); return;
+      case "home": if (HOME) location.href = HOME.url; return; // the host's page around the game (config.js)
       case "settings": page = "settings"; tab = "game"; render(); return;
       case "credits": creditsFrom = page; page = "credits"; askCredits(); render(); return;
       case "back": back(); return;
@@ -741,6 +769,15 @@ export function buildMenu(root, { settings, subtitle = "", startPlaying = false,
   addEventListener("click", swallow, true);
   addEventListener("auxclick", swallow, true);
   root.addEventListener("contextmenu", (e) => e.preventDefault());
+  // In or out of full screen (the button, the browser's Esc or F11): the buttons say which.
+  const fsChanged = () => {
+    for (const b of box.querySelectorAll('[data-go="fullscreen"]')) {
+      b.setAttribute("aria-label", fsLabel());
+      if (b.classList.contains("ctl")) { b.title = fsLabel(); b.innerHTML = corners(!isFullscreen()); } else b.querySelector("span").textContent = fsLabel();
+    }
+  };
+  doc()?.addEventListener("fullscreenchange", fsChanged);
+  doc()?.addEventListener("webkitfullscreenchange", fsChanged);
 
   // A gamepad (standard mapping): d-pad or left stick move, A presses, B backs out, LB/RB
   // switch the settings tabs, Start opens and closes the menu in a match. Polled only once

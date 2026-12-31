@@ -80,7 +80,7 @@ export function buildHowTo(settings) {
       [keyOf("stance"), "hold + mouse: raise / lower"],
       [keyOf("scores"), "hold: scores"],
       [keyOf("help"), clickToPlay ? "this card" : "again: every key"],
-      ["Esc", "menu and settings"],
+      [keyOf("menu") !== "—" ? `Esc / ${keyOf("menu")}` : "Esc", "menu and settings"],
     ].map(([k, what]) => `<kbd>${esc(k)}</kbd> ${esc(what)}`).join(" &nbsp;·&nbsp; ");
     // The cameras, named as the label at the top of the view names them.
     const scheme = settings.get("controls");

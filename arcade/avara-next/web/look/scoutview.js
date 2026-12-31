@@ -1,10 +1,11 @@
 // The scout's part of the HUD (ours: Avara's scout had none; see crates/sim/src/scout.rs).
 //
-// - A small cue at the top of the view, only while a scout is out: SCOUT while you fly it
-//   (with its shields), SCOUT VIEW while you watch your walker from it (Avara's scout
-//   view, with its shields), WALKER while you look out of your walker; the last two say
-//   what it was ordered to do (FOLLOW, LEAD, LEFT, RIGHT, STAY, HOME). It turns red when
-//   your walker, standing alone, is hit while you are away flying the scout.
+// - A small cue at the top of the view, only when it tells you something: FLYING THE SCOUT
+//   (with its shields), SCOUT CAMERA while you watch your walker from it (Avara's scout
+//   view, with its shields; it says what the scout was ordered to do), and, looking out of
+//   your own walker, only for a moment after you give the scout an order (SCOUT STAYS,
+//   LEADS, ...). Your own eyes with the scout following is what you'd expect: no cue. It
+//   turns red when your walker, standing alone, is hit while you are away flying the scout.
 // - The scout's place, when you aren't looking from it and it isn't just following behind
 //   you: a small hollow diamond, so you can find it again.
 // - What the team's scouts see: a red chevron over each enemy a scout of yours sees, in the
@@ -51,7 +52,8 @@ export function buildScoutView(display) {
     ctx.stroke();
   }
 
-  let hitUntil = 0;
+  let hitUntil = 0, orderUntil = 0, lastMode = null;
+  const ORDER_SHOWN = 2500; // ms an order's cue stays, looking out of your walker
   /**
    * camera (after its matrices are updated); alive; third: the view is the scout's,
    * looking back at the walker; scout: Match.scout(me), prev: last
@@ -65,11 +67,15 @@ export function buildScoutView(display) {
     const {W,H,scale} = display;
     const now = performance.now();
     if (walkerHit && scout?.flown) hitUntil = now + 1200;
-    if (scout?.out > 0) {
-      const hit = scout.flown && now < hitUntil;
-      // Which camera you're looking through, then what the scout is doing: plain words
-      // (a reviewer couldn't tell "SCOUT VIEW · FOLLOW" from "WALKER · FOLLOW").
-      const label = hit ? "YOUR WALKER IS HIT" : scout.flown ? "FLYING THE SCOUT" : (third ? "SCOUT CAMERA" : "YOUR EYES")+"  ·  SCOUT "+(MODE_WORDS[scout.mode] ?? "");
+    // A new order (not the scout first coming out, which follows): its cue, for a moment.
+    const mode = scout?.out > 0 ? scout.mode : null;
+    if (mode !== null && lastMode !== null && mode !== lastMode) orderUntil = now + ORDER_SHOWN;
+    lastMode = mode;
+    const hit = scout?.flown && now < hitUntil;
+    if (scout?.out > 0 && (scout.flown || third || hit || now < orderUntil)) {
+      // Plain words: which camera you're looking through, or what the scout is doing.
+      const order = "SCOUT " + (MODE_WORDS[scout.mode] ?? "");
+      const label = hit ? "YOUR WALKER IS HIT" : scout.flown ? "FLYING THE SCOUT" : third ? "SCOUT CAMERA  ·  " + order : order;
       const x=W/2, y=display.top - 29*scale;
       const top=Math.max(30*scale,y);
       display.plate(x-118*scale,top-13*scale,236*scale,26*scale,hit?"#ff795a":"#8de4ff");

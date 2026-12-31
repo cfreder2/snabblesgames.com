@@ -65,7 +65,7 @@ export function buildModernHud(d, { match, me, teamColor, kind = "multiplayer" }
   return {line,update,brighten:slot=>bright.set(slot,clock+1)};
 }
 
-export function prompts(d,{help,controls,grab,warning,message,out,stats,status,shoulder,clock,protect=0}) {
+export function prompts(d,{help,controls,grab,warning,message,out,stats,status,shoulder,clock,protect=0,protectHint=false}) {
   const {W,H,scale:s,ctx}=d;
   if (shoulder) {
     ctx.beginPath(); ctx.arc(W/2,H/2,3,0,Math.PI*2);
@@ -82,7 +82,8 @@ export function prompts(d,{help,controls,grab,warning,message,out,stats,status,s
   // spawn pad) or you fire.
   if (protect && !help && !(out>0)) {
     d.text(protect===true ? "SPAWN PROTECTION" : "SPAWN PROTECTION   "+Math.ceil(protect),W/2,H*.66,15*s,"#9dffc8","center",W*.6);
-    d.text("counts down once you step off your spawn  ·  firing ends it",W/2,H*.66+18*s,12*s,"#b8d7ed","center",W*.6);
+    // How it works: for your first few matches only (main.js NEWCOMER).
+    if (protectHint) d.text("counts down once you step off your spawn  ·  firing ends it",W/2,H*.66+18*s,12*s,"#b8d7ed","center",W*.6);
   }
   if (grab && !help) d.text("Click to capture the mouse    ·    Esc for menu",W/2,H*.58,15*s,"#b8d7ed","center",W*.62);
   if (stats) d.text(stats,W-10,H-10,13,"#bceaff","right",W-20);

@@ -155,7 +155,8 @@ export function buildCombat(over, { match, me, teamColor, roamKeys = () => "" })
     if (player.lives===0 && mode && !k) { head="NEXT ROUND"+next.toUpperCase(); sub="You're in when it starts   ·   hold the scores key for the board"; }
     else if (player.lives===0) sub+=mode ? "   ·   Back next round"+next : "   ·   Out of lives";
     over.banner(head,sub,H*.745,"#ffaf94");
-    if (!hidden) over.text("Roam   "+roamKeys()+"   ·   Mouse",W/2,H*.745+42*scale,13*scale,"#d4efff","center",W*.8);
+    // The keys to look around while you're down: for your first few matches only (main.js).
+    if (!hidden && roamKeys()) over.text("Roam   "+roamKeys()+"   ·   Mouse",W/2,H*.745+42*scale,13*scale,"#d4efff","center",W*.8);
   }
   return { events, update };
 }

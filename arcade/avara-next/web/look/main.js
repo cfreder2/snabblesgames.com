@@ -23,7 +23,7 @@
 // Sensitivity, invert, FOV, volumes, quality, fps, chatter and the keys are set there and
 // kept in localStorage; the URL's ?sens ?invert ?fov ?vol ?fxvol ?musicvol ?q ?fps ?chatter win.
 import * as THREE from "three/webgpu";
-import { color, uv, float, smoothstep, positionView, vec3 } from "three/tsl";
+import { color, uv, float, smoothstep, positionView, vec3, uniform, abs, dot, normalize, normalView, positionViewDirection, positionWorld, sin } from "three/tsl";
 import { buildLevel, groundFn } from "./level.js";
 import { surfaceMaterial, checkLevelShaders, shaderFailures, plainShaders } from "./extras.js";
 import { startRenderer, watchDevice, simStopped, gpuName, showFatal, reloadActions } from "./guard.js";
@@ -38,7 +38,7 @@ import { buildPost } from "./post.js";
 import { T, on, look as levelLook, FLASH, MAX_FLASHES } from "./shared.js";
 import { addZone, landed, updateZones } from "./danger.js";
 import { Gait } from "../gait.js";
-import { createWalker, walkerDims, LOOK } from "./walker.js";
+import { createWalker, walkerDims, LOOK, TEAMS } from "./walker.js";
 import { buildMissiles } from "./missile.js";
 import * as actors from "./actors.js";
 import { buildHud, buildInfoPanel } from "./hud.js";
@@ -257,7 +257,7 @@ const livery = (h) => (mode ? (h.team === 2 ? 2 : 1) : h.slot === me ? 1 : 2);
 // markers, hit directions, the kill feed and the card while you're dead (combat.js).
 const objective = buildObjective(flight, { match, me, teamColor });
 // The roam hint names the keys as bound now (menu.js).
-const combat = buildCombat(flight, { match, me, teamColor, roamKeys: () => ["forward", "left", "back", "right", "jump", "down"].map((id) => bindingText(settings, id).split(" / ")[0]).join(" ") });
+const combat = buildCombat(flight, { match, me, teamColor, roamKeys: () => (NEWCOMER ? ["forward", "left", "back", "right", "jump", "down"].map((id) => bindingText(settings, id).split(" / ")[0]).join(" ") : "") });
 // Two HUDs, a setting (menu.js "hud", ?hud=visor|classic): Visor (visor.js, ours), with the
 // messages and scoreboard (modernhud.js); and Classic, Avara's info panel (hud.js). Both word
 // panels hear every console line, so switching keeps the recent ones; only the one shown is
@@ -288,7 +288,10 @@ const ui = {
   brighten: (slot) => { panel.brighten(slot); modern.brighten(slot); },
 };
 ui.line(`${match.levelName}`);
-modern.line(`hold ${bindingText(settings, "scores").split(" / ")[0]} for the scores, ${bindingText(settings, "help").split(" / ")[0]} for the keys`);
+// Where the scores and the keys are: for your first five matches (as NEWCOMER, below; read
+// here before it counts this one).
+if ((() => { try { return (Number(localStorage.getItem("avaraNext.matches")) || 0) < 5; } catch { return true; } })())
+  modern.line(`hold ${bindingText(settings, "scores").split(" / ")[0]} for the scores, ${bindingText(settings, "help").split(" / ")[0]} for the keys`);
 
 // ----- input: Avara's KeyboardControl -----
 // Mouse x turns the head against the legs (1/16 degree a pixel, held within 120 degrees),
@@ -327,7 +330,7 @@ const CONTROLS = () => {
     [b("boost"), "boost shields and energy"],
     [`hold ${b("scores")}`, "the scoreboard"],
     [b("mute"), "mute sound"],
-    ["Esc", "the menu: settings and keys"],
+    [settings.codes("menu").length ? `Esc · ${b("menu")}` : "Esc", "the menu: settings and keys"],
   ];
 };
 const look = { yaw: 0, pitch: 0, stance: STANCE.best }; // degrees, degrees, metres
@@ -444,8 +447,11 @@ addEventListener("keydown", (e) => {
   // Esc: the menu (with the mouse captured, the browser takes Esc to let it go, and the
   // menu opens on pointerlockchange instead).
   if (e.code === "Escape") { if (!e.repeat) menu.escape(); return; }
+  if (AGENT && e.code === "KeyP" && !e.repeat && !menu.open) { frozen = !frozen; return; }
+  // The menu key (P): as Esc, but in full screen Safari and Firefox don't take it to leave
+  // full screen (menu.js toggleFullscreen). Not while typing (the callsign page, a field).
+  if (!AGENT && settings.actionsOf(e.code).includes("menu") && !(menu.open && menu.page === "callsign") && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName ?? "")) { e.preventDefault(); if (!e.repeat) menu.escape(); return; }
   if (menu.open) return;
-  if (AGENT && e.code === "KeyP" && !e.repeat) { frozen = !frozen; return; }
   if (publishBar && e.code === "KeyU" && !e.repeat) { publishBar.publish(); return; }
   if (GAME_KEYS.has(e.code)) e.preventDefault();
   if (!e.repeat) key(e.code, true);
@@ -974,6 +980,39 @@ function easeCorrections(dt) {
     if (Math.hypot(o[0], o[1], o[2]) > EASE_SNAP) o.fill(0);
   }
 }
+// Spawn protection, seen from outside: a shell of light round a walker weapons can't hurt
+// yet (the owner: it should be obvious who can't be hurt). Brightest at its rim, with bands
+// running up it, in its livery's glow; it flickers through its last second, then is gone.
+// It fades with the walker where the walker is faded out (fairFade), never giving it away.
+const SHIELD_GEO = new THREE.SphereGeometry(1, 32, 20);
+const SHIELD_FLICKER = 60; // ticks: the last second
+function shieldOf(w, team) {
+  if (w.shield) return w.shield;
+  const strength = uniform(0);
+  const m = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false });
+  const rim = float(1).sub(abs(dot(normalize(normalView), positionViewDirection))).pow(2.2);
+  const bands = smoothstep(0.75, 1, sin(positionWorld.y.mul(10).sub(T.mul(5))));
+  m.colorNode = color(TEAMS[team]?.glow ?? TEAMS[1].glow).mul(rim.mul(1.5).add(bands.mul(rim.add(0.2)).mul(0.6)).add(0.05)).mul(strength);
+  const mesh = new THREE.Mesh(SHIELD_GEO, m);
+  mesh.renderOrder = 7;
+  mesh.visible = false;
+  scene.add(mesh);
+  return (w.shield = { mesh, strength, dispose: () => { scene.remove(mesh); m.dispose(); } });
+}
+function drawShield(w, h, g, at) {
+  const on = h.protect > 0;
+  if (!on && !w.shield) return;
+  const s = shieldOf(w, livery(h));
+  const flicker = h.protect < SHIELD_FLICKER ? (Math.floor(hudTime * 14) % 2 ? 0.25 : 1) : 1;
+  const k = on ? flicker * (w.fade ?? 1) : 0;
+  s.strength.value = k;
+  s.mesh.visible = k > 0.01;
+  if (!s.mesh.visible) return;
+  const top = g.head[1] + 0.5, bottom = Number.isFinite(g.groundY) ? Math.min(g.groundY, top - 1.5) : top - 2.6; // in the air: no ground under it
+  const ry = Math.max(1.2, (top - bottom) / 2 + 0.25);
+  s.mesh.position.set(at[0], (top + bottom) / 2, at[1]);
+  s.mesh.scale.set(Math.max(1.3, ry * 0.85), ry, Math.max(1.3, ry * 0.85));
+}
 function drawHectors(prev, cur, k, dt) {
   easeCorrections(dt);
   const seen = new Set();
@@ -1022,8 +1061,9 @@ function drawHectors(prev, cur, k, dt) {
     }
     w.walker.update(g, heading, dt, { charge: w.charge, armed: { grenade: h.armed === 1, missile: h.armed === 2 }, look: { yaw: d.yaw, pitch: d.pitch } });
     fairFade(w, h, dt);
+    drawShield(w, h, g, [lerp(p.x, h.x, k) + o[0], lerp(p.z, h.z, k) + o[2]]);
   }
-  for (const [id, w] of walkers) if (!seen.has(id)) { w.walker.dispose(); walkers.delete(id); }
+  for (const [id, w] of walkers) if (!seen.has(id)) { w.walker.dispose(); w.shield?.dispose(); walkers.delete(id); }
 }
 
 function drawThings(prev, cur, k, t) {
@@ -1801,6 +1841,8 @@ if (still !== null) {
   prev = cur;
 }
 let simAcc = 0, t = still ?? 0, shownInvite = false;
+/** Whether this tab has already been told where a game's invite is (and notes that it now has). */
+const inviteShown = () => { try { const k = `avaraNext.invited.${gameName ?? matchId}`, was = !!sessionStorage.getItem(k); sessionStorage.setItem(k, "1"); return was; } catch { return false; } };
 
 // ----- the results (results.js): who won, the table, what next -----
 // Up 3 s after the match ends (the game's phase 2, or a mission won or lost; the
@@ -2211,7 +2253,8 @@ function frame(time) {
     // played since the last frame aren't counted again.
     ran = netDrive(beatAt === null ? dt : Math.min(dt, (frameAt - beatAt) / 1000), false);
     beatAt = null;
-    if (ran && net.first && !shownInvite) { shownInvite = true; announce("PRESS ESC FOR THE INVITE LINK", 4); }
+    // Once for a game you host, not again each match under its name (each match reloads the page).
+    if (ran && net.first && !shownInvite) { shownInvite = true; if (!inviteShown()) announce("PRESS ESC FOR THE INVITE LINK", 4); }
   } else if (still === null && !menu.open && !frozen && (arrived || match.tick < 1) && !results.open) {
     simAcc = Math.min(simAcc + dt, 0.25);
     while (simAcc > 0) { tick(); simAcc -= TICK; ran++; }
@@ -2437,7 +2480,7 @@ function frame(time) {
     grab: !card && !board && !locked() && still === null && !q.has("bench"),
     message: hudTime < centreUntil ? announcement : "", warning: warningActive, clock: hudTime,
     out: outView() ? h.outLeft : 0, stats: settings.get("fps") ? statsText : "", status: statusText,
-    protect: menu.open || results.open || photo || !lifted ? 0 : protectLeft(h),
+    protect: menu.open || results.open || photo || !lifted ? 0 : protectLeft(h), protectHint: NEWCOMER,
   });
   flight.finish();
   if (!photo) impacts.shake(camera, true);

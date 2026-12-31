@@ -24,6 +24,13 @@ export const OTHER_RELAYS = [];
  */
 export const SIGNIN_HERE = false;
 
+/**
+ * Where the start screen's way back goes, on a host that has a home around the game: {
+ * url, label } (snabblesgames.com: the arcade), or null (itch.io and GitHub Pages have
+ * their own page around it; the desktop app has Quit). The build sets it per host.
+ */
+export const HOME = {"url":"https://snabblesgames.com/arcade","label":"Back to the arcade"};
+
 /** A relay on this computer (wrangler dev's default port). */
 export const LOCAL_RELAY = "http://localhost:8787";
 

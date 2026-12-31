@@ -220,7 +220,8 @@ export function buildFlight(overlay) {
 
   // Mode readout: colour-coded scores and clock over a single line of live state.
   function mode({title,first,second,goal,separator=":",clock,detail,accent=ICE,progress,urgent}) {
-    const s=scale,w=Math.min(W*.55,344*s),h=61*s,x=W-w-24*s,y=H-display.bottom-h-23*s;
+    // Without a line of state (nobody has scored yet), just the scores and the clock.
+    const s=scale,w=Math.min(W*.55,344*s),h=(detail?61:34)*s,x=W-w-24*s,y=H-display.bottom-h-23*s;
     const hue=urgent?"#ff885e":accent;
     plate(x,y,w,h,hue);
     text(title,x+20*s,y+17*s,15*s,hue,"left",w*.33);
@@ -229,8 +230,10 @@ export function buildFlight(overlay) {
     text(second[0],x+w*.48,y+17*s,21*s,second[1],"left",w*.095);
     text(goal,x+w*.615,y+17*s,13*s,ICE,"left",w*.14);
     text(clock,x+w-13*s,y+17*s,18*s,urgent?hue:WHITE,"right",w*.21);
-    rect(x+15*s,y+32*s,w-34*s,1,ICE,.32);
-    text(detail,x+15*s,y+45*s,16*s,WHITE,"left",w-42*s);
+    if (detail) {
+      rect(x+15*s,y+32*s,w-34*s,1,ICE,.32);
+      text(detail,x+15*s,y+45*s,16*s,WHITE,"left",w-42*s);
+    }
     if (progress > 0) rect(x,y+h-4*s,(w-10*s)*Math.min(1,progress),4*s,hue);
   }
   const display = { begin, finish, under, ctx, rect, text, plate, banner, mode,
