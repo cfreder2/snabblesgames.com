@@ -1,0 +1,65 @@
+TITLE: Major update: a duck sits on a dog, two doves pull a chariot, and a boat walks to the sea
+
+Eleven more works have been redone from scratch. That makes 150 of the 200 that come alive, so 50 are still waiting their turn.
+ 
+[h2]Pastoral Scene[/h2]
+ 
+[img]UPLOAD THIS IMAGE: duck-on-a-dog.webp[/img]
+ 
+The dog is looking for the duck. It has looked everywhere, including underwater. The duck knows exactly where the duck is.
+ 
+[h2]Venus and Cupid at the Forge of Vulcan[/h2]
+ 
+[img]UPLOAD THIS IMAGE: doves-pull-a-chariot.webp[/img]
+ 
+Two doves have to pull a huge golden chariot. It won't move. Then it does, and now they have to keep out of its way.
+ 
+[h2]The Beach at Sainte-Adresse[/h2]
+ 
+[img]UPLOAD THIS IMAGE: boat-goes-for-a-walk.webp[/img]
+ 
+The tide went out and left the blue boat on the stones. It's tired of waiting, so it walks.
+ 
+[h2]Mrs. Daniel Hubbard[/h2]
+ 
+[img]UPLOAD THIS IMAGE: best-bow.webp[/img]
+ 
+Her ribbon has only ever tied small bows. Park your toy car in front of her and it will tie a big one on the roof. Then it notices one loop isn't quite right.
+ 
+[h2]Still Life: Strawberries, Nuts, &c.[/h2]
+ 
+[img]UPLOAD THIS IMAGE: orange-in-a-glass.webp[/img]
+ 
+The orange wants to be in the glass with the strawberries. There isn't room. It gets in anyway.
+ 
+[h2]All eleven[/h2]
+ 
+[list] 
+[*]Pastoral Scene 
+[*]Venus and Cupid at the Forge of Vulcan 
+[*]The Beach at Sainte-Adresse 
+[*]Mrs. Daniel Hubbard 
+[*]Still Life: Strawberries, Nuts, &c. 
+[*]Under the Cypress Trees at Corfu 
+[*]Flowers of the Four Seasons 
+[*]A Poem from the Shin Kokinshu with Design of Shinobugusa Grasses 
+[*]The Bay of Marseille, Seen from L'Estaque 
+[*]Portrait of Archduchess Isabella Clara Eugenia, Infanta of Spain 
+[*]The Garden of Palazzo Contarini dal Zaffo 
+[/list]
+ 
+[h2]Loose in the museum[/h2]
+ 
+Once you wake a work, something from it can get out and wander the museum. Five of these are new: a white duck, a blue boat, a strawberry, a house of cards and a clipped hedge. Six have been remade to match their new animations: a dove, a patch of cypress shade, a sprig of plum, a fern, a ribbon and a fan.
+ 
+Set your headlamp to green to herd them home.
+ 
+[h2]How to see them[/h2]
+ 
+Drive up to a work and press E to look at it. If crystals grow around it, hold E to scan it and wake it up. The animation keeps playing after you drive away, until you start another one.
+ 
+The browser version and the Windows, Mac and Linux downloads all have this update (build 2026.12.31.397).
+ 
+Which one should I redo next?
+
+[i]Also on the Snabbles Games dev log: [url=https://snabblesgames.com/devlog/major-update-a-duck-sits-on-a-dog-two-doves-pull-a-chariot-and-a-boat-walks-to-the-sea/]https://snabblesgames.com/devlog/major-update-a-duck-sits-on-a-dog-two-doves-pull-a-chariot-and-a-boat-walks-to-the-sea/[/url][/i]
