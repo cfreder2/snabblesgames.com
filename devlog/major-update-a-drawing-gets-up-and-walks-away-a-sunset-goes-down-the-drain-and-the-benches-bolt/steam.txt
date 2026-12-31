@@ -1,0 +1,65 @@
+TITLE: Major update: a drawing gets up and walks away, a sunset goes down the drain, and the benches bolt
+
+Eleven more works have been redone from scratch. That makes 161 of the 200 that come alive.
+ 
+[h2]Portrait of a Young Artist[/h2]
+ 
+[img]UPLOAD THIS IMAGE: goose-gets-up.webp[/img]
+ 
+His quill draws a goose. It does such a good job that the goose gets up and walks off the paper. The quill is not happy about this.
+ 
+[h2]Stacks of Wheat (End of Summer)[/h2]
+ 
+[img]UPLOAD THIS IMAGE: haystack-shell-game.webp[/img]
+ 
+Two haystacks and one setting sun. The small stack hides the sun, they swap places a few times, and you have to guess who has it.
+ 
+[h2]Landscape, Sunset[/h2]
+ 
+[img]UPLOAD THIS IMAGE: sunset-down-the-drain.webp[/img]
+ 
+Somebody pulled the plug. The whole sunset goes down the drain, and it gets dark enough for stars.
+ 
+[h2]Woman at Her Toilette[/h2]
+ 
+[img]UPLOAD THIS IMAGE: powder-puff-sneeze.webp[/img]
+ 
+A powder puff dabs a whole dressing table into place, one pat at a time. Then it sneezes.
+ 
+[h2]A City Park[/h2]
+ 
+[img]UPLOAD THIS IMAGE: benches-on-the-run.webp[/img]
+ 
+When nobody is around, the benches run. Then they hear footsteps, and everyone has to get back in line. The smallest one is always late.
+ 
+[h2]All eleven[/h2]
+ 
+[list] 
+[*]Portrait of a Young Artist 
+[*]Stacks of Wheat (End of Summer) 
+[*]Landscape, Sunset 
+[*]Woman at Her Toilette 
+[*]A City Park 
+[*]Woman in a Blue Dress 
+[*]Still Life with Game Fowl 
+[*]Study for "Arrangement in Grey and Black, No. 2: Portrait of Thomas Carlyle" 
+[*]Woman Reading 
+[*]On the Bank of the Seine, Bennecourt 
+[*]View of Delphi with a Procession 
+[/list]
+ 
+[h2]Loose in the museum[/h2]
+ 
+Once you wake a work, something from it can get out and wander the museum. Seven of these are new: a cabbage, a small round temple, a haystack, a park bench, a straw hat, a powder puff and a journal. Four have been remade to match their new animations: a quill, a walking stick, a red curtain and a patch of mist.
+ 
+Set your headlamp to green to herd them home.
+ 
+[h2]How to see them[/h2]
+ 
+Drive up to a work and press E to look at it. If crystals grow around it, hold E to scan it and wake it up. The animation keeps playing after you drive away, until you start another one.
+ 
+The browser version and the Windows, Mac and Linux downloads all have this update (build 2026.12.31.398).
+ 
+Which one would you take home?
+
+[i]Also on the Snabbles Games dev log: [url=https://snabblesgames.com/devlog/major-update-a-drawing-gets-up-and-walks-away-a-sunset-goes-down-the-drain-and-the-benches-bolt/]https://snabblesgames.com/devlog/major-update-a-drawing-gets-up-and-walks-away-a-sunset-goes-down-the-drain-and-the-benches-bolt/[/url][/i]
