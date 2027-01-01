@@ -1,0 +1,65 @@
+TITLE: Major update: a shawl turns into a leopard, a hat grows flowers, and thirteen more things get loose
+
+Eleven more works have been redone from scratch. That makes 172 of the 200 that come alive. And 182 of them now have something that can escape.
+ 
+[h2]Isabella Wolff[/h2]
+ 
+[img]UPLOAD THIS IMAGE: leopard-blanket.webp[/img]
+ 
+Her shawl has leopard spots, so it has decided to be a leopard. It stalks a book, misses, and has a nap with a page for a blanket.
+ 
+[h2]Portrait of a Man in a Red Cap[/h2]
+ 
+[img]UPLOAD THIS IMAGE: cap-full-of-flowers.webp[/img]
+ 
+There is a flower under the cap. Then two. Then the cap tries to sit on all of them, and that does not work.
+ 
+[h2]The Comte de Pastoret[/h2]
+ 
+[img]UPLOAD THIS IMAGE: gloves-and-sword.webp[/img]
+ 
+His gloves have a duel. The sword is much too heavy for either of them, so they have to make up and lift it together.
+ 
+[h2]Henri Degas and His Niece Lucie[/h2]
+ 
+[img]UPLOAD THIS IMAGE: letters-in-disguise.webp[/img]
+ 
+The letters keep trying to read over the newspaper. When it catches them, they pretend to be a bird, a house and a boat.
+ 
+[h2]Woman in a Garden[/h2]
+ 
+[img]UPLOAD THIS IMAGE: hats-blow-away.webp[/img]
+ 
+Three bushes, three hats, and nobody can agree who wears which. Then the wind gets a say.
+ 
+[h2]All eleven[/h2]
+ 
+[list] 
+[*]Isabella Wolff 
+[*]Portrait of a Man in a Red Cap 
+[*]The Comte de Pastoret 
+[*]Henri Degas and His Niece Lucie 
+[*]Woman in a Garden 
+[*]Madame Cezanne in a Yellow Chair 
+[*]Old Man with a Gold Chain 
+[*]Mère Grégoire 
+[*]Madame de Pastoret and Her Son 
+[*]Mrs. Beatty and Her Daughter Susan 
+[*]Early Morning, Tarpon Springs 
+[/list]
+ 
+[h2]Loose in the museum[/h2]
+ 
+Once you wake a work, something from it can get out and wander the museum. Thirteen of these are new: a leopard shawl, a red cap, a pair of white gloves, a paper hat, a garden rake, a yellow chair, a gold chain, a silver coin, a cradle, a tassel and a tall pine. At the Moulin Rouge now lets out a café chair, and Yellow Dancers a yellow tutu.
+ 
+Set your headlamp to green to herd them home.
+ 
+[h2]How to see them[/h2]
+ 
+Drive up to a work and press E to look at it. If crystals grow around it, hold E to scan it and wake it up. The animation keeps playing after you drive away, until you start another one.
+ 
+The browser version and the Windows, Mac and Linux downloads all have this update (build 2027.01.01.399).
+ 
+Which one would you chase first?
+
+[i]Also on the Snabbles Games dev log: [url=https://snabblesgames.com/devlog/major-update-a-shawl-turns-into-a-leopard-a-hat-grows-flowers-and-thirteen-more-things-get-loose/]https://snabblesgames.com/devlog/major-update-a-shawl-turns-into-a-leopard-a-hat-grows-flowers-and-thirteen-more-things-get-loose/[/url][/i]
